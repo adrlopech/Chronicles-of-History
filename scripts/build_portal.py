@@ -335,7 +335,7 @@ def index() -> str:
 <h2 class="rv">History is better<br><em>when it is told well</em></h2><p class="sub rv">Join the chronicle. A new story every day, on both channels.</p>
 <div class="cta rv"><a class="btn" href="{YT}" target="_blank" rel="noopener"><span>Subscribe on YouTube</span></a><a class="btn ghost" href="{TT}" target="_blank" rel="noopener"><span>Follow on TikTok</span></a></div></div></section>'''
 
-    return (head("The Chronicles of History | true stories, drawn alive", "Narrated, hand-drawn history shorts of just over a minute on YouTube and TikTok. A new real story every day.", "index.html")
+    return (head("The Chronicles of History | true stories, drawn alive", "Narrated, hand-drawn history shorts of just over a minute on YouTube and TikTok. New real stories every Monday, Wednesday and Friday.", "index.html")
             + hero + '<main id="main">' + stories + library + numbers + era_sec + how + mapsec + colour + faq_sec + cta + "</main>" + foot())
 
 
@@ -346,7 +346,7 @@ SWATCHES = [("Obsidian", "#100B07", "Backgrounds"), ("Leather", "#1E140C", "Pane
 def presskit() -> str:
     sw = "".join(f'<button type="button" data-copy="{h}" data-done="Copied"><i style="background:{h}"></i><b>{n}</b><span>{h} &middot; {u}</span></button>' for n, h, u in SWATCHES)
     th = "".join(f'<button type="button" data-copy="{THEME_DOT[k]}" data-done="Copied"><i style="background:{THEME_DOT[k]}"></i><b>{n}</b><span>{THEME_DOT[k]}</span></button>' for k, n in THEMES)
-    short = "The Chronicles of History is a one-person studio that tells one true story from history every day in a narrated, hand-drawn vertical video of just over a minute, on YouTube and TikTok."
+    short = "The Chronicles of History is a one-person studio that tells true stories from history, six a week, in a narrated, hand-drawn vertical video of just over a minute, on YouTube and TikTok."
     long_ = (short + " Each story is drawn in the look of its own age, from the Stone Age to the Space Age, by software that paints a cast of 127 historical characters, 25 animals and 71 structures. "
              "Scripts are drafted with AI language models and checked by an automated fact-check pass before the narration is recorded with a synthetic voice.")
     body = f'''<div class="pk">
