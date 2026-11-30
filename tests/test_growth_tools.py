@@ -64,7 +64,7 @@ def test_whole_batch_with_stubs(tmp_path, monkeypatch):
     import services.notify as nt
     sent = []
     monkeypatch.setattr(nt, "notify", lambda t, m, webhook=None: sent.append(t))
-    monkeypatch.setattr(sys, "argv", ["genera_batch", "--count", "2", "--date", "2026-12-01", "--seed", "1"])
+    monkeypatch.setattr(sys, "argv", ["genera_batch", "--count", "2", "--date", "2099-12-01", "--seed", "1"])
     assert gb.main() == 0
     manifest = json.loads((tmp_path / "latest.json").read_text())
     assert len(manifest) == 2 and all(e["video_id"] == "ABC123" and e["cover_style"] == "b" for e in manifest)
@@ -89,3 +89,24 @@ def test_count_limits_the_plan():
     from scripts.genera_batch import pick_formats
     import random
     assert len(pick_formats({}, random.Random(0), n=2)) == 2
+
+
+def test_week_is_monday_wednesday_friday_two_each():
+    from datetime import date, datetime, timezone
+    from scripts.genera_batch import WEEKLY_VIDEOS, next_week, week_days, week_slots
+    assert WEEKLY_VIDEOS == 6
+    days = week_days(date(2026, 12, 3))  # a Thursday
+    assert days == [date(2026, 11, 30), date(2026, 12, 2), date(2026, 12, 4)]
+    assert next_week(date(2026, 11, 30)) == date(2026, 12, 7) and next_week(date(2026, 12, 6)) == date(2026, 12, 7)
+    before = datetime(2026, 11, 29, tzinfo=timezone.utc)
+    pairs = week_slots(days, ["16:00", "22:00"], before)
+    assert len(pairs) == 6 and pairs[:3] == [(d, "16:00") for d in days]  # every day's best slot first
+    # on Monday at 17:00 UTC the Monday 16:00 slot has passed: five are left
+    assert len(week_slots(days, ["16:00", "22:00"], datetime(2026, 11, 30, 17, tzinfo=timezone.utc))) == 5
+
+
+def test_six_different_formats_for_a_week():
+    import random
+    from scripts.genera_batch import pick_formats
+    picks = pick_formats({}, random.Random(0), n=6)
+    assert len({p["format"] for p in picks}) == 6

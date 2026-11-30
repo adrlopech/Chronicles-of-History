@@ -41,8 +41,9 @@ def elevenlabs() -> Check:
             return WARN, "ElevenLabs", f"subscription not readable (HTTP {r.status_code}); the key may lack the user_read permission"
         d = r.json()
         left = d["character_limit"] - d["character_count"]
-        need = 4 * 1100  # about 1100 characters of narration per video
-        return (OK if left >= need else FAIL), "ElevenLabs credits", f"{left:,} characters left (a batch of 4 needs about {need:,})"
+        from scripts.genera_batch import WEEKLY_VIDEOS
+        need = WEEKLY_VIDEOS * 1100  # about 1100 characters of narration per video
+        return (OK if left >= need else FAIL), "ElevenLabs credits", f"{left:,} characters left (a week's batch of {WEEKLY_VIDEOS} needs about {need:,})"
     except Exception as exc:  # noqa: BLE001
         return WARN, "ElevenLabs", f"could not check: {exc}"
 

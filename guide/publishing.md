@@ -76,6 +76,8 @@ If TikTok changes its page, the selectors to fix are the ones at the top of `tik
 
 ## Hours
 
+The channel publishes on Monday, Wednesday and Friday, two videos each day.
+
 | Slot (UTC) | Madrid winter (UTC+1) | Madrid summer (UTC+2) | New York (winter) |
 |---|---|---|---|
 | 16:00 | 17:00 | 18:00 | 11 am |
