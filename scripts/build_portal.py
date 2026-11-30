@@ -261,7 +261,7 @@ def index() -> str:
 <div class="hero-in">
 <div class="seal rv zoom" data-mx="-14"><svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="circ" d="M150,150 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0"/></defs><text><textPath href="#circ" startOffset="0" textLength="765" lengthAdjust="spacing">{ring}</textPath></text></svg><img src="logo.png" alt="The Chronicler, mascot of The Chronicles of History" width="220" height="220"></div>
 <h1 class="title"><span class="w">The</span> <span class="w">Chronicles</span> <span class="w">of</span> <span class="w">History</span></h1>
-<p class="tag rv" style="--d:.7s">Short, narrated, hand-drawn stories from every age of the world.<br>A new true story every day, in just over a minute.</p>
+<p class="tag rv" style="--d:.7s">Short, narrated, hand-drawn stories from every age of the world.<br>Six true stories a week, in just over a minute.</p>
 <div class="cta rv" style="--d:.9s"><a class="btn" href="{YT}" target="_blank" rel="noopener"><span>Watch on YouTube</span></a><a class="btn ghost" href="{TT}" target="_blank" rel="noopener"><span>Follow on TikTok</span></a></div>
 </div>
 <a class="cue" href="#stories" aria-label="Scroll to the stories"><i></i></a>
@@ -274,7 +274,7 @@ def index() -> str:
         for i, v in enumerate(top)
     )
     stories = f'''<section class="pin" id="stories"><div class="stick"><div class="container">{kicker("I", "The stories")}
-<h2 class="rv">One true story, <em>every day</em></h2><p class="sub rv">Each story is a series of its own: a day in the life, a turning point, an unsolved mystery, a journey, a life in dates.</p></div>
+<h2 class="rv">Six true stories, <em>every week</em></h2><p class="sub rv">Each story is a series of its own: a day in the life, a turning point, an unsolved mystery, a journey, a life in dates.</p></div>
 <div class="fan">{phones}</div><p class="fanhint">Scroll &#8595; the stories unfold</p></div></section>'''
 
     eras_present = [e for e in dict.fromkeys(v["look"] for v in VIDEOS)]
@@ -290,7 +290,7 @@ def index() -> str:
         for v in VIDEOS
     )
     library = f'''<section class="block" id="library"><div class="container">{kicker("II", "The library")}<h2 class="rv">Every story, <em>one shelf</em></h2>
-<p class="sub rv">A new story joins the shelf every day. Filter by era or by series.</p>{feat}
+<p class="sub rv">New stories join the shelf every Monday, Wednesday and Friday. Filter by era or by series.</p>{feat}
 <div class="chips rv">{chips_e}</div><div class="chips rv">{chips_s}</div><div class="lib" id="lib">{cards}</div><p class="empty" id="libempty" hidden>No story matches that mix yet.</p></div></section>'''
 
     nums = [(vocab_count("PEOPLE"), "historical characters"), (vocab_count("ANIMALS"), "animals"), (vocab_count("STRUCTURES"), "structures"), (vocab_count("ACTIONS"), "actions"), (11, "eras"), (7, "colour themes")]
@@ -332,7 +332,7 @@ def index() -> str:
     faq_sec = f'<section class="block" id="faq"><div class="container narrow">{kicker("VIII", "Questions")}<h2 class="rv">Before you <em>ask</em></h2>{faq}</div></section>'
 
     cta = f'''<section class="finale"><div class="burst"><div class="rays small"></div></div><div class="container"><div class="medal"><img class="rv zoom" src="logo.png" alt="" width="120" height="120"></div>
-<h2 class="rv">History is better<br><em>when it is told well</em></h2><p class="sub rv">Join the chronicle. A new story every day, on both channels.</p>
+<h2 class="rv">History is better<br><em>when it is told well</em></h2><p class="sub rv">Join the chronicle. New stories every Monday, Wednesday and Friday, on both channels.</p>
 <div class="cta rv"><a class="btn" href="{YT}" target="_blank" rel="noopener"><span>Subscribe on YouTube</span></a><a class="btn ghost" href="{TT}" target="_blank" rel="noopener"><span>Follow on TikTok</span></a></div></div></section>'''
 
     return (head("The Chronicles of History | true stories, drawn alive", "Narrated, hand-drawn history shorts of just over a minute on YouTube and TikTok. New real stories every Monday, Wednesday and Friday.", "index.html")
