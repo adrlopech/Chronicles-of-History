@@ -59,7 +59,9 @@ Per entry of `data/batches/latest.json` (`caption`, `hashtags`, `tiktok_copy`, `
    For **every hashtag**: type ` #tag` with `computer`, wait about 3 s, then `await tt.pickHashtag('#tag')` (it clicks the exact option; it returns `{ok, suggestions}`).
    A hashtag typed but not picked stays plain text: `tt.state().hashtags` must list all of them. If `ok` is false the exact tag is not offered (for example a very rare place name); delete it and use one of the `suggestions`.
 3. **Cover:** `find` "Editar portada", click it, `find` "Cargar portada file input" and `file_upload` the cover PNG, then press **Guardar** (`await tt.press('Guardar')`).
-4. **Schedule:** `await tt.schedule({date: '2026-11-24', time: '20:00'})` (minutes in steps of 5). It selects "Programación", walks the calendar to the right month, picks the day and the hour and returns `{ok, value}`: check `ok`.
+4. **Schedule:** `await tt.scheduleMode()` selects "Programación". Since December 2026 TikTok shows new pickers (a date field `2026-12-02` and a time field `17:00`) that scripts cannot drive:
+   click the date field and the day in the calendar; click the time field, then click the hour in the left wheel and the minutes in the right one (each click centres the clicked value; take a zoom screenshot between clicks).
+   Check `tt.state().when` (`[time, date]`) before pressing Programar. The old `tt.schedule({date, time})` only works with the previous pickers.
    The time zone shows **Hora local**, the computer's zone: **(GMT+1)** in Madrid in winter and (GMT+2) in summer, so use the Madrid hour of the plan; if the computer is elsewhere (it showed GMT+0 in Lisbon) convert from the UTC hour.
 5. `await tt.press('Programar')`. If the dialog "¿Seguir con la publicación?" appears (TikTok is still reviewing the content), `await tt.confirmReview()` ("Publicar ahora" continues the *scheduled* post).
    For a video that must go out right now, leave the radio on "Ahora" and `await tt.press('Publicar')`.

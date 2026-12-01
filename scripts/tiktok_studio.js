@@ -6,7 +6,9 @@
 //
 //   tt.focusCaption()                                   -> then: key cmd+a, key Delete, type the caption, type " #tag" ... (see guide/publishing.md)
 //   await tt.pickHashtag('#history')             -> {ok, suggestions}   (call after typing the tag, once the dropdown is up)
-//   await tt.schedule({ date: '2026-11-24', time: '20:00' })   -> {ok, value}  (minutes must be a multiple of 5; Madrid time = the page's "(GMT+1) Hora local")
+//   await tt.scheduleMode()                             -> selects "Programación". Since 2026-12 the date and time pickers are new (inputs "2026-12-02" / "17:00"): pick the day in the
+//                                                          calendar and the hour/minutes in the two wheel columns with clicks (see guide/publishing.md), then check tt.state().when
+//   await tt.schedule({ date: '2026-11-24', time: '20:00' })   -> the OLD pickers only (Picker__root): kept in case TikTok brings them back
 //   tt.state()                                          -> caption, picked hashtags, mode, date, time, the buttons that exist
 //   await tt.press('Programar')                         -> clicks the button with that text; then:  await tt.confirmReview()  if the "Seguir con la publicación" dialog appears
 //
@@ -96,6 +98,7 @@ window.tt = (() => {
       mode: document.querySelector('input[type=radio]:checked')?.value ?? null,
       date: dateRoot() ? pickerValue(dateRoot()) : null,
       time: timeRoot() ? pickerValue(timeRoot()) : null,
+      when: [...document.querySelectorAll('input')].filter((i) => /^\d{4}-\d{2}-\d{2}$|^\d{2}:\d{2}$/.test(i.value)).map((i) => i.value), // the new pickers: [time, date]
       buttons: [...document.querySelectorAll('button')].map((b) => b.innerText.trim()).filter((t) => /^(Publicar|Programar|Guardar borrador|Descartar)/.test(t)),
     };
   }
@@ -117,5 +120,13 @@ window.tt = (() => {
     return true;
   }
 
-  return { focusCaption: () => editor()?.focus(), pickHashtag, schedule, state, press, confirmReview, fire };
+  async function scheduleMode() {
+    const radio = document.querySelector('input[type=radio][value=schedule]');
+    radio.scrollIntoView({ block: 'center' });
+    if (!radio.checked) radio.click();
+    await sleep(900);
+    return true;
+  }
+
+  return { focusCaption: () => editor()?.focus(), pickHashtag, schedule, scheduleMode, state, press, confirmReview, fire };
 })();
