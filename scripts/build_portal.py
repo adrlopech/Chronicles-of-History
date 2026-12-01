@@ -934,6 +934,7 @@ def build() -> None:
     e404 = (head("Page not found | The Chronicles of History", "Page not found.", "404.html").replace("<head>", f'<head><base href="{BASE}/">', 1)
             + '<main id="main" class="e404"><div><div class="rays small"></div><p class="kicker"><i></i>Error 404<i></i></p><h1 class="title" style="font-size:clamp(40px,9vw,100px)"><span class="w">Lost</span> <span class="w">to</span> <span class="w">history</span></h1><p class="sub">This page is not in the archive.</p><div class="cta"><a class="btn" href="index.html"><span>Back to the chronicles</span></a></div></div></main>' + foot())
     (D / "404.html").write_text(e404, encoding="utf-8")
+    (D / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages would hide every file whose name starts with "_" (YouTube ids can: _FDdAsESgCM.jpg)
     (D / "chronicles.ics").write_text(ics(), encoding="utf-8", newline="")
     (D / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     (D / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}/{p}</loc><lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod></url>\n" for p in ["", "presskit.html", "terms.html", "privacy.html"]) + "</urlset>\n", encoding="utf-8")
