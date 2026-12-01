@@ -1,0 +1,324 @@
+{
+  "kind": "history",
+  "fact_checked": true,
+  "gemini_input_tokens": 0,
+  "gemini_output_tokens": 0,
+  "format": "whatif",
+  "look": "manuscript",
+  "topic": "What if the Mongols had not turned back from Europe in 1242",
+  "screen_title": "The Mongol Retreat",
+  "title": "What If the Mongols Had Kept Riding West? #history #mongols",
+  "description": "In 1241 the Mongols crushed two European armies in two days. Then, in 1242, they turned back. What might have happened if they had kept riding west? A counterfactual, clearly labelled.",
+  "tags": [
+    "history",
+    "mongols",
+    "mongol empire",
+    "what if",
+    "medieval europe",
+    "batu khan",
+    "battle of mohi"
+  ],
+  "pinned_comment": "Different Europe or same Europe? Reply with one word.",
+  "scenes": [
+    {
+      "type": "statement",
+      "text": "What if they kept riding?",
+      "kicker": "What if",
+      "accentText": "Europe at the edge",
+      "icon": "key",
+      "art": [
+        {
+          "place": "plains",
+          "time": "dawn",
+          "weather": "clear",
+          "subjects": [
+            "mongol_horseman",
+            "khan",
+            "horse"
+          ],
+          "action": "run",
+          "view": "side"
+        },
+        {
+          "place": "plains",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "mongol_horseman",
+            "khan",
+            "banner"
+          ],
+          "action": "point",
+          "view": "front"
+        }
+      ],
+      "narration": "What if the Mongols had kept riding west in twelve forty-two?",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1241",
+      "accentText": "Two armies destroyed",
+      "kicker": "Legnica and Mohi",
+      "value": 1241.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "battlefield",
+          "time": "day",
+          "weather": "smoke",
+          "subjects": [
+            "mongol_horseman",
+            "knight",
+            "horse"
+          ],
+          "action": "shoot",
+          "view": "side"
+        }
+      ],
+      "narration": "In April twelve forty-one, the Mongols crush two European armies, at Legnica and at Mohi.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Two days apart",
+      "accentText": "Two days",
+      "art": [
+        {
+          "place": "battlefield",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "knight",
+            "crusader",
+            "banner"
+          ],
+          "action": "fall",
+          "view": "front"
+        },
+        {
+          "place": "plains",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "mongol_horseman",
+            "horse",
+            "tents"
+          ],
+          "action": "cheer",
+          "view": "side"
+        }
+      ],
+      "narration": "The two battles were only two days apart. Stay to the end, the catch comes last.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "list",
+      "text": "How close it came",
+      "items": [
+        "Hungary overrun",
+        "Poland raided",
+        "Riders at the Adriatic"
+      ],
+      "art": [
+        {
+          "place": "coast",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "mongol_horseman",
+            "horse",
+            "castle"
+          ],
+          "action": "threaten",
+          "view": "side"
+        }
+      ],
+      "narration": "By winter, Mongol riders had reached the Adriatic coast, chasing the Hungarian king.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Then they turned back",
+      "accentText": "The fork",
+      "art": [
+        {
+          "place": "plains",
+          "time": "dawn",
+          "weather": "clear",
+          "subjects": [
+            "khan",
+            "mongol_horseman",
+            "yurt"
+          ],
+          "action": "walk",
+          "view": "back"
+        }
+      ],
+      "narration": "Then, in twelve forty-two, Batu Khan's army withdrew east, and never returned in force.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1241",
+      "accentText": "The Great Khan dies",
+      "kicker": "Mongolia",
+      "value": 1241.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "interior",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "khan",
+            "mongol_horseman",
+            "throne"
+          ],
+          "action": "kneel",
+          "view": "front"
+        }
+      ],
+      "narration": "In December twelve forty-one the Great Khan Ogedei died; historians think the succession called the princes home.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "map",
+      "text": "Where they might have gone",
+      "accentText": "Hungary to the heart of Europe",
+      "items": [
+        "Mohi|47.98|21.03",
+        "Vienna|48.21|16.37",
+        "Paris|48.86|2.35"
+      ],
+      "narration": "Vienna lay close to the Mongol riders.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Consequence one",
+      "accentText": "Vienna next?",
+      "art": [
+        {
+          "place": "city",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "knight",
+            "peasant",
+            "fortress"
+          ],
+          "action": "cower",
+          "view": "front"
+        }
+      ],
+      "narration": "If they had pushed on, Vienna and the German lands might have been next.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "ledger",
+      "text": "Consequence two",
+      "accentText": "horses per rider, often",
+      "value": 3.0,
+      "unit": "horses",
+      "art": [
+        {
+          "place": "plains",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "mongol_horseman",
+            "horse",
+            "yurt"
+          ],
+          "action": "carry",
+          "view": "side"
+        }
+      ],
+      "narration": "But Hungary was their last big pasture, and each rider often needed three horses or more.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Consequence three",
+      "accentText": "Castles hold",
+      "art": [
+        {
+          "place": "mountains",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "castle_guard",
+            "knight",
+            "castle"
+          ],
+          "action": "watch",
+          "view": "front"
+        }
+      ],
+      "narration": "And stone castles might have slowed them: many in Hungary held out.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1285",
+      "accentText": "The second invasion fails",
+      "kicker": "Kingdom of Hungary",
+      "value": 1285.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "mountains",
+          "time": "day",
+          "weather": "snow",
+          "subjects": [
+            "mongol_horseman",
+            "castle_guard",
+            "castle"
+          ],
+          "action": "surrender",
+          "view": "side"
+        }
+      ],
+      "narration": "What really happened: a second Mongol invasion of Hungary in twelve eighty-five failed.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "The catch",
+      "accentText": "An open question",
+      "art": [
+        {
+          "place": "interior",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "scholar",
+            "monk",
+            "scroll"
+          ],
+          "action": "think",
+          "view": "front"
+        }
+      ],
+      "narration": "The catch: no one knows if they meant to come back sooner.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "flash",
+      "text": "Turned back",
+      "narration": "They turned back.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "outro",
+      "text": "A different Europe?",
+      "items": [
+        "Different",
+        "The same"
+      ],
+      "narration": "So would Europe look different today, or would it be the same?",
+      "durationInFrames": 120
+    }
+  ]
+}

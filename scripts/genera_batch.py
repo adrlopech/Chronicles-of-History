@@ -271,8 +271,15 @@ def main() -> int:
         stats = format_stats()
         picks = pick_formats(stats, random.Random(args.seed), n=len(free), avoid=[x for x in args.avoid.split(",") if x])
     plan = []
-    for pick, (day, slot) in zip(picks, free):  # the best formats take the best slots (a topics file may pin "date": "YYYY-MM-DD" and "slot": "HH:MM")
-        day, slot = pick.get("date", str(day)), pick.get("slot", slot)
+    open_slots = iter(free)
+    for pick in picks:  # the best formats take the best slots; a topics entry that pins "date" and "slot" goes there, even outside the week
+        if pick.get("date") and pick.get("slot"):
+            day, slot = pick["date"], pick["slot"]
+        else:
+            nxt = next(open_slots, None)
+            if nxt is None:
+                break
+            day, slot = str(nxt[0]), pick.get("slot", nxt[1])
         when = datetime.strptime(f"{day} {slot}", "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
         local = when.astimezone(MADRID)
         plan.append({**pick, "date": str(day), "slot": slot, "publish_at": when.strftime("%Y-%m-%dT%H:%M:00Z"), "madrid": local.strftime("%H:%M"), "madrid_date": local.strftime("%Y-%m-%d")})
