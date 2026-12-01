@@ -1,4 +1,5 @@
-"""Updates the web portal's video list (docs/data/videos.json) from the channel's public RSS feed.
+"""Updates the web portal's video list (docs/data/videos.json) from the channel's public RSS feed, and its "coming up" list (docs/data/schedule.json)
+from the batch manifests (data/batches/*.json): the videos scheduled on YouTube whose publication time is still ahead.
 
 Run after publishing new videos:  python3 scripts/update_site_videos.py && python3 scripts/build_portal.py
 For every video of the feed it keeps: YouTube id, series, number, subtitle, era (from the history database or the topic's words) and the date. The cover comes from output/youtube/<title>/*.png
@@ -14,6 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "docs" / "data" / "videos.json"
+SCHEDULE = ROOT / "docs" / "data" / "schedule.json"
+RECENT = ROOT / "docs" / "assets" / "recent"
 CHANNEL_ID = "UCgD3S0sVUW-HWYm9b8PiRRA"  # @chroniclesofhistorytv
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 
@@ -46,21 +49,52 @@ def look_of(title: str, subtitle: str) -> str:
     return era_look(subtitle) or "manuscript"
 
 
-def cover_for(series: str, subtitle: str, vid: str):
+def save_cover(src: Path, vid: str) -> str:
+    """A 540 px wide JPEG copy of a cover PNG for the site: docs/assets/recent/<id>.jpg."""
     from PIL import Image
 
+    im = Image.open(src).convert("RGB")
+    im = im.resize((540, int(im.height * 540 / im.width)), Image.LANCZOS)
+    RECENT.mkdir(parents=True, exist_ok=True)
+    im.save(RECENT / f"{vid}.jpg", quality=82, optimize=True)
+    return f"assets/recent/{vid}.jpg"
+
+
+def cover_for(series: str, subtitle: str, vid: str):
+    if (RECENT / f"{vid}.jpg").is_file():  # already made (for example while the video was coming up)
+        return f"assets/recent/{vid}.jpg"
     want = norm(series + subtitle)
     for d in sorted((ROOT / "output" / "youtube").glob("*"), reverse=True):
         if norm(d.name) == want:
             pngs = sorted(d.glob("*.png"))
             if pngs:
-                im = Image.open(pngs[-1]).convert("RGB")
-                im = im.resize((540, int(im.height * 540 / im.width)), Image.LANCZOS)
-                dest = ROOT / "docs" / "assets" / "recent" / f"{vid}.jpg"
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                im.save(dest, quality=82, optimize=True)
-                return f"assets/recent/{vid}.jpg"
+                return save_cover(pngs[-1], vid)
     return None
+
+
+def upcoming(published: set) -> list:
+    """The scheduled videos still to come, from every batch manifest: id, series, number, title, era look, publication time (UTC) and cover."""
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc)
+    out = {}
+    for f in sorted((ROOT / "data" / "batches").glob("*.json")):
+        try:
+            entries = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(entries, list):
+            continue
+        for e in entries:
+            vid, when = e.get("video_id"), e.get("publish_at")
+            if not vid or not when or vid in published or e.get("public_now"):
+                continue
+            if datetime.strptime(when, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) <= now:
+                continue
+            series, n, sub = parse_title(e.get("title", ""))
+            cover = f"assets/recent/{vid}.jpg" if (RECENT / f"{vid}.jpg").is_file() else (save_cover(Path(e["cover"]), vid) if e.get("cover") and Path(e["cover"]).is_file() else None)
+            out[vid] = {"id": vid, "series": series, "number": n, "title": sub, "format": e.get("format"), "look": look_of(e.get("title", ""), sub), "publish_at": when, "cover": cover}
+    return sorted(out.values(), key=lambda v: v["publish_at"])
 
 
 def main() -> None:
@@ -79,6 +113,9 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(videos, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(videos)} videos -> {OUT.relative_to(ROOT)}; without cover: {[v['id'] for v in videos if not v['cover']]}")
+    soon = upcoming({v["id"] for v in videos})
+    SCHEDULE.write_text(json.dumps(soon, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{len(soon)} coming up -> {SCHEDULE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

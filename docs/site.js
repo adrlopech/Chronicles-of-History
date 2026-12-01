@@ -140,4 +140,70 @@
       requestAnimationFrame(loop);
     })();
   }
+
+  // the week: publishing days and times in the visitor's own time zone, the countdown to the next story, the sealed stories coming up
+  (function () {
+    var count = $('#count');
+    if (!count) return;
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var tzn = $('#tzname'); if (tzn) tzn.textContent = tz ? 'your time (' + tz.split('/').pop().replace(/_/g, ' ') + ')' : 'your time';
+    var hm = function (d) { return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+    var dayLabel = function (d) { return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
+    var when = function (d) { return dayLabel(d) + ' · ' + hm(d); };
+    var slots = (count.dataset.slots || '').split(',').filter(Boolean), pubDays = (count.dataset.days || '').split(',').filter(Boolean).map(Number);
+    var now = new Date();
+    // this week's days (Monday first, in UTC: the channel's days are UTC days)
+    var t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    var monday = t0 - ((new Date(t0).getUTCDay() + 6) % 7) * 864e5;
+    $$('.day').forEach(function (el) {
+      var wd = +el.dataset.wd, base = monday + wd * 864e5, bd = new Date(base);
+      var dn = $('.dnum', el); if (dn) dn.textContent = bd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      if (base === t0) el.classList.add('today');
+      $$('.slot', el).forEach(function (s) {
+        var p = s.dataset.utc.split(':'), at = new Date(base + (+p[0]) * 36e5 + (+p[1]) * 6e4);
+        var shift = Math.round((Date.UTC(at.getFullYear(), at.getMonth(), at.getDate()) - base) / 864e5);
+        s.textContent = hm(at) + (shift > 0 ? ' +1' : shift < 0 ? ' -1' : '');
+        s.title = when(at) + ' your time';
+        if (at < now) s.classList.add('past');
+      });
+    });
+    // sealed stories: local time, opened once their hour has passed
+    var next = null, nextCard = null;
+    $$('.up').forEach(function (c) {
+      var at = new Date(c.dataset.utc), w = $('.when', c);
+      if (at <= now) { c.classList.add('out'); if (w) w.textContent = 'Out now'; return; }
+      if (w) w.textContent = when(at);
+      if (!next || at < next) { next = at; nextCard = c; }
+    });
+    $$('.snext').forEach(function (s) { s.textContent = 'Next: ' + when(new Date(s.dataset.utc)); });
+    if (!next) { // nothing scheduled on the site: the next slot of the rhythm
+      for (var k = 0; k < 15 && !next; k++) {
+        var b = t0 + k * 864e5, wd = (new Date(b).getUTCDay() + 6) % 7;
+        if (pubDays.indexOf(wd) < 0) continue;
+        for (var j = 0; j < slots.length; j++) { var q = slots[j].split(':'), at2 = new Date(b + (+q[0]) * 36e5 + (+q[1]) * 6e4); if (at2 > now && (!next || at2 < next)) next = at2; }
+      }
+    }
+    var cdn = $('#cdnext');
+    if (cdn) cdn.textContent = nextCard ? $('.up-txt b', nextCard).textContent + ' · ' + $('.up-txt span', nextCard).textContent + ' · ' + when(next) : (next ? when(next) : '');
+    var nw = $('#nextwhen');
+    var units = { d: $('[data-u=d]', count), h: $('[data-u=h]', count), m: $('[data-u=m]', count), s: $('[data-u=s]', count) };
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    (function tick() {
+      if (!next) return;
+      var left = Math.max(0, next - new Date()), sec = Math.floor(left / 1000);
+      var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+      units.d.textContent = d; units.h.textContent = pad(h); units.m.textContent = pad(m); units.s.textContent = pad(s);
+      if (nw) nw.textContent = when(next) + ' · in ' + (d ? d + 'd ' : '') + h + 'h ' + pad(m) + 'm';
+      if (left > 0) setTimeout(tick, 1000 - (Date.now() % 1000));
+    })();
+  })();
+
+  // a series card opens the library filtered by that series
+  $$('.scard').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var chip = $('.chip[data-f=series][data-v="' + c.dataset.series + '"]');
+      if (chip) chip.click();
+    });
+  });
 })();

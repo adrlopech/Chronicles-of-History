@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Chronicles of History//Schedule//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:The Chronicles of History
+BEGIN:VEVENT
+UID:chronicles-1600@adrlopech.github.io
+DTSTAMP:20261130T000000Z
+DTSTART:20261130T160000Z
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR
+SUMMARY:New story on The Chronicles of History
+DESCRIPTION:A new hand-drawn history short on YouTube and TikTok. https://www.youtube.com/@chroniclesofhistorytv
+URL:https://www.youtube.com/@chroniclesofhistorytv
+END:VEVENT
+BEGIN:VEVENT
+UID:chronicles-2200@adrlopech.github.io
+DTSTAMP:20261130T000000Z
+DTSTART:20261130T220000Z
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR
+SUMMARY:New story on The Chronicles of History
+DESCRIPTION:A new hand-drawn history short on YouTube and TikTok. https://www.youtube.com/@chroniclesofhistorytv
+URL:https://www.youtube.com/@chroniclesofhistorytv
+END:VEVENT
+END:VCALENDAR

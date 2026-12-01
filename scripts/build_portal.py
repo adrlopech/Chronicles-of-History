@@ -10,6 +10,12 @@ from pathlib import Path
 D = Path(__file__).resolve().parent.parent / "docs"
 BASE = "https://adrlopech.github.io/Chronicles-of-History"
 VIDEOS = json.loads((D / "data" / "videos.json").read_text(encoding="utf-8"))  # scripts/update_site_videos.py keeps it current
+_SCHED = D / "data" / "schedule.json"
+SCHEDULE = json.loads(_SCHED.read_text(encoding="utf-8")) if _SCHED.is_file() else []  # the videos still to come (same script, from the batch manifests)
+_BATCH = (D.parent / "scripts" / "genera_batch.py").read_text(encoding="utf-8")
+SLOTS_UTC = re.findall(r'"(\d\d:\d\d)"', re.search(r"DEFAULT_SLOTS_UTC = \[(.*?)\]", _BATCH).group(1))  # the publishing rhythm, read from the batch so the site follows it
+PUBLISH_DAYS = [int(x) for x in re.findall(r"\d", re.search(r"PUBLISH_DAYS = \((.*?)\)", _BATCH).group(1))]  # 0 = Monday
+DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 YT = "https://www.youtube.com/@chroniclesofhistorytv"
 TT = "https://www.tiktok.com/@chroniclesofhistorytv"
 REPO = "https://github.com/adrlopech/Chronicles-of-History"
@@ -122,6 +128,11 @@ COVERS = [
 ERA_OF = {v: k for k, v in SLUG.items()}  # look slug -> era name
 
 
+def rhythm() -> str:
+    days = [DAY_NAMES[d] for d in PUBLISH_DAYS]
+    return ", ".join(days[:-1]) + " and " + days[-1] if len(days) > 1 else days[0]
+
+
 def vdate(iso: str) -> str:
     d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
     return f'<time datetime="{iso}">{d.day} {d.strftime("%b %Y")}</time>'
@@ -140,6 +151,7 @@ THEME_DOT = {"gilded": "#D9A441", "sepia": "#C8642A", "ember": "#FF6A3D", "regal
 FAQ = [
     ("Is it made with AI?", "The scripts are drafted with AI language models and then checked by an automated fact-check pass; the owner picks the formats. The narration is a synthetic voice and every picture is drawn by code. Nothing is filmed and no archive footage is used."),
     ("Are the stories true?", "Facts come first: every date, name and figure must be real and well documented, and where historians disagree the video says so. Mistakes can still happen: if you spot one, tell us and we will correct or remove the video."),
+    ("When do new stories come out?", "Two new stories every Monday, Wednesday and Friday, on YouTube and TikTok at the same time: late afternoon and late evening in Europe, late morning and late afternoon on the US East Coast. The calendar on this page shows the times in your own time zone."),
     ("Why just over a minute?", "Every story runs between 62 and 90 seconds: long enough for a beginning, a turn and an ending, short enough to watch in one go."),
     ("Where do the maps come from?", "They are drawn from real coastlines (Natural Earth, public domain) in the style of an old treasure map, with the real position of every place in the story."),
     ("Do you collect data about me?", "No. This site has no cookies, no analytics and loads nothing from other companies. Read the Privacy Policy."),
@@ -234,7 +246,7 @@ def head(title: str, desc: str, fname: str) -> str:
 <body>
 <a class="skip" href="#main">Skip to content</a><div id="progress"></div><div class="grain"></div><div class="glow" id="glow"></div><canvas id="embers" aria-hidden="true"></canvas>
 <header class="top"><nav aria-label="Main"><a href="index.html" class="brand"><img src="logo.png" alt="" width="40" height="40"><span>The Chronicles <b>of History</b></span></a>
-<ul id="menu"><li><a href="index.html#stories">Stories</a></li><li><a href="index.html#library">Library</a></li><li><a href="index.html#eras">Eras</a></li><li><a href="index.html#how">How it&rsquo;s made</a></li><li><a href="index.html#colour">Colours</a></li><li><a href="index.html#faq">FAQ</a></li></ul>
+<ul id="menu"><li><a href="index.html#stories">Stories</a></li><li><a href="index.html#week">This week</a></li><li><a href="index.html#library">Library</a></li><li><a href="index.html#series">Series</a></li><li><a href="index.html#eras">Eras</a></li><li><a href="index.html#how">How it&rsquo;s made</a></li><li><a href="index.html#faq">FAQ</a></li></ul>
 <a class="btn sm" href="{YT}" target="_blank" rel="noopener"><span>Watch</span></a><button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button></nav></header>
 '''
 
@@ -253,12 +265,76 @@ def kicker(n: str, text: str) -> str:
     return f'<p class="kicker rv"><i></i>Chapter {n} &middot; {text}<i></i></p>'
 
 
+def utc_label(iso: str) -> str:
+    """The no-JavaScript text of a publication time (the script rewrites it in the visitor's own time zone)."""
+    d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return f'{d.strftime("%a")} {d.day} {d.strftime("%b")}, {d.strftime("%H:%M")} UTC'
+
+
+def ics() -> str:
+    """docs/chronicles.ics: the publishing rhythm as weekly repeating events (one per slot), for any calendar app."""
+    byday = ",".join(["MO", "TU", "WE", "TH", "FR", "SA", "SU"][d] for d in PUBLISH_DAYS)
+    start = datetime(2026, 11, 30)  # a Monday: the first week of this rhythm
+    ev = []
+    for t in SLOTS_UTC:
+        hh, mm = t.split(":")
+        ev.append("BEGIN:VEVENT\r\n"
+                  f"UID:chronicles-{hh}{mm}@adrlopech.github.io\r\nDTSTAMP:{start.strftime('%Y%m%d')}T000000Z\r\n"
+                  f"DTSTART:{start.strftime('%Y%m%d')}T{hh}{mm}00Z\r\nDURATION:PT15M\r\nRRULE:FREQ=WEEKLY;BYDAY={byday}\r\n"
+                  f"SUMMARY:New story on The Chronicles of History\r\nDESCRIPTION:A new hand-drawn history short on YouTube and TikTok. {YT}\r\nURL:{YT}\r\n"
+                  "END:VEVENT\r\n")
+    return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//The Chronicles of History//Schedule//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:The Chronicles of History\r\n" + "".join(ev) + "END:VCALENDAR\r\n"
+
+
+def week_section() -> str:
+    """Chapter II: the publishing week (the visitor's own times), a live countdown to the next story and the sealed stories coming up."""
+    days = "".join(
+        f'<div class="day{" pub" if i in PUBLISH_DAYS else ""}" data-wd="{i}"><b>{DAY_NAMES[i][:3]}</b><small class="dnum"></small>'
+        + ("".join(f'<span class="slot" data-utc="{t}">{t} UTC</span>' for t in SLOTS_UTC) if i in PUBLISH_DAYS else '<span class="rest">ink drying</span>')
+        + "</div>"
+        for i in range(7)
+    )
+    first = SCHEDULE[0] if SCHEDULE else None
+    count = (f'<div class="count rv" id="count" data-next="{first["publish_at"] if first else ""}" data-slots="{",".join(SLOTS_UTC)}" data-days="{",".join(map(str, PUBLISH_DAYS))}">'
+             '<small>The next story is unsealed in</small><div class="cd">'
+             + "".join(f'<div><b data-u="{u}">--</b><span>{n}</span></div>' for u, n in [("d", "days"), ("h", "hours"), ("m", "minutes"), ("s", "seconds")])
+             + f'</div><p class="cdnext" id="cdnext">{f"{first['series']} #{first['number']} &middot; {first['title']}" if first else ""}</p></div>')
+    cards = "".join(
+        f'<a class="up rv" style="--d:{i * .07}s" data-utc="{v["publish_at"]}" href="https://www.youtube.com/shorts/{v["id"]}" target="_blank" rel="noopener">'
+        f'<div class="up-img">' + (f'<img src="{v["cover"]}" alt="" width="540" height="960" loading="lazy">' if v.get("cover") else "") + f'<span class="wax" aria-hidden="true">{v["series"][:1]}</span></div>'
+        f'<div class="up-txt"><small class="when">{utc_label(v["publish_at"])}</small><b>{v["series"]} #{v["number"]}</b><span>{v["title"]}</span><em class="uera">{ERA_OF.get(v.get("look", ""), "")}</em></div></a>'
+        for i, v in enumerate(SCHEDULE[:6])
+    )
+    sealed = (f'<h3 class="h3 rv">Sealed and waiting</h3><p class="sub rv small">Already drawn, narrated and scheduled. Each one opens at its hour.</p><div class="ups">{cards}</div>' if cards else "")
+    return f'''<section class="block week" id="week"><div class="container">{kicker("II", "This week")}<h2 class="rv">Three days, <em>six stories</em></h2>
+<p class="sub rv">Two new stories every {rhythm()}, on YouTube and TikTok at once. Times are shown in <b id="tzname">UTC</b>.</p>
+{count}<div class="days rv" id="days">{days}</div><p class="addcal rv"><a class="btn ghost sm" href="chronicles.ics" download><span>&#10022; Add the schedule to my calendar</span></a></p>{sealed}</div></section>'''
+
+
+def series_section() -> str:
+    """Chapter IV: the eight series, each with its episodes so far and the next one to come."""
+    cards = []
+    for i, (name, desc) in enumerate(FORMATS):
+        done = [v for v in VIDEOS if v["series"] == name]
+        soon = [v for v in SCHEDULE if v["series"] == name]
+        pile = [v for v in (done + soon) if v.get("cover")][:3]
+        stack = "".join(f'<img src="{v["cover"]}" alt="" width="540" height="960" loading="lazy" style="--o:{j - (len(pile) - 1) / 2:g}"' + (' class="sealed"' if v in soon else "") + ">" for j, v in enumerate(pile))
+        n = len(done)
+        meta = f'{n} episode{"s" if n != 1 else ""}' if n else "No episode yet"
+        nxt = f'<small class="snext" data-utc="{soon[0]["publish_at"]}">Next: {utc_label(soon[0]["publish_at"])}</small>' if soon else ""
+        cards.append(f'<a class="scard rv{" empty" if not stack else ""}" style="--d:{i * .06}s" href="#library" data-series="{name}"><div class="sstack">{stack or "<i></i>"}</div>'
+                     f'<div class="stxt"><b>{name}</b><span>{desc}</span><small>{meta}</small>{nxt}</div></a>')
+    return f'''<section class="block" id="series"><div class="container">{kicker("IV", "The series")}<h2 class="rv">Eight series, <em>one chronicle</em></h2>
+<p class="sub rv">Every story belongs to a series with its own shape. Pick one to see its episodes on the shelf.</p><div class="series">{"".join(cards)}</div></div></section>'''
+
+
 def index() -> str:
-    ring = "TRUE STORIES &#10022; DRAWN ALIVE &#10022; A NEW STORY EVERY DAY &#10022;"
+    ring = "TRUE STORIES &#10022; DRAWN ALIVE &#10022; SIX STORIES A WEEK &#10022;"
     hero = f'''<section class="hero" id="top">
 <div class="rays"></div><div class="sun" data-speed="0.12"></div>
 <div class="skyline s1" data-speed="0.10" data-mx="10">{skyline()}</div>
 <div class="hero-in">
+<a class="nextpill rv" style="--d:.2s" href="#week"><i></i><span>Next story</span> <b id="nextwhen">{rhythm()}</b></a>
 <div class="seal rv zoom" data-mx="-14"><svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="circ" d="M150,150 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0"/></defs><text><textPath href="#circ" startOffset="0" textLength="765" lengthAdjust="spacing">{ring}</textPath></text></svg><img src="logo.png" alt="The Chronicler, mascot of The Chronicles of History" width="220" height="220"></div>
 <h1 class="title"><span class="w">The</span> <span class="w">Chronicles</span> <span class="w">of</span> <span class="w">History</span></h1>
 <p class="tag rv" style="--d:.7s">Short, narrated, hand-drawn stories from every age of the world.<br>Six true stories a week, in just over a minute.</p>
@@ -289,20 +365,23 @@ def index() -> str:
         f'<div class="lc-txt"><b>{v["series"]} #{v["number"]}</b><span>{v["title"]}</span><small>{ERA_OF.get(v["look"], "")} &middot; {vdate(v["published"])}</small></div></a>'
         for v in VIDEOS
     )
-    library = f'''<section class="block" id="library"><div class="container">{kicker("II", "The library")}<h2 class="rv">Every story, <em>one shelf</em></h2>
+    library = f'''<section class="block" id="library"><div class="container">{kicker("III", "The library")}<h2 class="rv">Every story, <em>one shelf</em></h2>
 <p class="sub rv">New stories join the shelf every Monday, Wednesday and Friday. Filter by era or by series.</p>{feat}
 <div class="chips rv">{chips_e}</div><div class="chips rv">{chips_s}</div><div class="lib" id="lib">{cards}</div><p class="empty" id="libempty" hidden>No story matches that mix yet.</p></div></section>'''
 
+    week = week_section()
+    series = series_section()
+
     nums = [(vocab_count("PEOPLE"), "historical characters"), (vocab_count("ANIMALS"), "animals"), (vocab_count("STRUCTURES"), "structures"), (vocab_count("ACTIONS"), "actions"), (11, "eras"), (7, "colour themes")]
-    numbers = f'''<section class="block numbers" id="numbers"><div class="container">{kicker("III", "The workshop")}<h2 class="rv">A whole world, <em>drawn by code</em></h2>
+    numbers = f'''<section class="block numbers" id="numbers"><div class="container">{kicker("V", "The workshop")}<h2 class="rv">A whole world, <em>drawn by code</em></h2>
 <div class="nums">{"".join(f'<div class="num rv" style="--d:{i * .08}s"><strong data-to="{n}">0</strong><span>{t}</span></div>' for i, (n, t) in enumerate(nums))}</div>
-<div class="fmts rv">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in FORMATS)}</div></div></section>'''
+</div></section>'''
 
     eras = "".join(
         f'<article class="era rv {"l" if i % 2 == 0 else "r"}" style="--a:{a};--b:{b}"><span class="dot"></span><div class="card"><div class="pic"><img src="assets/eras/{SLUG[n]}.svg" alt="Drawing of {n}: {d}" loading="lazy" width="1280" height="1000"></div><div class="txt"><small>{yrs}</small><h3>{n}</h3><p>{d}</p></div><i class="bar"></i></div></article>'
         for i, (n, yrs, d, a, b) in enumerate(ERAS)
     )
-    era_sec = f'''<section class="block" id="eras"><div class="container">{kicker("IV", "Eleven eras")}<h2 class="rv">Travel through <em>time</em></h2>
+    era_sec = f'''<section class="block" id="eras"><div class="container">{kicker("VIII", "Eleven eras")}<h2 class="rv">Travel through <em>time</em></h2>
 <p class="sub rv">Each story is drawn in the look of its own age: its typefaces, frames and buildings, with every anachronism removed.</p>
 <div class="tl" id="tl"><div class="line"><i id="tlfill"></i></div>{eras}</div></div></section>'''
 
@@ -310,7 +389,7 @@ def index() -> str:
         f'<li class="step rv" style="--d:{(i % 3) * .1}s"><div class="fig">{STEP_ART[i]}<span class="n">{i + 1}</span></div><div class="stxt"><b>{ti}</b><p>{d}</p></div></li>'
         for i, (ti, d) in enumerate(STEPS)
     )
-    how = f'''<section class="block" id="how"><div class="container">{kicker("V", "How it&rsquo;s made")}<h2 class="rv">From a spark to a <em>scroll</em></h2>
+    how = f'''<section class="block" id="how"><div class="container">{kicker("VII", "How it&rsquo;s made")}<h2 class="rv">From a spark to a <em>scroll</em></h2>
 <p class="sub rv">One person, a pipeline of software and a strict editor: no story leaves without passing every gate.</p>
 <ol class="steps">{steps}</ol></div></section>'''
 
@@ -323,20 +402,20 @@ def index() -> str:
     thumbs = "".join(f'<img src="assets/themes/{k}.jpg" alt="Cover in the {n} colour theme" class="tsl{" on" if i == 0 else ""}" data-k="{k}" loading="lazy" width="540" height="960">' for i, (k, n) in enumerate(THEMES))
     btns = "".join(f'<button type="button" class="tb{" on" if i == 0 else ""}" data-k="{k}" data-desc="{THEME_DESC[k]}"><i style="background:{THEME_DOT[k]}"></i>{n}</button>' for i, (k, n) in enumerate(THEMES))
     colour = f'''<section class="block colour" id="colour"><div class="container two rev">
-<div class="phone big rv zoom"><div class="bezel"><div class="stack">{thumbs}</div><span class="shine"></span></div></div>
-<div class="copy">{kicker("VII", "Seven colour styles")}<h2 class="rv">Always brown and gold, <em>never the same</em></h2>
+<div class="phone big rv zoom"><div class="bezel"><div class="sstack">{thumbs}</div><span class="shine"></span></div></div>
+<div class="copy">{kicker("IX", "Seven colour styles")}<h2 class="rv">Always brown and gold, <em>never the same</em></h2>
 <p class="sub rv">A palette of parchment, leather, brick and gold leaf, dressed in seven moods that rotate from video to video. Pick one and watch the cover change.</p>
 <div class="tbs rv" id="tbs">{btns}</div><p class="tname rv" id="tname">{THEME_DESC["gilded"]}</p></div></div></section>'''
 
     faq = "".join(f'<details class="rv" style="--d:{i * .05}s"><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ))
-    faq_sec = f'<section class="block" id="faq"><div class="container narrow">{kicker("VIII", "Questions")}<h2 class="rv">Before you <em>ask</em></h2>{faq}</div></section>'
+    faq_sec = f'<section class="block" id="faq"><div class="container narrow">{kicker("X", "Questions")}<h2 class="rv">Before you <em>ask</em></h2>{faq}</div></section>'
 
     cta = f'''<section class="finale"><div class="burst"><div class="rays small"></div></div><div class="container"><div class="medal"><img class="rv zoom" src="logo.png" alt="" width="120" height="120"></div>
 <h2 class="rv">History is better<br><em>when it is told well</em></h2><p class="sub rv">Join the chronicle. New stories every Monday, Wednesday and Friday, on both channels.</p>
 <div class="cta rv"><a class="btn" href="{YT}" target="_blank" rel="noopener"><span>Subscribe on YouTube</span></a><a class="btn ghost" href="{TT}" target="_blank" rel="noopener"><span>Follow on TikTok</span></a></div></div></section>'''
 
     return (head("The Chronicles of History | true stories, drawn alive", "Narrated, hand-drawn history shorts of just over a minute on YouTube and TikTok. New real stories every Monday, Wednesday and Friday.", "index.html")
-            + hero + '<main id="main">' + stories + library + numbers + era_sec + how + mapsec + colour + faq_sec + cta + "</main>" + foot())
+            + hero + '<main id="main">' + stories + week + library + series + numbers + era_sec + how + mapsec + colour + faq_sec + cta + "</main>" + foot())
 
 
 SWATCHES = [("Obsidian", "#100B07", "Backgrounds"), ("Leather", "#1E140C", "Panels"), ("Umber", "#2A1C10", "Cards"), ("Gold", "#D9A441", "Accents, rules"), ("Gold light", "#F0CB7A", "Headings"),
@@ -485,8 +564,49 @@ h2 em{font-style:normal;background:linear-gradient(180deg,#FFF3C8,var(--gold) 70
 .num{text-align:center;padding:26px 10px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,233,168,.06),rgba(255,233,168,0));position:relative;overflow:hidden}
 .num:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(217,164,65,.28),transparent 65%);opacity:0;transition:.4s}.num:hover:before{opacity:1}
 .num strong{display:block;font:900 clamp(44px,6vw,70px)/1 var(--disp);background:linear-gradient(180deg,#FFF3C8,var(--gold) 70%,#9A6B1F);-webkit-background-clip:text;background-clip:text;color:transparent}.num span{display:block;font:600 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--paper2);margin-top:6px}
-.fmts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.fmts div{padding:14px 18px;border-left:3px solid var(--gold);background:rgba(255,233,168,.05);border-radius:0 12px 12px 0;transition:.3s}.fmts div:hover{background:rgba(217,164,65,.16);transform:translateX(6px)}
-.fmts b{display:block;font:700 15px var(--disp);color:var(--gold2);letter-spacing:.06em}.fmts span{font-size:15px;color:var(--paper2)}
+.nextpill{display:inline-flex;align-items:center;gap:10px;margin:0 auto 18px;padding:9px 18px 9px 14px;border:1px solid rgba(217,164,65,.55);border-radius:999px;background:rgba(16,11,7,.55);color:var(--paper2);font:600 13px var(--disp);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;backdrop-filter:blur(6px);transition:.3s}
+.nextpill:hover{border-color:var(--gold3);color:var(--paper)}.nextpill b{color:var(--gold3);font-weight:700;letter-spacing:.06em;text-transform:none;font-family:var(--body);font-size:15px}
+.nextpill i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(217,164,65,.7);animation:beat 2s infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(217,164,65,.7)}70%{box-shadow:0 0 0 12px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
+.week .sub b{color:var(--gold2);font-weight:600}
+.count{max-width:760px;margin:0 auto 46px;padding:30px 26px 24px;text-align:center;border:1px solid var(--line);border-radius:22px;background:radial-gradient(120% 120% at 50% 0,rgba(217,164,65,.2),rgba(20,13,8,.85) 65%);box-shadow:0 30px 80px #0008,inset 0 1px 0 rgba(255,233,168,.12);position:relative;overflow:hidden}
+.count:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,rgba(240,203,122,.12),transparent 30%);animation:spin 18s linear infinite;pointer-events:none}
+.count small{position:relative;display:block;font:600 12px var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--paper2);margin-bottom:14px}
+.cd{position:relative;display:flex;justify-content:center;gap:clamp(10px,3vw,28px)}.cd div{min-width:clamp(64px,14vw,110px)}
+.cd b{display:block;font:900 clamp(40px,7vw,78px)/1 var(--disp);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF3C8,var(--gold) 70%,#9A6B1F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd span{display:block;margin-top:6px;font:600 11px var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--paper2)}
+.cdnext{position:relative;margin-top:16px;color:var(--gold2);font-size:18px;font-style:italic}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:0 auto 26px;max-width:1000px}.addcal{text-align:center;margin-bottom:70px}
+.day{position:relative;padding:16px 8px 14px;text-align:center;border:1px dashed rgba(90,65,38,.8);border-radius:16px;background:rgba(30,20,12,.45);opacity:.55;transition:.3s}
+.day b{display:block;font:700 15px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--paper2)}.day .dnum{display:block;font-size:13px;color:var(--paper2);margin:2px 0 10px;min-height:1em}
+.day .rest{display:block;font-size:13px;font-style:italic;color:var(--paper2);opacity:.8}
+.day.pub{opacity:1;border:1px solid var(--line);background:linear-gradient(180deg,rgba(217,164,65,.16),rgba(30,20,12,.7));box-shadow:0 14px 40px #0006}.day.pub b{color:var(--gold3)}
+.day.pub:hover{border-color:var(--gold);transform:translateY(-4px)}
+.slot{display:block;margin:6px auto 0;max-width:110px;padding:6px 4px;border-radius:999px;border:1px solid rgba(217,164,65,.5);background:rgba(16,11,7,.6);color:var(--gold2);font:700 14px var(--body);font-variant-numeric:tabular-nums}
+.slot.past{opacity:.45;text-decoration:line-through}.day.today{outline:2px solid var(--gold);outline-offset:3px}.day.today:after{content:"today";position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:1px 10px;border-radius:999px;background:var(--gold);color:#2A1A08;font:700 10px var(--disp);letter-spacing:.18em;text-transform:uppercase}
+.h3{text-align:center;font:700 clamp(22px,3vw,30px) var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}.sub.small{font-size:16px;margin-bottom:28px}
+.ups{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.up{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(42,28,16,.75);transition:transform .35s,border-color .35s,box-shadow .35s}
+.up:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--gold);box-shadow:0 18px 44px rgba(217,164,65,.25)}
+.up-img{position:relative;overflow:hidden}.up-img img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;filter:blur(7px) sepia(.5) brightness(.6);transform:scale(1.08);transition:filter .6s,transform .6s}
+.up:hover .up-img img,.up.out .up-img img{filter:none;transform:none}
+.wax{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;display:grid;place-items:center;border-radius:50%;font:900 26px var(--disp);color:#F6D9B8;background:radial-gradient(circle at 35% 30%,#d36a4c,#8E2F1E 60%,#5E1C10);box-shadow:0 6px 18px #000a,inset 0 2px 0 rgba(255,255,255,.25),inset 0 -4px 8px rgba(0,0,0,.35);border:2px dashed rgba(246,217,184,.35);transition:transform .5s,opacity .5s}
+.up:hover .wax,.up.out .wax{transform:scale(.4) rotate(40deg);opacity:0}
+.up-txt{padding:12px 12px 14px}.up-txt .when{display:block;font:700 11px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.up.out .when{color:var(--gold3)}
+.up-txt b{display:block;margin-top:6px;font:700 13px var(--disp);color:var(--gold2);letter-spacing:.05em}.up-txt span{display:block;font-size:15px;line-height:1.3;color:var(--paper)}.up-txt .uera{display:block;margin-top:6px;font-size:13px;color:var(--paper2)}
+.series{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.scard{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;background:linear-gradient(180deg,rgba(255,233,168,.06),rgba(30,20,12,.7));transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.scard:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(217,164,65,.25),transparent 60%);opacity:0;transition:.4s}.scard:hover:before{opacity:1}
+.scard:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 44px rgba(217,164,65,.2)}
+.sstack{position:relative;height:170px;margin-bottom:14px}.sstack img{position:absolute;left:50%;top:0;width:90px;height:160px;object-fit:cover;border-radius:10px;border:2px solid #6a4a20;box-shadow:0 12px 26px #000a;transform:translateX(calc(-50% + var(--o) * 46px)) rotate(calc(var(--o) * 8deg));transition:transform .45s}
+.sstack img.sealed{filter:blur(4px) sepia(.6) brightness(.6)}
+.scard:hover .sstack img{transform:translateX(calc(-50% + var(--o) * 58px)) rotate(calc(var(--o) * 12deg)) translateY(-4px)}
+.sstack i{position:absolute;left:50%;top:10px;width:90px;height:150px;margin-left:-45px;border:2px dashed var(--line);border-radius:10px;background:repeating-linear-gradient(45deg,rgba(90,65,38,.25) 0 8px,transparent 8px 16px)}
+.stxt b{display:block;font:700 18px var(--disp);color:var(--gold3);letter-spacing:.06em}.stxt span{display:block;margin:4px 0 10px;color:var(--paper2);font-size:15px;line-height:1.35}
+.stxt small{display:inline-block;font:700 11px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.stxt .snext{display:block;margin-top:6px;color:var(--paper2);letter-spacing:.08em}
+@media(max-width:1020px){.ups{grid-template-columns:repeat(3,1fr)}.series{grid-template-columns:repeat(2,1fr)}.days{gap:6px}.slot{font-size:12px}}
+@media(max-width:620px){.days{grid-template-columns:repeat(4,1fr)}.day:not(.pub){display:none}.days{grid-template-columns:repeat(3,1fr)}.ups{grid-template-columns:repeat(2,1fr);gap:12px}.series{grid-template-columns:repeat(2,1fr);gap:12px}.scard{padding:12px 12px 14px}.sstack{height:124px}.sstack img{width:64px;height:114px;transform:translateX(calc(-50% + var(--o) * 30px)) rotate(calc(var(--o) * 8deg))}.stxt b{font-size:15px}.stxt span{font-size:13px}.count{padding:22px 12px 18px}}
+@media(prefers-reduced-motion:reduce){.count:before,.nextpill i{animation:none}}
 /* timeline */
 .tl{position:relative;max-width:980px;margin:60px auto 0}.tl .line{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--line);border-radius:2px}
 .tl .line i{display:block;width:100%;height:0;background:linear-gradient(180deg,var(--gold3),var(--gold),var(--brick));box-shadow:0 0 16px var(--gold);border-radius:2px}
@@ -728,6 +848,72 @@ JS = r'''(function () {
       requestAnimationFrame(loop);
     })();
   }
+
+  // the week: publishing days and times in the visitor's own time zone, the countdown to the next story, the sealed stories coming up
+  (function () {
+    var count = $('#count');
+    if (!count) return;
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var tzn = $('#tzname'); if (tzn) tzn.textContent = tz ? 'your time (' + tz.split('/').pop().replace(/_/g, ' ') + ')' : 'your time';
+    var hm = function (d) { return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+    var dayLabel = function (d) { return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
+    var when = function (d) { return dayLabel(d) + ' · ' + hm(d); };
+    var slots = (count.dataset.slots || '').split(',').filter(Boolean), pubDays = (count.dataset.days || '').split(',').filter(Boolean).map(Number);
+    var now = new Date();
+    // this week's days (Monday first, in UTC: the channel's days are UTC days)
+    var t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    var monday = t0 - ((new Date(t0).getUTCDay() + 6) % 7) * 864e5;
+    $$('.day').forEach(function (el) {
+      var wd = +el.dataset.wd, base = monday + wd * 864e5, bd = new Date(base);
+      var dn = $('.dnum', el); if (dn) dn.textContent = bd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      if (base === t0) el.classList.add('today');
+      $$('.slot', el).forEach(function (s) {
+        var p = s.dataset.utc.split(':'), at = new Date(base + (+p[0]) * 36e5 + (+p[1]) * 6e4);
+        var shift = Math.round((Date.UTC(at.getFullYear(), at.getMonth(), at.getDate()) - base) / 864e5);
+        s.textContent = hm(at) + (shift > 0 ? ' +1' : shift < 0 ? ' -1' : '');
+        s.title = when(at) + ' your time';
+        if (at < now) s.classList.add('past');
+      });
+    });
+    // sealed stories: local time, opened once their hour has passed
+    var next = null, nextCard = null;
+    $$('.up').forEach(function (c) {
+      var at = new Date(c.dataset.utc), w = $('.when', c);
+      if (at <= now) { c.classList.add('out'); if (w) w.textContent = 'Out now'; return; }
+      if (w) w.textContent = when(at);
+      if (!next || at < next) { next = at; nextCard = c; }
+    });
+    $$('.snext').forEach(function (s) { s.textContent = 'Next: ' + when(new Date(s.dataset.utc)); });
+    if (!next) { // nothing scheduled on the site: the next slot of the rhythm
+      for (var k = 0; k < 15 && !next; k++) {
+        var b = t0 + k * 864e5, wd = (new Date(b).getUTCDay() + 6) % 7;
+        if (pubDays.indexOf(wd) < 0) continue;
+        for (var j = 0; j < slots.length; j++) { var q = slots[j].split(':'), at2 = new Date(b + (+q[0]) * 36e5 + (+q[1]) * 6e4); if (at2 > now && (!next || at2 < next)) next = at2; }
+      }
+    }
+    var cdn = $('#cdnext');
+    if (cdn) cdn.textContent = nextCard ? $('.up-txt b', nextCard).textContent + ' · ' + $('.up-txt span', nextCard).textContent + ' · ' + when(next) : (next ? when(next) : '');
+    var nw = $('#nextwhen');
+    var units = { d: $('[data-u=d]', count), h: $('[data-u=h]', count), m: $('[data-u=m]', count), s: $('[data-u=s]', count) };
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    (function tick() {
+      if (!next) return;
+      var left = Math.max(0, next - new Date()), sec = Math.floor(left / 1000);
+      var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+      units.d.textContent = d; units.h.textContent = pad(h); units.m.textContent = pad(m); units.s.textContent = pad(s);
+      if (nw) nw.textContent = when(next) + ' · in ' + (d ? d + 'd ' : '') + h + 'h ' + pad(m) + 'm';
+      if (left > 0) setTimeout(tick, 1000 - (Date.now() % 1000));
+    })();
+  })();
+
+  // a series card opens the library filtered by that series
+  $$('.scard').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var chip = $('.chip[data-f=series][data-v="' + c.dataset.series + '"]');
+      if (chip) chip.click();
+    });
+  });
 })();
 '''
 
@@ -748,6 +934,7 @@ def build() -> None:
     e404 = (head("Page not found | The Chronicles of History", "Page not found.", "404.html").replace("<head>", f'<head><base href="{BASE}/">', 1)
             + '<main id="main" class="e404"><div><div class="rays small"></div><p class="kicker"><i></i>Error 404<i></i></p><h1 class="title" style="font-size:clamp(40px,9vw,100px)"><span class="w">Lost</span> <span class="w">to</span> <span class="w">history</span></h1><p class="sub">This page is not in the archive.</p><div class="cta"><a class="btn" href="index.html"><span>Back to the chronicles</span></a></div></div></main>' + foot())
     (D / "404.html").write_text(e404, encoding="utf-8")
+    (D / "chronicles.ics").write_text(ics(), encoding="utf-8", newline="")
     (D / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     (D / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}/{p}</loc><lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod></url>\n" for p in ["", "presskit.html", "terms.html", "privacy.html"]) + "</urlset>\n", encoding="utf-8")
 
