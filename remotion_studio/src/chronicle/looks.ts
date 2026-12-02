@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { ERA_ACCENTS, THEMES, Sky } from './palette';
-import { BASKERVILLE, BASKERVILLE_ITALIC, CARDO, CARDO_ITALIC, CINZEL, CORMORANT, ELITE, FELL, FELL_ITALIC, GARAMOND, GARAMOND_ITALIC, MARCELLUS, PLAYFAIR, PLAYFAIR_ITALIC, SPACE, ANTON, BEBAS, ABRIL, OSWALD, MARKER, CINZEL_DECO, SHIPPORI, RYE, ORBITRON } from './fonts';
+import { BASKERVILLE, BASKERVILLE_ITALIC, CARDO, CARDO_ITALIC, CINZEL, CORMORANT, ELITE, FELL, FELL_ITALIC, GARAMOND, GARAMOND_ITALIC, MARCELLUS, PLAYFAIR, PLAYFAIR_ITALIC, SPACE, MARKER, CINZEL_DECO, SHIPPORI, RYE, ORBITRON } from './fonts';
 
 /**
  * A LOOK is an ERA: the paper, the ink, the typefaces and the frame of one period of history. The pipeline picks one per video (services/looks.py) from the topic.
@@ -62,19 +62,6 @@ export const useLook = () => useContext(LookCtx);
 
 /** The on-screen style of every video: modern and graphic. The drawing is the hero, so type is white and bold on a dark scrim, one bright accent per era, no paper. The era look still sets the picture's colours and these accents. */
 const BRIGHT = ERA_ACCENTS;
-const HEAD: Record<string, { font: string; weight: number; k: number }> = {
-  antiquity: { font: CINZEL, weight: 800, k: 0.8 },
-  manuscript: { font: PLAYFAIR, weight: 900, k: 0.74 },
-  seachart: { font: ABRIL, weight: 400, k: 0.7 },
-  empire: { font: PLAYFAIR, weight: 900, k: 0.74 },
-  industrial: { font: ANTON, weight: 400, k: 0.52 },
-  wartime: { font: BEBAS, weight: 400, k: 0.46 },
-  prehistory: { font: MARKER, weight: 400, k: 0.62 },
-  renaissance: { font: CINZEL_DECO, weight: 900, k: 0.82 },
-  orient: { font: SHIPPORI, weight: 800, k: 0.84 },
-  frontier: { font: RYE, weight: 400, k: 0.74 },
-  spaceage: { font: ORBITRON, weight: 900, k: 0.86 },
-};
 /** Deep, era-tinted dark used for panels and backgrounds (never pure black). */
 /** Dresses an era look in a colour theme (palette.ts): same typefaces, frames and era, different warm colours. `gilded` or an unknown name leaves the era as it is. */
 export const applyTheme = (look: Look, themeName?: string): Look => {
@@ -91,7 +78,8 @@ const deep = (look: Look, t: number) => {
   return `#${f(r)}${f(g)}${f(b)}`;
 };
 export const modernLook = (look: Look): Look => {
-  const hd = HEAD[look.name] ?? HEAD.manuscript;
+  // the channel's own type, the same in every era (the era still sets the picture's colours and accents): Cinzel capitals for headlines and captions, like the logo
+  // and the website; Playfair Display for years and figures; EB Garamond for the lines of lists and timelines; Playfair italic for the accent phrase
   return {
     ...look,
     dark: true,
@@ -100,13 +88,13 @@ export const modernLook = (look: Look): Look => {
     ink: '#FFF8EA',
     muted: 'rgba(255,248,234,0.74)',
     ...(look.themed ? { accent: look.accent, accent2: look.accent2 } : BRIGHT[look.name] ?? BRIGHT.manuscript),
-    head: hd.font,
+    head: CINZEL,
     italic: PLAYFAIR_ITALIC,
-    body: OSWALD,
-    date: hd.font,
+    body: GARAMOND,
+    date: PLAYFAIR,
     caps: true,
-    k: hd.k,
-    weight: hd.weight,
+    k: 0.8,
+    weight: 800,
     frame: 'single',
   };
 };

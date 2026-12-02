@@ -203,7 +203,7 @@ export const TornLabel: React.FC<{ children: React.ReactNode; color: string; ink
   const p = interpolate(frame, [at, at + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
   return (
     <div style={{ filter: 'drop-shadow(0 10px 18px rgba(0,0,0,0.6))', transform: `rotate(${tilt}deg) translateX(${(1 - p) * -90}px) scale(${0.85 + 0.15 * p})`, opacity: Math.min(1, p * 2.5), ...style }}>
-      <div style={{ clipPath: `polygon(${pts.join(', ')})`, background: `linear-gradient(172deg, ${color} 0%, ${color} 55%, ${color}E0 100%)`, color: ink, padding: '14px 44px 18px', textShadow: 'none', display: 'inline-block' }}>{children}</div>
+      <div style={{ clipPath: `polygon(${pts.join(', ')})`, background: 'linear-gradient(172deg, #F6EACB 0%, #EAD6A8 60%, #D9C08A 100%)', color: ink, padding: '12px 44px 16px', textShadow: 'none', display: 'inline-block', boxShadow: `inset 0 -5px 0 ${color}` }}>{children}</div>
     </div>
   );
 };

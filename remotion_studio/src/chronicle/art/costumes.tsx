@@ -5,9 +5,10 @@ import { Person } from './people';
 import { PEOPLE, PersonKind as PersonId } from './vocab';
 import { Hat } from './hats';
 import { Hold } from './items';
+import { hash } from '../ink';
 
 /** The hundred historical characters (the PEOPLE list of vocab.ts): each is a costume for the one figure drawn by `Person`. Colours are mixed toward the palette so they follow the time of day. */
-interface Costume { hat?: Hat; hold?: Hold; robe?: string; body?: string; cloak?: string; armor?: string; hatColor?: string; skin?: number; beard?: boolean; female?: boolean; shield?: boolean }
+interface Costume { hat?: Hat; hold?: Hold; robe?: string; body?: string; cloak?: string; armor?: string; hatColor?: string; skin?: number; beard?: boolean; female?: boolean; shield?: boolean; updo?: boolean }
 const HEX: Record<string, string> = { R: '#a8232b', B: '#825430', W: '#e6dfcc', K: '#2b2623', G: '#6b603a', Y: '#d6b03a', P: '#7a372d', O: '#c8642a', N: '#6a4a2e', S: '#ada29a', T: '#785d2d', KH: '#6b6a45', OL: '#60583d', GR: '#6c6f73' };
 
 /** The cut of the clothes (Person `cut`): a tunic with a skirt for antiquity, the Middle Ages and warriors of every age before gunpowder; a coat with tails and lapels for officers and gentlemen; trousers for everybody else. */
@@ -100,16 +101,16 @@ const COSTUMES: Record<PersonId, (c: Colors, B: (k: string) => string) => Costum
   miner: (c, B) => ({ hat: 'miner', body: B('K'), hold: 'tool' }),
   engineer: (c, B) => ({ hat: 'flatcap', hatColor: B('B'), body: B('B'), hold: 'hammer' }),
   gentleman: (c, B) => ({ hat: 'top', body: B('K'), cloak: B('K'), hold: 'cane', beard: true }),
-  lady: (c, B) => ({ hat: 'bonnet', hatColor: B('T'), robe: B('T'), hold: 'cane', female: true }),
+  lady: (c, B) => ({ robe: B('P'), female: true, updo: true, hold: 'book' }),
   surgeon: (c, B) => ({ body: B('W'), hold: 'bag', beard: true }),
   tycoon: (c, B) => ({ hat: 'top', body: B('K'), cloak: B('K'), hold: 'cane', beard: true }),
-  suffragette: (c, B) => ({ hat: 'bonnet', hatColor: B('W'), robe: B('W'), hold: 'banner', female: true }),
+  suffragette: (c, B) => ({ robe: B('W'), hold: 'banner', female: true, updo: true }),
   ww1_infantry: (c, B) => ({ hat: 'brodie', body: B('KH'), hold: 'rifle' }),
   ww1_officer: (c, B) => ({ hat: 'peaked', body: B('KH'), hold: 'pistol' }),
   ww2_soldier: (c, B) => ({ hat: 'brodie', body: B('OL'), hold: 'rifle' }),
   paratrooper: (c, B) => ({ hat: 'brodie', body: B('OL'), hold: 'rifle' }),
   pilot: (c, B) => ({ hat: 'aviator', body: B('N'), cloak: B('W') }),
-  nurse: (c, B) => ({ hat: 'nurse', robe: B('W'), hold: 'bag', female: true }),
+  nurse: (c, B) => ({ hat: 'nurse', robe: B('W'), hold: 'bag', female: true, updo: true }),
   resistance_fighter: (c, B) => ({ hat: 'beret', hatColor: B('K'), body: B('GR'), hold: 'pistol' }),
   spy: (c, B) => ({ hat: 'fedora', body: B('GR'), cloak: B('GR'), hold: 'bag' }),
   codebreaker: (c, B) => ({ body: B('GR'), hold: 'book' }),
@@ -149,12 +150,23 @@ const COSTUMES: Record<PersonId, (c: Colors, B: (k: string) => string) => Costum
 };
 
 /** Actions one person does while the others look on (a speech, a blow, a letter): the companions turn to the hero instead of repeating the gesture like a chorus. */
-const HERO_ACTS: readonly string[] = ['point', 'shout', 'threaten', 'write', 'read', 'think', 'drink', 'lift', 'throw', 'shoot', 'wave', 'plead', 'stab', 'slash', 'fall', 'dance', 'salute', 'shrug'];
+const HERO_ACTS: readonly string[] = ['point', 'shout', 'threaten', 'write', 'read', 'think', 'drink', 'lift', 'throw', 'shoot', 'wave', 'plead', 'stab', 'slash', 'fall', 'lie', 'dance', 'salute', 'shrug'];
+/** What the companions do while the hero acts alone: they flinch at a fall or a plea, kneel by someone lying down, and otherwise stand and look. */
+const REACT: Partial<Record<string, 'cower' | 'kneel' | 'stand'>> = { fall: 'cower', plead: 'cower', lie: 'kneel' };
+/** The cloth colours the companions wear instead of the hero's, so a group is three people and not three copies. */
+const ALT = ['N', 'T', 'B', 'G', 'P', 'OL'];
+/** A character's face number: the same kind looks the same in every shot; the two companions get their own faces. */
+const identOf = (who: string, i: number) => ((hash(who) % 1000) / 1000) * 7 + i * 2.37;
 
 export const PersonGroup: React.FC<Drawn & { c: Colors; who: PersonId }> = ({ c, t, seed, dir, act, view, who, since }) => {
   const B = (k: string) => mix(HEX[k] ?? k, c.mid, 0.2);
   const k = COSTUMES[who](c, B);
   const solo = SOLO.includes(who);
+  const dress = (i: number) => {
+    if (!i) return k;
+    const alt = B(ALT[(hash(who) + i * 2) % ALT.length]);
+    return { ...k, body: k.body && mix(k.body, alt, 0.6), robe: k.robe && mix(k.robe, alt, 0.6), cloak: undefined, hold: k.hold === 'banner' ? 'none' as Hold : k.hold };
+  };
   const slots = solo ? [{ x: 0, s: 1.3 }] : [{ x: 0, s: 1.15 }, { x: -66, s: 0.95 }, { x: 62, s: 0.95 }];
   const react = !!act && HERO_ACTS.includes(act);
   return (
@@ -165,7 +177,7 @@ export const PersonGroup: React.FC<Drawn & { c: Colors; who: PersonId }> = ({ c,
         const turn = lookOn && p.x > 0 ? -1 : 1; // the companion on the right turns left, toward the hero
         return (
           <g key={i} transform={`translate(${p.x} ${i ? -8 : 0}) scale(${turn} 1)`}>
-            <Person c={c} t={t} seed={seed + i * 0.7} cut={cutOf(who)} scale={p.s} pose={lookOn ? (act === 'fall' || act === 'plead' ? 'cower' : 'stand') : act} view={lookOn ? 'side' : view} since={since} delay={i * 0.18} {...k} />
+            <Person c={c} t={t} seed={seed + i * 0.7} ident={identOf(who, i)} cut={cutOf(who)} scale={p.s} pose={lookOn ? REACT[act!] ?? 'stand' : act} view={lookOn ? 'side' : view} since={since} delay={i * 0.18} {...dress(i)} />
           </g>
         );
       })}
@@ -177,5 +189,5 @@ export { PEOPLE };
 /** One costumed figure alone (no companions), for branding and posters. */
 export const Costumed: React.FC<Drawn & { c: Colors; who: PersonId; scale?: number }> = ({ c, t, seed, act, view, who, scale = 1 }) => {
   const B = (k: string) => mix(HEX[k] ?? k, c.mid, 0.2);
-  return <Person c={c} t={t} seed={seed} scale={scale} pose={act} view={view} cut={cutOf(who)} {...COSTUMES[who](c, B)} />;
+  return <Person c={c} t={t} seed={seed} ident={identOf(who, 0)} scale={scale} pose={act} view={view} cut={cutOf(who)} {...COSTUMES[who](c, B)} />;
 };

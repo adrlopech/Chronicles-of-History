@@ -30,7 +30,17 @@ Each era of a video keeps its own accent pair (`looks.ts`); the brand colours ar
 | `youtube_banner.png` | 2560 x 1440 | YouTube channel art: an **illuminated panorama of history**. Sepia sky with gold rays and a low sun; a full horizon of monuments of every age in three hazy rows, edge to edge (an obelisk, the pyramids, a ziggurat, Stonehenge, the Sphinx, a Greek temple, the Colosseum, an aqueduct, a triumphal arch, a mosque, a palace, a cathedral, a clock tower, a windmill, an observatory, a lighthouse, a pagoda, a Japanese castle, the Great Wall and more); a flock of birds, long clouds and a camel caravan in silhouette; a double gold frame with corner brackets and top and bottom ornaments; the Chronicler's badge and the title on a large parchment scroll (a torn, stained sheet of aged paper with a darker one peeking out behind it) at the centre. Badge, scroll and tagline sit in the 1546 x 423 box every device shows |
 | `watermark.png` | 300 x 300, transparent | YouTube Studio > Customization > Branding > Video watermark (the Chronicler's head in plain gold inside the ring) |
 
-Covers (thumbnails) are posters made by `scripts/render_cover.mjs` with the same gold foil, the era typeface and the series plate (`Cover.tsx`).
+Covers (thumbnails) are posters made by `scripts/render_cover.mjs` with the same gold foil, the channel's Cinzel capitals and the series plate (`Cover.tsx`); the hook sits on a torn parchment strip in dark Playfair italic, and the poster is built on a shot of the protagonist (the character who leads the most shots).
+
+## Type system (videos, covers, website)
+| Role | Face | Where |
+|---|---|---|
+| Headlines, captions, plates, the brand name | Cinzel 800, capitals | every video, cover and the website |
+| Years and figures | Playfair Display 900 | date, ledger, versus scenes |
+| Accent phrase, hooks | Playfair Display italic 700 | the parchment strip, accent lines |
+| Lines of lists and timelines | EB Garamond 800 | data panels |
+
+One system for every era since the December 2026 rebrand: the era shows in the drawing and the accent colours, not in the typeface.
 
 ## What YouTube shows of the banner
 Phones: the centre 1546 x 423; tablets: 1855 x 423; desktop: 2560 x 423; TV: everything. The badge, the title scroll and the tagline are inside the phone band, so every device shows them; the two scraps of torn paper (pieces of the same aged sheet as the title scroll) either side of the title ("A NEW STORY EVERY DAY" with an hourglass, and "FIND US ON" with the YouTube and TikTok marks) show on tablets, desktop and TV and sit just outside the phone band; the monuments, birds and clouds are for the wider screens. (To preview the phone band: crop `youtube_banner.png` at x 507, y 508, 1546 x 423.)

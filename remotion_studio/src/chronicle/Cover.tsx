@@ -8,7 +8,7 @@ import { CHANNEL, MotionGraphicProps } from './types';
 
 /**
  * The COVER of a video: a poster, not a screenshot. It has no subtitles. The hero of the story is drawn large and lit like a film still (light rays, vignette, grain), the title is set in
- * the era's own typeface as gold foil over a dark scrim, a strip of torn paper carries the hook, and a plate names the series. Rendered as a still by scripts/render_cover.mjs.
+ * the channel's Cinzel capitals as gold foil over a dark scrim, a strip of torn paper carries the hook, and a plate names the series. Rendered as a still by scripts/render_cover.mjs.
  */
 const DRAMATIC = ['cheer', 'shout', 'point', 'lift', 'wave', 'stab', 'slash', 'salute', 'plead', 'threaten', 'surrender', 'throw', 'shoot', 'dance'];
 
@@ -16,10 +16,14 @@ const DRAMATIC = ['cheer', 'shout', 'point', 'lift', 'wave', 'stab', 'slash', 's
  *  `rank` 0 gives the best shot, 1 the second best (the two cover styles). */
 const pickShot = (scenes: MotionGraphicProps['scenes'], rank: number): ArtShot | undefined => {
   const all = scenes.flatMap((s, si) => (s.art ?? []).map((sh, k) => ({ sh, order: si * 4 + k })));
+  // the protagonist: the character who leads the most shots (Marie Curie, not the scientists who happen to cheer in one shot)
+  const leads: Record<string, number> = {};
+  all.forEach(({ sh }) => { const who = sh.subjects[0]; if (who) leads[who] = (leads[who] ?? 0) + 1; });
+  const hero = Object.entries(leads).sort((a, b) => b[1] - a[1])[0]?.[0];
   const score = (sh: ArtShot) => {
     const people = sh.subjects.some((x) => kindOf(x) === 'actor' && !['ship', 'fleet', 'galley', 'train', 'tank', 'plane', 'cavalry', 'caravan', 'elephants', 'wagon', 'junk', 'lander', 'satellite'].includes(x));
     if (!people) return 0;
-    return 2 + (sh.view === 'back' ? -3 : sh.view === 'front' ? 3 : 1) + (sh.action && DRAMATIC.includes(sh.action) ? 2 : sh.action ? 1 : 0);
+    return 2 + (sh.subjects[0] === hero ? 4 : 0) + (sh.view === 'back' ? -3 : sh.view === 'front' ? 3 : 1) + (sh.action && DRAMATIC.includes(sh.action) ? 2 : sh.action ? 1 : 0);
   };
   const ranked = [...all].sort((p, q) => score(q.sh) - score(p.sh) || p.order - q.order);
   return (ranked[Math.min(rank, ranked.length - 1)] ?? ranked[0])?.sh;
@@ -74,7 +78,7 @@ export const Cover: React.FC<MotionGraphicProps & { coverScene?: number }> = ({ 
             {hook && (
               <div style={{ marginTop: 34 }}>
                 <TornLabel color={look.accent} seed={4} at={0} tilt={1.5}>
-                  <span style={{ fontFamily: look.head, fontWeight: look.weight, fontSize: hSize, textTransform: 'uppercase', letterSpacing: 2, color: '#1b1208' }}>{hook}</span>
+                  <span style={{ fontFamily: look.italic, fontWeight: 700, fontSize: Math.round(hSize * 1.05), color: '#2a1a0e' }}>{hook}</span>
                 </TornLabel>
               </div>
             )}

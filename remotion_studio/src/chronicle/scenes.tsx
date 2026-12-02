@@ -52,7 +52,7 @@ export const Statement: React.FC<{ scene: MotionScene }> = ({ scene }) => {
       <InkWords text={text} size={headSize} color={look.ink} font={look.head} weight={look.weight} caps={look.caps} ls={look.caps ? headSize * 0.02 : -headSize * 0.012} delay={first ? -20 : 4} stagger={first ? 0 : 3} />
       {acc && art && (
         <TornLabel color={look.accent} seed={hash(acc)} at={at} tilt={-1.6 + (hash(acc) % 3)}>
-          <span style={{ fontFamily: look.head, fontWeight: look.weight, fontSize: Math.round(accSize * 0.86), lineHeight: 1.05, textTransform: 'uppercase', letterSpacing: look.caps ? 2 : 0 }}>{acc}</span>
+          <span style={{ fontFamily: look.italic, fontWeight: 700, fontSize: Math.round(accSize * 0.9), lineHeight: 1.05, color: '#2a1a0e' }}>{acc}</span>
         </TornLabel>
       )}
       {acc && !art && (
@@ -124,7 +124,7 @@ export const Timeline: React.FC<{ scene: MotionScene }> = ({ scene }) => {
     return { year: y.trim(), label: rest.join('|').trim() };
   });
   const n = Math.max(1, rows.length);
-  const rowH = Math.min(176, 880 / n);
+  const rowH = Math.min(112, 600 / n); // rows as tall as their text (sizes are scaled by TEXT_SCALE): no empty band at the bottom of the card
   const step = Math.max(14, ((scene.durationInFrames - 60) / n) * 0.8);
   const spine = interpolate(frame, [10, 10 + step * n], [0, 1], { ...clamp, easing: Easing.linear });
   const tSize = fit(scene.text, 70, W, 2, look.k, 40);
@@ -132,7 +132,7 @@ export const Timeline: React.FC<{ scene: MotionScene }> = ({ scene }) => {
     <Page gap={24} justify="center" card>
       <InkWords text={scene.text} size={tSize} color={look.ink} font={look.head} weight={look.weight} caps={look.caps} delay={2} />
       <div style={{ position: 'relative', width: W, height: rowH * n }}>
-        <div style={{ position: 'absolute', left: 290, top: 18, width: 5, height: (rowH * n - 36) * spine, background: `linear-gradient(180deg, ${look.accent2}, ${look.accent})`, borderRadius: 3 }} />
+        <div style={{ position: 'absolute', left: 290, top: rowH / 2, width: 5, height: (rowH * (n - 1)) * spine, background: `linear-gradient(180deg, ${look.accent2}, ${look.accent})`, borderRadius: 3 }} />
         {rows.map((r, i) => {
           const at = 14 + i * step;
           const p = interpolate(frame, [at, at + 14], [0, 1], { ...clamp, easing: EASE_OUT });
@@ -300,19 +300,19 @@ export const ListScene: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const look = useLook();
   const frame = useCurrentFrame();
   const items = (scene.items ?? []).slice(0, 4);
-  const step = Math.max(14, Math.min(28, ((scene.durationInFrames - 50) / Math.max(1, items.length)) * 0.7));
+  const step = Math.max(12, Math.min(22, ((scene.durationInFrames - 50) / Math.max(1, items.length)) * 0.6));
   return (
     <Page gap={26} card>
       <InkWords text={scene.text} size={fit(scene.text, 84, W, 2, look.k, 44)} color={look.ink} font={look.head} weight={look.weight} caps={look.caps} delay={2} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 30, width: W }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: W }}>
         {items.map((it, i) => {
           const at = 16 + i * step;
           const p = interpolate(frame, [at, at + 14], [0, 1], { ...clamp, easing: EASE_OUT });
           const s = fit(it, 60, 780, 2, 0.46, 36);
           return (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 28, opacity: p, transform: `translateX(${(1 - p) * 50}px)` }}>
-              <div style={{ flex: '0 0 auto', width: 108, height: 108, borderRadius: '50%', border: `5px double ${look.accent2}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: look.date, fontWeight: 600, fontSize: fit(ROMAN(i + 1), 52, 90, 1, 0.8, 26), color: look.accent }}>{ROMAN(i + 1)}</div>
-              <div style={{ flex: 1, borderBottom: `3px solid ${look.accent2}55`, paddingBottom: 14, fontFamily: look.body, fontWeight: 700, fontSize: s, lineHeight: 1.12, color: look.ink }}>{it}</div>
+              <div style={{ flex: '0 0 auto', width: 78, height: 78, borderRadius: '50%', border: `4px double ${look.accent2}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: look.date, fontWeight: 600, fontSize: fit(ROMAN(i + 1), 50, 64, 1, 0.8, 26), color: look.accent }}>{ROMAN(i + 1)}</div>
+              <div style={{ flex: 1, borderBottom: `3px solid ${look.accent2}55`, paddingBottom: 10, fontFamily: look.body, fontWeight: 700, fontSize: s, lineHeight: 1.12, color: look.ink }}>{it}</div>
             </div>
           );
         })}
