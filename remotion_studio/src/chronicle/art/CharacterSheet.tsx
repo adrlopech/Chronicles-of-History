@@ -7,10 +7,10 @@ import { Action, PersonKind, View } from './vocab';
 
 /** A design sheet of the characters, large, for working on their look (not used in videos): `npx remotion still CharacterSheet out.png --frame=30`. */
 const CAST: [PersonKind, Action, View?][] = [
-  ['legionary', 'stand'], ['senator', 'point'], ['viking', 'shout'], ['samurai', 'stand', 'side'],
-  ['knight', 'salute'], ['lady', 'wave'], ['pharaoh', 'stand'], ['peasant', 'dig'],
-  ['sailor', 'walk'], ['friar', 'pray'], ['cowboy', 'stand'], ['astronaut', 'wave'],
-];
+  ['legionary', 'shout'], ['senator', 'point'], ['viking', 'cheer'], ['samurai', 'threaten', 'side'],
+  ['knight', 'salute'], ['lady', 'wave'], ['pharaoh', 'think'], ['peasant', 'cower'],
+  ['sailor', 'walk'], ['friar', 'plead'], ['cowboy', 'stand'], ['astronaut', 'surrender'],
+]
 export const CharacterSheet: React.FC<{ look?: string }> = ({ look = 'antiquity' }) => {
   const frame = useCurrentFrame();
   const c = makeColors(lookFor(look), 'day');
