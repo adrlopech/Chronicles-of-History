@@ -1,5 +1,59 @@
 [
  {
+  "id": "r5rnoOe1ZKA",
+  "series": "History Duel",
+  "number": 1,
+  "title": "The Spanish Armada vs the English Fleet",
+  "look": "seachart",
+  "published": "2026-12-07T22:00:29+00:00",
+  "cover": "assets/recent/r5rnoOe1ZKA.jpg"
+ },
+ {
+  "id": "vH94mzCAXRA",
+  "series": "A Day In",
+  "number": 3,
+  "title": "A Day as a Roman Legionary in 100 AD",
+  "look": "antiquity",
+  "published": "2026-12-07T16:00:10+00:00",
+  "cover": "assets/recent/vH94mzCAXRA.jpg"
+ },
+ {
+  "id": "OntE1EnaI5U",
+  "series": "The Route",
+  "number": 2,
+  "title": "8,000 Miles to the Pacific and Back",
+  "look": "manuscript",
+  "published": "2026-12-04T22:00:04+00:00",
+  "cover": "assets/recent/OntE1EnaI5U.jpg"
+ },
+ {
+  "id": "_f_gd2pSKRY",
+  "series": "What If History",
+  "number": 1,
+  "title": "What If the Mongols Had Kept Riding West?",
+  "look": "manuscript",
+  "published": "2026-12-04T16:00:26+00:00",
+  "cover": "assets/recent/_f_gd2pSKRY.jpg"
+ },
+ {
+  "id": "xGtgx5F2S1E",
+  "series": "Life in Dates",
+  "number": 2,
+  "title": "The Woman Who Won Two Nobel Prizes",
+  "look": "manuscript",
+  "published": "2026-12-02T22:00:33+00:00",
+  "cover": "assets/recent/xGtgx5F2S1E.jpg"
+ },
+ {
+  "id": "vYhXXGsntoM",
+  "series": "Unsolved",
+  "number": 3,
+  "title": "The Ship Found With No One Aboard",
+  "look": "manuscript",
+  "published": "2026-12-02T16:00:27+00:00",
+  "cover": "assets/recent/vYhXXGsntoM.jpg"
+ },
+ {
   "id": "RIQMdSSsU1I",
   "series": "History Lies",
   "number": 1,

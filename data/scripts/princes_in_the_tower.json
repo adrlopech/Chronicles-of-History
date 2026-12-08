@@ -1,0 +1,329 @@
+{
+  "kind": "history",
+  "fact_checked": true,
+  "gemini_input_tokens": 0,
+  "gemini_output_tokens": 0,
+  "format": "mystery",
+  "look": "manuscript",
+  "topic": "The Princes in the Tower, London, 1483",
+  "screen_title": "The Princes in the Tower",
+  "title": "The Princes in the Tower: Two Boys Who Vanished #history #mystery",
+  "description": "In 1483 two young princes, Edward V and his brother Richard, were lodged in the Tower of London and never seen again. Bones found in 1674, a king under a car park, and a test that has never been done.",
+  "tags": [
+    "history",
+    "princes in the tower",
+    "richard iii",
+    "tower of london",
+    "medieval england",
+    "history mystery",
+    "wars of the roses"
+  ],
+  "pinned_comment": "Richard or someone else? Reply with one word.",
+  "scenes": [
+    {
+      "type": "statement",
+      "text": "Two boys vanished",
+      "kicker": "The Princes in the Tower",
+      "accentText": "The Tower, 1483",
+      "icon": "crown",
+      "art": [
+        {
+          "place": "city",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "nobleman",
+            "castle_guard",
+            "tower"
+          ],
+          "action": "walk",
+          "view": "side"
+        },
+        {
+          "place": "city",
+          "time": "night",
+          "weather": "rain",
+          "subjects": [
+            "castle_guard",
+            "tower",
+            "raven"
+          ],
+          "action": "watch",
+          "view": "front"
+        }
+      ],
+      "narration": "Two young princes walk into the Tower of London, and are never seen again.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1483",
+      "accentText": "A king dies",
+      "kicker": "London, England",
+      "value": 1483.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "interior",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "king",
+            "queen",
+            "bishop"
+          ],
+          "action": "pray",
+          "view": "front"
+        }
+      ],
+      "narration": "April fourteen eighty-three: King Edward the Fourth dies. His son Edward is twelve.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Their uncle",
+      "accentText": "Lord Protector",
+      "art": [
+        {
+          "place": "city",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "knight",
+            "nobleman",
+            "castle"
+          ],
+          "action": "point",
+          "view": "front"
+        }
+      ],
+      "narration": "Uncle Richard lodges the boy king in the Tower. Stay to the end, the catch comes last.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "ledger",
+      "text": "The little brother",
+      "value": 9.0,
+      "unit": "years old",
+      "accentText": "Richard, Duke of York",
+      "art": [
+        {
+          "place": "interior",
+          "time": "dawn",
+          "weather": "clear",
+          "subjects": [
+            "queen",
+            "nobleman",
+            "cathedral"
+          ],
+          "action": "plead",
+          "view": "front"
+        }
+      ],
+      "narration": "Soon his little brother Richard, nine years old, joins him there.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Declared illegitimate",
+      "accentText": "The uncle takes the crown",
+      "art": [
+        {
+          "place": "interior",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "king",
+            "courtier",
+            "throne"
+          ],
+          "action": "cheer",
+          "view": "front"
+        }
+      ],
+      "narration": "The boys are declared illegitimate. In July, their uncle is crowned Richard the Third.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "timeline",
+      "text": "1483",
+      "items": [
+        "April|Edward IV dies",
+        "May|Edward V to the Tower",
+        "June|His brother joins him",
+        "July|Richard III crowned",
+        "Summer|The boys vanish"
+      ],
+      "art": [
+        {
+          "place": "forest",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "castle_guard",
+            "tower",
+            "birds"
+          ],
+          "action": "sneak",
+          "view": "side"
+        }
+      ],
+      "narration": "By the end of summer, nobody sees them playing in the Tower garden anymore.",
+      "durationInFrames": 150
+    },
+    {
+      "type": "list",
+      "text": "The suspects",
+      "items": [
+        "Richard III",
+        "Duke of Buckingham",
+        "Henry Tudor"
+      ],
+      "art": [
+        {
+          "place": "battlefield",
+          "time": "dawn",
+          "weather": "smoke",
+          "subjects": [
+            "knight",
+            "king",
+            "banner"
+          ],
+          "action": "slash",
+          "view": "side"
+        }
+      ],
+      "narration": "The suspects: uncle Richard, the Duke of Buckingham, or Henry Tudor, the next king.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1674",
+      "accentText": "Bones under a staircase",
+      "kicker": "The Tower of London",
+      "value": 1674.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "interior",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "peasant",
+            "blacksmith",
+            "chest"
+          ],
+          "action": "dig",
+          "view": "front"
+        }
+      ],
+      "narration": "In sixteen seventy-four, workmen under a Tower staircase find two children's skeletons in a box.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "To Westminster Abbey",
+      "accentText": "Buried as princes",
+      "art": [
+        {
+          "place": "interior",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "king",
+            "bishop",
+            "cathedral"
+          ],
+          "action": "bow",
+          "view": "front"
+        }
+      ],
+      "narration": "King Charles the Second has them buried in Westminster Abbey as the princes.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "2012",
+      "accentText": "A king under a car park",
+      "kicker": "Leicester",
+      "value": 2012.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "city",
+          "time": "day",
+          "weather": "rain",
+          "subjects": [
+            "scientist",
+            "reporter",
+            "crowd"
+          ],
+          "action": "point",
+          "view": "front"
+        }
+      ],
+      "narration": "In twenty twelve, Richard the Third's skeleton turns up under a Leicester car park.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "The catch",
+      "accentText": "Never tested",
+      "art": [
+        {
+          "place": "interior",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "monk",
+            "scientist",
+            "torch"
+          ],
+          "action": "shrug",
+          "view": "front"
+        }
+      ],
+      "narration": "The catch: the bones in the Abbey have never been DNA tested.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "ledger",
+      "text": "Years of argument",
+      "value": 540.0,
+      "unit": "years",
+      "accentText": "and the tomb stays shut",
+      "art": [
+        {
+          "place": "city",
+          "time": "night",
+          "weather": "snow",
+          "subjects": [
+            "monk",
+            "cathedral",
+            "raven"
+          ],
+          "action": "think",
+          "view": "front"
+        }
+      ],
+      "narration": "One test could end more than five hundred and forty years of argument.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "flash",
+      "text": "No answer",
+      "narration": "Two boys. No answer.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "outro",
+      "text": "Richard or someone else?",
+      "items": [
+        "Richard did it",
+        "Someone else"
+      ],
+      "narration": "So what happened to the princes: was it uncle Richard, or someone else?",
+      "durationInFrames": 120
+    }
+  ]
+}

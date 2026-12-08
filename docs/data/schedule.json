@@ -1,62 +1,42 @@
 [
  {
-  "id": "vYhXXGsntoM",
-  "series": "Unsolved",
-  "number": 3,
-  "title": "The Ship Found With No One Aboard",
-  "format": "mystery",
-  "look": "seachart",
-  "publish_at": "2026-12-02T16:00:00Z",
-  "cover": "assets/recent/vYhXXGsntoM.jpg"
- },
- {
-  "id": "xGtgx5F2S1E",
-  "series": "Life in Dates",
-  "number": 2,
-  "title": "The Woman Who Won Two Nobel Prizes",
-  "format": "portrait",
-  "look": "industrial",
-  "publish_at": "2026-12-02T22:00:00Z",
-  "cover": "assets/recent/xGtgx5F2S1E.jpg"
- },
- {
-  "id": "_f_gd2pSKRY",
+  "id": "gXrZJmCpsv4",
   "series": "What If History",
-  "number": 1,
-  "title": "What If the Mongols Had Kept Riding West?",
-  "format": "whatif",
-  "look": "manuscript",
-  "publish_at": "2026-12-04T16:00:00Z",
-  "cover": "assets/recent/_f_gd2pSKRY.jpg"
- },
- {
-  "id": "OntE1EnaI5U",
-  "series": "The Route",
   "number": 2,
-  "title": "8,000 Miles to the Pacific and Back",
-  "format": "journey",
-  "look": "frontier",
-  "publish_at": "2026-12-04T22:00:00Z",
-  "cover": "assets/recent/OntE1EnaI5U.jpg"
+  "title": "What If the Driver Never Took the Wrong Turn? Sarajevo 1914",
+  "format": "whatif",
+  "look": "wartime",
+  "publish_at": "2026-12-09T16:00:00Z",
+  "cover": "assets/recent/gXrZJmCpsv4.jpg"
  },
  {
-  "id": "vH94mzCAXRA",
+  "id": "71prWYW5Ps8",
+  "series": "History Duel",
+  "number": 2,
+  "title": "Edison vs Tesla: Who Really Won?",
+  "format": "duel",
+  "look": "industrial",
+  "publish_at": "2026-12-09T22:00:00Z",
+  "cover": "assets/recent/71prWYW5Ps8.jpg"
+ },
+ {
+  "id": "gZEvKHZ6IZU",
   "series": "A Day In",
-  "number": 3,
-  "title": "A Day as a Roman Legionary in 100 AD",
+  "number": 4,
+  "title": "A Day as a Pyramid Builder in Ancient Egypt",
   "format": "dayinlife",
   "look": "antiquity",
-  "publish_at": "2026-12-07T16:00:00Z",
-  "cover": "assets/recent/vH94mzCAXRA.jpg"
+  "publish_at": "2026-12-11T16:00:00Z",
+  "cover": "assets/recent/gZEvKHZ6IZU.jpg"
  },
  {
-  "id": "r5rnoOe1ZKA",
-  "series": "History Duel",
-  "number": 1,
-  "title": "The Spanish Armada vs the English Fleet",
-  "format": "duel",
-  "look": "seachart",
-  "publish_at": "2026-12-07T22:00:00Z",
-  "cover": "assets/recent/r5rnoOe1ZKA.jpg"
+  "id": "GFGb3Io2d0o",
+  "series": "Unsolved",
+  "number": 4,
+  "title": "The Princes in the Tower: Two Boys Who Vanished",
+  "format": "mystery",
+  "look": "manuscript",
+  "publish_at": "2026-12-11T22:00:00Z",
+  "cover": "assets/recent/GFGb3Io2d0o.jpg"
  }
 ]

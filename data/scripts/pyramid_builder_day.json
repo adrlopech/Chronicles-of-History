@@ -1,0 +1,324 @@
+{
+  "kind": "history",
+  "fact_checked": true,
+  "gemini_input_tokens": 0,
+  "gemini_output_tokens": 0,
+  "format": "dayinlife",
+  "look": "antiquity",
+  "topic": "A day in the life of a pyramid builder at Giza, around 2560 BC",
+  "screen_title": "A Pyramid Builder's Day",
+  "title": "A Day as a Pyramid Builder in Ancient Egypt #history #egypt",
+  "description": "Bread and beer at dawn, a stone heavier than two cars before lunch. One day in the life of a worker building the Great Pyramid of Khufu at Giza, around 2560 BC.",
+  "tags": [
+    "history",
+    "ancient egypt",
+    "pyramids",
+    "giza",
+    "khufu",
+    "pyramid builders",
+    "day in the life"
+  ],
+  "pinned_comment": "Haul stone or stay home? Reply with one word.",
+  "scenes": [
+    {
+      "type": "statement",
+      "text": "Heavier than two cars",
+      "kicker": "Giza",
+      "accentText": "Before lunch",
+      "icon": "pyramid",
+      "art": [
+        {
+          "place": "desert",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "pyramid_builder",
+            "pyramids",
+            "ox"
+          ],
+          "action": "push",
+          "view": "side"
+        },
+        {
+          "place": "desert",
+          "time": "dawn",
+          "weather": "clear",
+          "subjects": [
+            "pyramid_builder",
+            "scribe",
+            "sphinx"
+          ],
+          "action": "carry",
+          "view": "side"
+        }
+      ],
+      "narration": "You will drag a stone heavier than two cars up a desert ramp.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "ledger",
+      "text": "Giza, Egypt",
+      "accentText": "Pharaoh Khufu",
+      "value": 4500.0,
+      "unit": "years ago",
+      "art": [
+        {
+          "place": "desert",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "pharaoh",
+            "egyptian_priest",
+            "obelisk"
+          ],
+          "action": "point",
+          "view": "front"
+        }
+      ],
+      "narration": "Four thousand five hundred years ago, Pharaoh Khufu is raising the Great Pyramid at Giza.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Not a slave",
+      "accentText": "A paid worker",
+      "art": [
+        {
+          "place": "plains",
+          "time": "dawn",
+          "weather": "clear",
+          "subjects": [
+            "farmer",
+            "pyramid_builder",
+            "village"
+          ],
+          "action": "wave",
+          "view": "front"
+        }
+      ],
+      "narration": "You are no slave: you are paid. Stay to the end, the catch comes last.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "timeline",
+      "text": "Your day at Giza",
+      "items": [
+        "Dawn|Bread and beer",
+        "Morning|Haul stone",
+        "Midday|Rest in the shade",
+        "Dusk|Back to the village"
+      ],
+      "art": [
+        {
+          "place": "desert",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "pyramid_builder",
+            "donkey",
+            "hut"
+          ],
+          "action": "walk",
+          "view": "side"
+        }
+      ],
+      "narration": "Bread and beer at dawn, stone all day, then home to the workers' town.",
+      "durationInFrames": 150
+    },
+    {
+      "type": "statement",
+      "text": "Your crew has a name",
+      "accentText": "Friends of Khufu",
+      "art": [
+        {
+          "place": "desert",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "scribe",
+            "pyramid_builder",
+            "scroll"
+          ],
+          "action": "write",
+          "view": "front"
+        }
+      ],
+      "narration": "Your crew has a name painted on its stones, like the Friends of Khufu.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "ledger",
+      "text": "Blocks to place",
+      "value": 2300000.0,
+      "unit": "blocks",
+      "accentText": "most around two tons",
+      "art": [
+        {
+          "place": "desert",
+          "time": "day",
+          "weather": "smoke",
+          "subjects": [
+            "pyramid_builder",
+            "crowd",
+            "pyramids"
+          ],
+          "action": "lift",
+          "view": "front"
+        }
+      ],
+      "narration": "The pyramid needs about two million three hundred thousand blocks.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Stone by boat",
+      "accentText": "From across the Nile",
+      "art": [
+        {
+          "place": "coast",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "sailor",
+            "pyramid_builder",
+            "galley"
+          ],
+          "action": "push",
+          "view": "side"
+        }
+      ],
+      "narration": "The white casing stone comes by boat from Tura, across the Nile.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "list",
+      "text": "On your plate",
+      "items": [
+        "Bread",
+        "Beer",
+        "Beef, sheep, goat"
+      ],
+      "art": [
+        {
+          "place": "interior",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "pyramid_builder",
+            "farmer",
+            "cow"
+          ],
+          "action": "drink",
+          "view": "front"
+        }
+      ],
+      "narration": "Bread, beer, and meat: archaeologists found bones of thousands of cattle, sheep and goats.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Hurt on the job",
+      "accentText": "Bones set by doctors",
+      "art": [
+        {
+          "place": "interior",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "pyramid_builder",
+            "egyptian_priest",
+            "torch"
+          ],
+          "action": "lie",
+          "view": "front"
+        }
+      ],
+      "narration": "Hurt on the job? Doctors treat you. Skeletons show healed broken bones.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "ledger",
+      "text": "Its height",
+      "value": 146.0,
+      "unit": "meters",
+      "accentText": "tallest for millennia",
+      "art": [
+        {
+          "place": "desert",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "pharaoh",
+            "crowd",
+            "pyramids"
+          ],
+          "action": "cheer",
+          "view": "front"
+        }
+      ],
+      "narration": "Finished, it rises about one hundred forty-six meters, tallest on Earth for millennia.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "2013",
+      "accentText": "The oldest papyri",
+      "kicker": "Wadi al-Jarf, Egypt",
+      "value": 2013.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "coast",
+          "time": "dawn",
+          "weather": "clear",
+          "subjects": [
+            "scribe",
+            "sailor",
+            "ship"
+          ],
+          "action": "read",
+          "view": "side"
+        }
+      ],
+      "narration": "The catch: the oldest papyri ever found, unearthed in twenty thirteen, are a builders' logbook.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Merer's diary",
+      "accentText": "Written by Merer",
+      "art": [
+        {
+          "place": "desert",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "egyptian_priest",
+            "tomb",
+            "torch"
+          ],
+          "action": "pray",
+          "view": "front"
+        }
+      ],
+      "narration": "Its author, an inspector named Merer, ferried stone to Giza for Khufu.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "flash",
+      "text": "Stone and sun",
+      "narration": "Stone, sweat and sun.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "outro",
+      "text": "Haul stone or stay home?",
+      "items": [
+        "Haul stone",
+        "Stay home"
+      ],
+      "narration": "So would you haul stone for the Pharaoh, or stay home?",
+      "durationInFrames": 120
+    }
+  ]
+}

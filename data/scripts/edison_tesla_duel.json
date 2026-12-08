@@ -1,0 +1,309 @@
+{
+  "kind": "history",
+  "fact_checked": true,
+  "gemini_input_tokens": 0,
+  "gemini_output_tokens": 0,
+  "format": "duel",
+  "look": "industrial",
+  "topic": "Thomas Edison against Nikola Tesla and the war of the currents",
+  "screen_title": "Edison vs Tesla",
+  "title": "Edison vs Tesla: Who Really Won? #history #tesla",
+  "description": "Patents, the war of the currents, the World's Fair and Niagara Falls: Thomas Edison against Nikola Tesla, round by round, with real numbers.",
+  "tags": [
+    "history",
+    "nikola tesla",
+    "thomas edison",
+    "war of the currents",
+    "inventors",
+    "electricity",
+    "history duel"
+  ],
+  "pinned_comment": "Team Edison or team Tesla? Reply with one word.",
+  "scenes": [
+    {
+      "type": "statement",
+      "text": "Light against lightning",
+      "kicker": "History Duel",
+      "accentText": "Edison vs Tesla",
+      "icon": "gear",
+      "art": [
+        {
+          "place": "interior",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "inventor",
+            "scientist",
+            "telegraph"
+          ],
+          "action": "threaten",
+          "view": "front"
+        },
+        {
+          "place": "city",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "inventor",
+            "crowd",
+            "radiotower"
+          ],
+          "action": "point",
+          "view": "side"
+        }
+      ],
+      "narration": "Two geniuses fought to light up the world. Who really won?",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1884",
+      "accentText": "Tesla meets Edison",
+      "kicker": "New York",
+      "value": 1884.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "city",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "scientist",
+            "inventor",
+            "factory"
+          ],
+          "action": "wave",
+          "view": "front"
+        }
+      ],
+      "narration": "In eighteen eighty-four, young Nikola Tesla starts working for Thomas Edison in New York.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "He quits",
+      "accentText": "A bonus never paid?",
+      "art": [
+        {
+          "place": "interior",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "scientist",
+            "inventor",
+            "chest"
+          ],
+          "action": "shrug",
+          "view": "front"
+        }
+      ],
+      "narration": "He quits within a year, over a bonus he says was never paid.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "versus",
+      "text": "Patents",
+      "left": "Edison",
+      "right": "Tesla",
+      "leftValue": 1093.0,
+      "rightValue": 112.0,
+      "unit": "US patents",
+      "winner": "left",
+      "art": [
+        {
+          "place": "interior",
+          "time": "dusk",
+          "weather": "clear",
+          "subjects": [
+            "inventor",
+            "engineer",
+            "printing_press"
+          ],
+          "action": "write",
+          "view": "front"
+        }
+      ],
+      "narration": "Round one, patents: Edison, one thousand and ninety-three. Tesla, about one hundred and twelve.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "The War of the Currents",
+      "accentText": "DC against AC",
+      "art": [
+        {
+          "place": "city",
+          "time": "dusk",
+          "weather": "storm",
+          "subjects": [
+            "inventor",
+            "scientist",
+            "telegraph"
+          ],
+          "action": "shout",
+          "view": "front"
+        }
+      ],
+      "narration": "Then the war of the currents begins. Stay to the end, the catch comes last.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "versus",
+      "text": "How far the power goes",
+      "left": "Edison",
+      "right": "Tesla",
+      "leftValue": 1.0,
+      "rightValue": 20.0,
+      "unit": "miles",
+      "winner": "right",
+      "art": [
+        {
+          "place": "plains",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "engineer",
+            "factory_worker",
+            "telegraph"
+          ],
+          "action": "carry",
+          "view": "side"
+        }
+      ],
+      "narration": "Round two, reach: Edison's direct current, about one mile. Tesla's alternating current, over twenty.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1893",
+      "accentText": "The World's Fair glows",
+      "kicker": "Chicago",
+      "value": 1893.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "plaza",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "crowd",
+            "gentleman",
+            "lady"
+          ],
+          "action": "cheer",
+          "view": "front"
+        }
+      ],
+      "narration": "In eighteen ninety-three, Tesla's alternating current lights the Chicago World's Fair.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Niagara Falls",
+      "accentText": "AC wins the war",
+      "art": [
+        {
+          "place": "mountains",
+          "time": "day",
+          "weather": "rain",
+          "subjects": [
+            "engineer",
+            "scientist",
+            "water_tower"
+          ],
+          "action": "lift",
+          "view": "front"
+        }
+      ],
+      "narration": "Then Niagara Falls powers Buffalo with Tesla's system, in eighteen ninety-six.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "versus",
+      "text": "Years lived",
+      "left": "Edison",
+      "right": "Tesla",
+      "leftValue": 84.0,
+      "rightValue": 86.0,
+      "unit": "years",
+      "winner": "right",
+      "art": [
+        {
+          "place": "city",
+          "time": "dawn",
+          "weather": "snow",
+          "subjects": [
+            "gentleman",
+            "scientist",
+            "clocktower"
+          ],
+          "action": "walk",
+          "view": "side"
+        }
+      ],
+      "narration": "Round three, a long life: Edison lives to eighty-four, Tesla to eighty-six.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "statement",
+      "text": "Rich and poor",
+      "accentText": "Alone in a hotel",
+      "art": [
+        {
+          "place": "interior",
+          "time": "night",
+          "weather": "clear",
+          "subjects": [
+            "scientist",
+            "birds",
+            "throne"
+          ],
+          "action": "sit",
+          "view": "front"
+        }
+      ],
+      "narration": "Edison dies rich in nineteen thirty-one. Tesla dies in debt, alone, in a hotel room.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "date",
+      "text": "1917",
+      "accentText": "The Edison Medal",
+      "kicker": "New York",
+      "value": 1917.0,
+      "unit": "AD",
+      "art": [
+        {
+          "place": "interior",
+          "time": "day",
+          "weather": "clear",
+          "subjects": [
+            "scientist",
+            "gentleman",
+            "crowd"
+          ],
+          "action": "bow",
+          "view": "front"
+        }
+      ],
+      "narration": "The catch: in nineteen seventeen, Tesla accepted the Edison Medal, named after his rival.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "flash",
+      "text": "Sparks fly",
+      "narration": "Light versus lightning.",
+      "durationInFrames": 120
+    },
+    {
+      "type": "outro",
+      "text": "Edison or Tesla?",
+      "items": [
+        "Team Edison",
+        "Team Tesla"
+      ],
+      "narration": "So who was the greater inventor: Edison or Tesla?",
+      "durationInFrames": 120
+    }
+  ]
+}
