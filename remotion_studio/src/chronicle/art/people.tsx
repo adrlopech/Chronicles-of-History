@@ -49,6 +49,8 @@ const NOHAIR: Hat[] = ['hood', 'greathelm', 'nemes', 'wig'];
 
 /** The doodle proportions: the head is drawn this much larger than the body was built for (about a third of the figure's height). */
 const HEAD = 1.62;
+/** How far the head is lifted above the shoulders, so a stick neck shows and the head no longer hides where the arms start. */
+const NECK = 9;
 /** The body is drawn this much narrower than it was built (the head keeps its own width), so the head leads like a stick figure's. */
 const BODY = 0.64; // the clothes hug the stick: a slim tunic, a narrow coat, a slender robe
 
@@ -91,21 +93,21 @@ const specFor = (P: Pose, side: boolean, t: number, seed: number, held: Hold): S
     case 'run': return m({ legs: 'walk', moving: true, amp: 1.5, bend: 10, near: f([20 + sw * 8, -60], [10 - sw * 16, -64]), far: f([-20 - sw * 8, -60], [-2 + sw * 16, -64]), mouth: 'open', ...gripped });
     case 'sit': case 'ride': return m({ legs: 'sit', drop: 26, near: f([17, -50], [16, -50]), far: f([-17, -50], [10, -50]) });
     case 'point': return m({ near: f([30, -84 + o * 2], [32, -84 + o * 2]), brow: [0, 0] });
-    case 'wave': return m({ near: f([24 + Math.sin(t * 9 + seed) * 5, -100], [12 + Math.sin(t * 9 + seed) * 5, -100]) });
+    case 'wave': { const w = keyed(t * 1.5 + seed, SWING) * 7; return m({ near: f([24 + w, -100 - Math.abs(w) * 0.4], [12 + w, -100]) }); }
     case 'cheer': { const l = Math.abs(Math.sin(t * 8 + seed)); return m({ near: f([21, -92 - l * 18], [12, -92 - l * 18]), far: f([-21, -94 - (1 - l) * 12], [6, -94 - (1 - l) * 12]), mouth: 'shout', brow: [-1.5, -1.5] }); }
     case 'kneel': return m({ legs: 'kneel', drop: 20, bend: 6, tilt: 6, near: f([19, -48], [14, -44]), far: f([-19, -48], [6, -44]), mouth: 'flat' });
-    case 'bow': return m({ bend: 38, near: f([18, -52], [14, -50]), far: f([-18, -52], [4, -50]), eyes: 'closed', mouth: 'flat' });
+    case 'bow': return m({ bend: 20, near: f([18, -52], [14, -50]), far: f([-18, -52], [4, -50]), eyes: 'closed', mouth: 'flat' });
     case 'pray': return m({ legs: 'kneel', drop: 20, bend: 10, tilt: 8, near: f([4, -60], [10, -60]), far: f([-4, -60], [8, -60]), eyes: 'closed', mouth: 'flat' });
     case 'salute': return m({ near: f([10, -101], [8, -101]), mouth: 'flat', brow: [0, 1] });
-    case 'slash': { const w = Math.sin(t * 5 + seed); return m({ legs: 'wide', bend: 6, near: f([20 + w * 8, -88 + w * 16], [10 + w * 16, -86 + w * 18]), far: f([-20, -60], [-8, -60]), item: 'sword', itemRot: 50 + w * 80, mouth: 'shout', brow: [-1.5, 1.8] }); }
-    case 'stab': { const w = Math.max(0, Math.sin(t * 4 + seed)); return m({ legs: 'wide', near: f([26 + w * 6, -64], [28 + w * 8, -62]), far: f([-20, -60], [-8, -56]), item: 'sword', itemRot: 88, mouth: 'shout', brow: [-1.5, 1.8] }); }
+    case 'slash': { const w = keyed(t * 0.8 + seed * 0.1, STRIKE); return m({ legs: 'wide', bend: 6, near: f([20 + w * 8, -88 + w * 16], [10 + w * 16, -86 + w * 18]), far: f([-20, -60], [-8, -60]), item: 'sword', itemRot: 50 + w * 80, mouth: 'shout', brow: [-1.5, 1.8] }); }
+    case 'stab': { const w = Math.max(0, keyed(t * 0.65 + seed * 0.1, STRIKE)); return m({ legs: 'wide', near: f([26 + w * 6, -64], [28 + w * 8, -62]), far: f([-20, -60], [-8, -56]), item: 'sword', itemRot: 88, mouth: 'shout', brow: [-1.5, 1.8] }); }
     case 'fall': return m({ rot: -58, near: f([26, -104], [20, -104]), far: f([-26, -100], [-14, -100]), eyes: 'wide', mouth: 'shout', brow: [1, -2], shake: 1 });
     case 'lie': return m({ rot: 90, lift: -13, eyes: 'closed', mouth: 'flat', near: f([19, -46], [8, -46]), far: f([-19, -46], [-8, -46]) });
-    case 'crouch': return m({ legs: 'crouch', drop: 22, bend: 18, near: f([18, -40], [14, -38]), far: f([-18, -40], [8, -38]), mouth: 'flat' });
+    case 'crouch': return m({ legs: 'crouch', drop: 24, bend: 6, near: f([18, -40], [14, -38]), far: f([-18, -40], [8, -38]), mouth: 'flat' });
     case 'carry': return m({ legs: 'walk', moving: true, amp: 1, bend: 8, item: 'sack', itemDy: -12, near: f([12, -90], [4, -92]), far: f([-14, -78], [-4, -80]), mouth: 'flat', brow: [-1, 1] });
-    case 'push': return m({ legs: 'walk', moving: true, amp: 0.6, bend: 22, near: f([26, -64], [28, -62]), far: f([22, -60], [24, -62]), mouth: 'flat', brow: [-1, 1.8] });
-    case 'dig': { const d = Math.sin(t * 4 + seed); return m({ legs: 'wide', bend: 30, item: 'shovel', near: f([20, -44 + d * 6], [16, -38 + d * 6]), far: f([12, -50], [8, -48 + d * 4]), mouth: 'flat', brow: [-1, 1.5] }); }
-    case 'hammer': { const h = Math.sin(t * 5 + seed); return m({ legs: 'wide', near: f([18, -96 + Math.max(0, h) * 34], [16, -96 + Math.max(0, h) * 34]), far: f([-16, -58], [-6, -58]), item: 'hammer', itemRot: -35 + Math.max(0, h) * 105, mouth: 'flat', brow: [-1, 1.5] }); }
+    case 'push': return m({ legs: 'walk', moving: true, amp: 0.6, bend: 16, near: f([26, -64], [28, -62]), far: f([22, -60], [24, -62]), mouth: 'flat', brow: [-1, 1.8] });
+    case 'dig': { const d = keyed(t * 0.65 + seed * 0.1, SWING); return m({ legs: 'wide', bend: 14, item: 'shovel', near: f([20, -44 + d * 6], [16, -38 + d * 6]), far: f([12, -50], [8, -48 + d * 4]), mouth: 'flat', brow: [-1, 1.5] }); }
+    case 'hammer': { const h = keyed(t * 0.8 + seed * 0.1, STRIKE); return m({ legs: 'wide', near: f([18, -96 + Math.max(0, h) * 34], [16, -96 + Math.max(0, h) * 34]), far: f([-16, -58], [-6, -58]), item: 'hammer', itemRot: -35 + Math.max(0, h) * 105, mouth: 'flat', brow: [-1, 1.5] }); }
     case 'write': return m({ legs: 'sit', drop: 26, bend: 14, near: f([18, -44], [20, -44 + o]), far: f([-12, -44], [12, -42]), item: 'quill', farItem: 'paper', eyes: 'down', mouth: 'flat' });
     case 'read': return m({ bend: 6, near: f([10, -62], [12, -62]), far: f([-10, -62], [8, -62]), farItem: 'book', eyes: 'down', mouth: 'flat' });
     case 'think': return m({ tilt: 8, near: f([8, -84], [10, -82]), far: f([-4, -58], [2, -58]), eyes: 'up', mouth: 'flat', brow: [1, -1.5] });
@@ -118,9 +120,9 @@ const specFor = (P: Pose, side: boolean, t: number, seed: number, held: Hold): S
     case 'shoot': return m({ legs: 'wide', near: f([8, -76], [2, -76]), far: f([30, -76], [30, -76]), farItem: 'bow', extra: 'arrow', mouth: 'flat', brow: [-1, 1.5] });
     case 'drink': return m({ tilt: -10, near: f([10, -88], [11, -86]), far: f([-16, -56], [-6, -56]), item: 'cup', eyes: 'closed' });
     case 'dance': return m({ legs: 'walk', amp: 0.8, moving: true, rot: Math.sin(t * 6 + seed) * 4, tilt: Math.sin(t * 6 + seed) * 8, near: f([26, -96 + o * 10], [14, -96 + o * 10]), far: f([-26, -96 - o * 10], [0, -96 - o * 10]), mouth: 'shout', brow: [-1, -1] });
-    case 'sneak': return m({ legs: 'walk', amp: 0.5, moving: true, drop: 8, bend: 22, near: f([16, -48], [16, -46]), far: f([-14, -50], [6, -50]), mouth: 'flat', brow: [-1, 1.5] });
+    case 'sneak': return m({ legs: 'walk', amp: 0.5, moving: true, drop: 10, bend: 12, near: f([16, -48], [16, -46]), far: f([-14, -50], [6, -50]), mouth: 'flat', brow: [-1, 1.5] });
     case 'surrender': return m({ near: f([16, -106], [12, -106]), far: f([-16, -106], [4, -106]), eyes: 'wide', mouth: 'open', brow: [1, -2], shake: 0.6 });
-    case 'cower': return m({ legs: 'crouch', drop: 22, bend: 32, near: f([10, -100], [16, -92]), far: f([-10, -100], [8, -92]), eyes: 'closed', mouth: 'sad', brow: [1.5, -2.2], shake: 1.2 });
+    case 'cower': return m({ legs: 'crouch', drop: 24, bend: 8, near: f([10, -100], [16, -92]), far: f([-10, -100], [8, -92]), eyes: 'closed', mouth: 'sad', brow: [1.5, -2.2], shake: 1.2 });
     case 'lean': return m({ bend: 8, near: f([20, -56], [18, -58]), far: f([-14, -52], [-6, -52]), item: 'spear', itemDy: -14, mouth: 'flat' });
     case 'watch': return m({ bend: 6, tilt: -6, near: f([14, -100], [14, -98]), far: f([-14, -54], [-6, -54]), mouth: 'flat', brow: [-1, 0] });
     default: return base;
@@ -136,6 +138,19 @@ const blendSpec = (A: Spec, B: Spec, u: number): Spec => ({
   near: lerpXY(A.near, B.near, u), far: lerpXY(A.far, B.far, u), brow: lerpXY(A.brow, B.brow, u),
   item: u < 0.35 ? A.item : B.item, extra: u < 0.9 ? undefined : B.extra,
 });
+/** A keyed cycle, as an animator times it: `keys` are [phase, value] key poses over one cycle (phase 0..1, the last back at the first value); the in-betweens ease in and out, two equal keys are a hold. */
+const keyed = (x: number, keys: [number, number][]) => {
+  const u = ((x % 1) + 1) % 1;
+  let i = 0;
+  while (i < keys.length - 2 && u >= keys[i + 1][0]) i++;
+  const [p0, v0] = keys[i], [p1, v1] = keys[i + 1];
+  const w = Math.max(0, Math.min(1, (u - p0) / Math.max(1e-6, p1 - p0)));
+  return v0 + (v1 - v0) * w * w * (3 - 2 * w);
+};
+/** A strike: a slow wind-up, a held top, a fast hit, a held impact, a small rebound (-1 raised, 1 impact). */
+const STRIKE: [number, number][] = [[0, 1], [0.12, 0.85], [0.5, -1], [0.66, -1.05], [0.74, 1.08], [0.8, 0.96], [0.9, 1], [1, 1]];
+/** A wave or a dig: out and back with a soft hold at each end. */
+const SWING: [number, number][] = [[0, -1], [0.1, -1], [0.5, 1], [0.6, 1], [1, -1]];
 const easeInOut = (x: number) => { const u = Math.max(0, Math.min(1, x)); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
 const ease01 = (x: number) => (x < 0.6 ? (x / 0.6) * 0.25 : 0.25 + ((x - 0.6) / 0.4) * 0.75);
 
@@ -145,13 +160,22 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   const V: View = view ?? (P === 'ride' || (SIDE_POSES as string[]).includes(P) ? 'side' : 'front');
   const side = V === 'side', back = V === 'back';
   const target = specFor(P, side, t, seed, hold);
-  const into = since === undefined || P === 'stand' ? 1 : easeInOut((since - delay) / 0.55); // about half a second to get into the action
+  const a0 = since === undefined || P === 'stand' ? 9 : since - delay; // seconds since the action began
+  // anticipation and overshoot: the figure first dips (0.15 s), then swings into the pose past it and settles back, as a hand animator times it
+  const xo = Math.max(0, Math.min(1, (a0 - 0.12) / 0.45)), c1 = 1.5;
+  const into = a0 >= 0.57 ? 1 : a0 < 0.12 ? 0 : 1 + (c1 + 1) * Math.pow(xo - 1, 3) + c1 * Math.pow(xo - 1, 2);
   const armorKind: ArmorKind = ARMOR_KIND[hat] ?? 'plate';
-  const S = into >= 1 ? target : blendSpec(specFor('stand', side, t, seed, hold), target, into);
+  const S = into === 1 ? target : blendSpec(specFor('stand', side, t, seed, hold), target, into);
   const p = t * (P === 'run' ? 11 : P === 'push' || P === 'sneak' ? 5 : P === 'dance' ? 6 : 7) + seed;
   const sw = S.moving ? Math.sin(p) * S.amp : 0;
   const cheering = P === 'cheer' || P === 'lift' || P === 'dance';
   const bob = S.moving ? -Math.abs(Math.sin(p)) * (P === 'run' ? 6 : 4) * Math.min(1, S.amp + 0.3) : -Math.sin(t * 2 + seed) * 1.2 - (cheering ? Math.abs(Math.sin(t * 6 + seed)) * 10 : 0);
+  const antic = a0 < 0.12 ? -Math.sin((a0 / 0.12) * Math.PI * 0.5) * 0.07 : a0 < 0.5 ? Math.sin(((a0 - 0.12) / 0.38) * Math.PI) * 0.05 - (a0 < 0.2 ? (1 - (a0 - 0.12) / 0.08) * 0.07 : 0) : 0;
+  const sq = 1 + antic
+    + (S.moving ? -0.035 * Math.min(1, S.amp) * Math.cos(2 * p) : 0.012 * Math.sin(t * 2 + seed)) // contact squash in the walk; breathing at rest
+    + (cheering ? 0.06 * Math.abs(Math.sin(t * 6 + seed)) - 0.02 : 0); // stretched at the top of a jump
+  const sqx = 1 + (1 - sq) * 0.7; // the volume is kept: what is squashed widens
+  const lag = S.moving ? Math.sin(p - 0.9) * 2.4 * Math.min(1, S.amp) : (a0 < 0.6 ? -antic * 40 : 0); // the head follows the body a beat late
   const jit = S.shake ? (Math.sin(t * 22 + seed) * 0.7 + Math.sin(t * 13 + seed * 2) * 0.3) * S.shake : 0; // a tremble, not a buzz
   const cloth = body ?? c.mid;
   const dark = mix(cloth, c.shadow, 0.35);
@@ -164,7 +188,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   const PAPER = '#F8EEDA'; // the stick figure's head: the colour of the page
   const hair = [mix(c.shadow, '#4a2c1a', 0.45), mix(c.shadow, c.gold, 0.35), mix(c.shadow, c.light, 0.5), mix(c.shadow, c.accent, 0.3)][(k + 1) % 4]; // the darkest is a deep warm brown, never a black blot
   const beard = female || hat === 'greathelm' ? false : beardProp ?? ((k === 0 || k === 3) && hat !== 'crown' ? true : hat === 'crown');
-  const blinking = Math.sin(t * 1.3 + seed * 5) > 0.97;
+  const blinking = ((t + id * 1.7) % 2.7 + 2.7) % 2.7 < 0.12; // a blink every 2.7 s, each character on its own beat
   const eyes: Eyes = S.eyes === 'open' && blinking ? 'closed' : S.eyes;
   const talk = Math.max(0, Math.sin(t * 7.5 + seed * 3) * 0.7 + Math.sin(t * 11 + seed) * 0.3) * (S.moving ? 0 : 1);
   const mouth: Mouth = S.mouth === 'smile' && talk > 0.25 ? 'open' : S.mouth === 'flat' && talk > 0.5 ? 'open' : S.mouth;
@@ -222,7 +246,8 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   // ---- face parts
   const INK = '#24160d';
   // brows: one thick stroke each, tilted twice as far as before, so anger, fear and surprise read from across the room
-  const browF = (sx: 1 | -1) => <path d={`M${sx * 10} ${HY - 7 + S.brow[0] * 2} Q${sx * 6.5} ${HY - 10 + (S.brow[0] + S.brow[1])} ${sx * 2.6} ${HY - 7.6 + S.brow[1] * 2}`} stroke={INK} strokeWidth={2.4} strokeLinecap="round" fill="none" />;
+  const lift = S.brow[1] > 0.8 ? 0 : -talk * 1.4; // the brows rise on the stressed syllables (not when frowning)
+  const browF = (sx: 1 | -1) => <path d={`M${sx * 10} ${HY - 7 + S.brow[0] * 2 + lift} Q${sx * 6.5} ${HY - 10 + (S.brow[0] + S.brow[1]) + lift} ${sx * 2.6} ${HY - 7.6 + S.brow[1] * 2 + lift}`} stroke={INK} strokeWidth={2.4} strokeLinecap="round" fill="none" />;
   const ol2 = mix(skinD, c.shadow, 0.45); // the outline of face and ears
   const hairStyle = updo ? 2 : Math.floor(id * 7 + 2) % 4; // crop, curls, swept, long
   const beardStyle = Math.floor(id * 5 + 1) % 3; // full, short, long
@@ -246,6 +271,18 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
     }
   };
   const mouthF = () => mouthAt(0, 6.5);
+  const feature = Math.floor(id * 11 + 3) % 6; // 0 none, 1 glasses, 2 freckles, 3 moustache, 4 button nose, 5 eyelashes (women) or bushy brows
+  const featureF = (side: boolean) => {
+    const ex = side ? [8] : [-6.2, 6.2];
+    switch (feature) {
+      case 1: return <g>{ex.map((x) => <circle key={x} cx={x} cy={HY} r={4.8} fill="none" stroke={INK} strokeWidth={1.3} />)}{side ? <path d={`M3.2 ${HY - 0.5} L-10 ${HY - 2}`} stroke={INK} strokeWidth={1.1} /> : <path d={`M-1.4 ${HY - 0.4} Q0 ${HY - 1.6} 1.4 ${HY - 0.4}`} stroke={INK} strokeWidth={1.2} fill="none" />}</g>;
+      case 2: return <g fill="#9a5a34">{(side ? [[4, 5], [6, 7.5], [2.5, 7.2]] : [[-11, 4.5], [-9, 6.5], [-12.5, 7], [11, 4.5], [9, 6.5], [12.5, 7]]).map(([x, y], n) => <circle key={n} cx={x} cy={HY + y} r={0.65} />)}</g>;
+      case 3: return female || beard ? null : <path d={side ? `M4 ${HY + 6.5} Q9 ${HY + 4} 14 ${HY + 6.5} Q9 ${HY + 8.3} 4 ${HY + 6.5}Z` : `M-7 ${HY + 7} Q-3.5 ${HY + 3.6} 0 ${HY + 5.8} Q3.5 ${HY + 3.6} 7 ${HY + 7} Q3.5 ${HY + 8.6} 0 ${HY + 7.2} Q-3.5 ${HY + 8.6} -7 ${HY + 7}Z`} fill={hair} stroke={INK} strokeWidth={0.8} />;
+      case 4: return <ellipse cx={side ? 14.5 : 0} cy={HY + 4} rx={side ? 2.2 : 1.8} ry={1.5} fill="#d98a6a" stroke={INK} strokeWidth={0.8} />;
+      case 5: return female ? <g stroke={INK} strokeWidth={1.1} strokeLinecap="round">{ex.map((x) => <path key={x} d={`M${x + 1.8} ${HY - 2.6} L${x + 3.6} ${HY - 4.2} M${x - 0.4} ${HY - 3.2} L${x + 0.6} ${HY - 5.2}`} />)}</g> : <g stroke={INK} strokeWidth={3.2} strokeLinecap="round">{(side ? [1] : [-1, 1]).map((sx) => <path key={sx} d={side ? `M4 ${HY - 8.5 + lift} L12.5 ${HY - 8 + lift}` : `M${sx * 10} ${HY - 8 + lift} L${sx * 2.6} ${HY - 8.8 + lift}`} />)}</g>;
+      default: return null;
+    }
+  };
   // hand-drawn comic marks for the feeling of the moment: sweat, tears, surprise, anger, joy, thought, sleep
   const fx = () => {
     const marks: React.ReactNode[] = [];
@@ -303,10 +340,10 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
         </filter>
       </defs>
       <ellipse cx={side ? 2 : 0} cy={1} rx={robe || S.rot ? 23 : 18} ry={3.6} fill={c.shadow} opacity={0.3} />
-      <g transform={`translate(${jit} ${S.lift}) rotate(${S.rot})`} filter="url(#figure-ink)">
+      <g transform={`translate(${jit} ${S.lift}) rotate(${S.rot}) scale(${sqx} ${sq})`} filter="url(#figure-ink)">
         {legs}
         {seat}
-        <g transform={`translate(0 ${bob + drop}) rotate(${robe ? Math.min(S.bend, 14) : S.bend} 0 -44) scale(${BODY} 1)`}>{/* a robe or a dress bends as one piece: a deep bow would tip the whole figure over */}
+        <g transform={`translate(0 ${bob + drop}) rotate(${Math.min(S.bend, robe ? 14 : 20)} 0 -44) scale(${BODY} 1)`}>{/* a robe or a dress bends as one piece: a deep bow would tip the whole figure over */}
           {cloak && !back && <path d={`M${side ? -10 : -14} -78 Q-22 -40 ${-28 + sw * 3} -6 L${side ? 6 : 28} -6 Q${side ? 2 : 22} -40 ${side ? 6 : 14} -78Z`} fill={cloak} stroke={ol} strokeWidth={1.3} />}
           {female && !updo && !back && <path d={side ? `M-4 ${HY - 16} Q-26 ${HY - 6} -18 ${HY + 34} L-1 ${HY + 30}Z` : `M-17 ${HY - 6} Q-22 ${HY + 26} -13 ${HY + 36} L13 ${HY + 36} Q22 ${HY + 26} 17 ${HY - 6}Z`} fill={hair} />}
           {sleeve(-sh, -74, farX, farY, dark)}
@@ -409,8 +446,8 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
           </g>
           {P === 'throw' && throwU >= 0.62 && <circle cx={nearX + 10 + (throwU - 0.62) * 260} cy={nearY - 8 - (throwU - 0.62) * 70 + Math.pow((throwU - 0.62) * 10, 2) * 4.5} r={5} fill={mix(c.light, c.shadow, 0.5)} stroke={c.shadow} strokeWidth={1} />}
           {/* neck and head */}
-          <path d="M0 -84 L0 -74" stroke="#24160d" strokeWidth={3} strokeLinecap="round" />
-          <g transform={`scale(${1 / BODY} 1) rotate(${S.tilt} 0 -80) translate(0 -80) scale(${HEAD}) translate(0 80)`}>
+          <path d={`M0 ${-84 - NECK} L0 -74`} stroke="#24160d" strokeWidth={3} strokeLinecap="round" />
+          <g transform={`scale(${1 / BODY} 1) translate(0 ${-NECK - talk * 1.6}) rotate(${S.tilt + lag + (S.moving ? 0 : talk * 2.2)} 0 -80) translate(0 -80) scale(${HEAD}) translate(0 80)`}>
             {back ? (
               <>
                 <ellipse cx={0} cy={HY} rx={15} ry={16} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} />
@@ -426,8 +463,9 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
                 {!NOHAIR.includes(hat) && <path d={`M-10 ${HY - 14} Q8 ${HY - 23} 14 ${HY - 7} Q8 ${HY - 12} 2 ${HY - 10} Q-4 ${HY - 6} -10 ${HY + 4}Z`} fill={hair} />}
                 {beard && <path d={`M-4 ${HY + 8} Q-3 ${HY + (beardStyle === 2 ? 30 : 20)} ${beardStyle === 2 ? 4 : 8} ${HY + (beardStyle === 2 ? 30 : 18.5)} Q15 ${HY + 14} 13 ${HY + 9} Q8 ${HY + 11.5} 4 ${HY + 7} Q0 ${HY + 3} -4 ${HY + 8}Z`} fill={hair} opacity={beardStyle === 1 ? 0.55 : 1} />}
                 {eyeF(8)}
-                <path d={`M3.5 ${HY - 7 + S.brow[1] * 2} Q8 ${HY - 10 + (S.brow[0] + S.brow[1])} 12.5 ${HY - 7.4 + S.brow[0] * 2}`} stroke={INK} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+                <path d={`M3.5 ${HY - 7 + S.brow[1] * 2 + lift} Q8 ${HY - 10 + (S.brow[0] + S.brow[1]) + lift} 12.5 ${HY - 7.4 + S.brow[0] * 2 + lift}`} stroke={INK} strokeWidth={2.4} fill="none" strokeLinecap="round" />
                 {mouthS()}
+                {face && featureF(true)}
                 {beard && beardStyle !== 1 && <path d={`M9 ${HY + 8.6} Q12 ${HY + 7.4} 14.5 ${HY + 8.4} Q12 ${HY + 9.8} 9 ${HY + 9.4}Z`} fill={hair} />}
                 {aged && <path d={`M10 ${HY + 6} Q9 ${HY + 9} 10.5 ${HY + 11} M3 ${HY - 11} Q8 ${HY - 12.5} 12 ${HY - 10}`} stroke={skinD} strokeWidth={0.8} fill="none" opacity={0.7} />}
                 <ellipse cx={5} cy={HY + 6} rx={3} ry={2.1} fill="#e8846c" opacity={0.35} />
@@ -449,6 +487,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
                 {browF(-1)}{browF(1)}
                 {aged && <path d={`M-6 ${HY + 6} Q-8.5 ${HY + 9} -6.5 ${HY + 12} M6 ${HY + 6} Q8.5 ${HY + 9} 6.5 ${HY + 12} M-6 ${HY - 11} Q0 ${HY - 12.5} 6 ${HY - 11}`} stroke={skinD} strokeWidth={0.8} fill="none" opacity={0.7} />}
                 {mouthF()}
+                {face && featureF(false)}
                 {beard && face && beardStyle !== 1 && <path d={`M-6.5 ${HY + 9.2} Q-3 ${HY + 6.6} 0 ${HY + 8} Q3 ${HY + 6.6} 6.5 ${HY + 9.2} Q3 ${HY + 10.4} 0 ${HY + 9.4} Q-3 ${HY + 10.4} -6.5 ${HY + 9.2}Z`} fill={hair} />}
                 <ellipse cx={-10.5} cy={HY + 6} rx={3.2} ry={2.2} fill="#e8846c" opacity={0.35} />
                 <ellipse cx={10.5} cy={HY + 6} rx={3.2} ry={2.2} fill="#e8846c" opacity={0.35} />

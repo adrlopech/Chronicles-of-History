@@ -92,6 +92,7 @@ export const Diorama: React.FC<{ shot: ArtShot; frame: number; dur: number; look
   const seed = (seed0 + hash(shot.subjects.join())) % 1000;
   const setSeed = set ?? seed; // the place itself (hills, clouds, walls): shared by consecutive shots of one place so the set does not jump
   const t = frame / 30;
+  const tq = Math.floor(frame / 2) / 15; // the drawings are animated on twos, 12 a second, like hand-drawn 2D; the camera and the travel stay at 30
   const c = makeColors(look, shot.time, shot.weather ?? 'clear');
   const prog = progIn ?? frame / Math.max(1, dur); // the camera's progress; `frame` drives the people (a second framing of a shot goes on from where they were)
   const dirCam = seed % 2 ? 1 : -1;
@@ -107,7 +108,7 @@ export const Diorama: React.FC<{ shot: ArtShot; frame: number; dur: number; look
   const sS: Slot[] = [{ x: 1000, d: 'far', s: 1.45 }, { x: 440, d: 'far', s: 1.0 }];
   const aS: Slot[] = structures.length ? [{ x: 720, d: 'mid', s: 1.1 }, { x: 400, d: 'near', s: 0.9 }, { x: 1140, d: 'near', s: 0.85 }] : [{ x: 800, d: 'mid', s: 1.25 }, { x: 460, d: 'near', s: 1.0 }, { x: 1150, d: 'far', s: 1.0 }];
   const pS: Slot[] = [{ x: 340, d: 'fore', s: 1.1 }, { x: 1250, d: 'fore', s: 1.0 }];
-  const items: { z: number; key: string; node: React.ReactNode }[] = [];
+  const items: { z: number; key: string; node: React.ReactNode; inked?: boolean }[] = [];
   let hero: { x: number; head: number; feet: number } | null = null; // where the hero stands, for the camera
   const put = (sj: Subject, slot: Slot, k: number, travel: boolean) => {
     const D = DEPTH[slot.d];
@@ -122,7 +123,7 @@ export const Diorama: React.FC<{ shot: ArtShot; frame: number; dur: number; look
     const lx = -260 + cam * 200 * D.f;
     const sc = slot.s * D.s * (HUMAN.has(sj) && k === 10 ? 1.3 : 1);
     if (k === 10 && HUMAN.has(sj)) hero = { x: x + lx, head: y - 100 * sc * (isPerson ? 1.15 : 1), feet: y };
-    items.push({ z: y + (slot.d === 'far' ? -500 : 0), key: `${sj}${k}`, node: <g transform={`translate(${x + lx} ${y}) scale(${sc})`}><C c={c} t={t} seed={seed + k * 3} dir={dir} act={shot.action} view={shot.view} since={t} /></g> });
+    items.push({ z: y + (slot.d === 'far' ? -500 : 0), key: `${sj}${k}`, inked: !isPerson && !HUMAN.has(sj), node: <g transform={`translate(${x + lx} ${y}) scale(${sc})`}><C c={c} t={tq} seed={seed + k * 3} dir={dir} act={shot.action} view={shot.view} since={tq} /></g> });
   };
   structures.slice(0, 2).forEach((sj, i) => put(sj, sS[i], i, false));
   actors.slice(0, 3).forEach((sj, i) => put(sj, aS[i], 10 + i, true));
@@ -132,7 +133,7 @@ export const Diorama: React.FC<{ shot: ArtShot; frame: number; dur: number; look
     const C = DRAW[sj];
     const pos: Record<string, [number, number, number]> = { fire: [760, GY + 330, 2], smoke: [560, GY + 60, 1.2], birds: [650, GY - 240, 1.3], comet: [820, GY - 220, 1.2], eclipse: [800, GY - 250, 1.4], volcano: [1040, GY + 60, 1.9] };
     const [x, y, s] = pos[sj];
-    items.push({ z: sj === 'fire' ? y + 100 : y - 600, key: `fx${i}`, node: <g transform={`translate(${x + lx} ${y}) scale(${s})`}><C c={c} t={t} seed={seed + i} dir={1} /></g> });
+    items.push({ z: sj === 'fire' ? y + 100 : y - 600, key: `fx${i}`, node: <g transform={`translate(${x + lx} ${y}) scale(${s})`}><C c={c} t={tq} seed={seed + i} dir={1} /></g> });
   });
   items.sort((a, b) => a.z - b.z);
   // the camera: a framing at the start of the shot and one at the end, joined with an ease in and out
@@ -165,11 +166,27 @@ export const Diorama: React.FC<{ shot: ArtShot; frame: number; dur: number; look
   }
   return (
     <svg width={1080} height={H} viewBox={`0 0 1080 ${H}`} style={{ display: 'block' }}>
+      <defs>
+        {/* the pencil of the whole picture: the same wobble and boil as the people (8 redraws a second), softer on the landscape */}
+        <filter id="scene-pencil" x="-2%" y="-2%" width="104%" height="104%">
+          {/* one octave and no grain: the backdrop fills the whole frame, so this filter is the costliest of the render (measured Dec 2026) */}
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={1} seed={Math.floor(t * 8) % 97} result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale={3.2} xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="thing-ink" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={1} seed={(Math.floor(t * 8) + 31) % 97} result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale={2.6} xChannelSelector="R" yChannelSelector="G" result="wobbly" />
+          <feMorphology in="wobbly" operator="dilate" radius="1.2" result="grown" />
+          <feFlood floodColor="#24160d" floodOpacity="0.9" />
+          <feComposite in2="grown" operator="in" result="contour" />
+          <feMerge><feMergeNode in="contour" /><feMergeNode in="wobbly" /></feMerge>
+        </filter>
+      </defs>
       <g transform={view}>
-        <Backdrop place={place} time={shot.time} c={c} t={t} seed={setSeed} cam={cam} era={look.name} />
+        <g filter="url(#scene-pencil)"><Backdrop place={place} time={shot.time} c={c} t={tq} seed={setSeed} cam={cam} era={look.name} /></g>
         {/* the haze of the horizon lives in the world, behind the people (drawn over them it made everyone look see-through) */}
         {place !== 'interior' && <><defs><linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c.skyBottom} stopOpacity={0} /><stop offset="0.5" stopColor={c.skyBottom} stopOpacity={0.4} /><stop offset="1" stopColor={c.skyBottom} stopOpacity={0} /></linearGradient></defs><rect x={-200} y={GY - 170} width={W + 400} height={300} fill="url(#haze)" /></>}
-        {items.map((it) => <g key={it.key}>{it.node}</g>)}
+        {items.map((it) => <g key={it.key} filter={it.inked ? 'url(#thing-ink)' : undefined}>{it.node}</g>)}
         <Weather kind={shot.weather ?? (place === 'snow' ? 'snow' : 'clear')} t={t} c={c} />
       </g>
       <Atmosphere c={c} time={shot.time} place={place} t={t} sx={sunScreen[0]} sy={sunScreen[1]} embers={subj.includes('fire') || subj.includes('volcano') || subj.includes('cannon') || place === 'battlefield' || shot.weather === 'smoke'} weather={shot.weather ?? 'clear'} />
