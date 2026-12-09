@@ -49,6 +49,8 @@ export interface ArtShot {
   view?: View;
   /** How it is filmed (CAMERAS); optional. */
   camera?: Camera;
+  /** Life-in-dates videos: how old the hero is in this shot (young, adult, old). */
+  age?: 'young' | 'adult' | 'old';
 }
 
 export const kindOf = (s: Subject): 'structure' | 'actor' | 'prop' | 'effect' =>

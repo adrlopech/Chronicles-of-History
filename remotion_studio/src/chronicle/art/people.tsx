@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { EmphCtx, emphasisAt } from '../emphasis';
+import { AgeCtx } from '../series/Portrait';
 import { Colors, mix } from './palette';
 import { Cloth, Drawn } from './draw';
 import { Action, View } from './vocab';
@@ -205,8 +206,10 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   const skin = skinIdx !== undefined ? tones[Math.max(0, Math.min(3, skinIdx))] : mix(c.skin, k % 2 ? c.shadow : c.light, [0, 0.14, 0.08, 0.2][k] * 0.8);
   const skinD = mix(skin, c.shadow, 0.3);
   const PAPER = '#F8EEDA'; // the stick figure's head: the colour of the page
-  const hair = [mix(c.shadow, '#4a2c1a', 0.45), mix(c.shadow, c.gold, 0.35), mix(c.shadow, c.light, 0.5), mix(c.shadow, c.accent, 0.3)][(k + 1) % 4]; // the darkest is a deep warm brown, never a black blot
-  const beard = female || hat === 'greathelm' ? false : beardProp ?? ((k === 0 || k === 3) && hat !== 'crown' ? true : hat === 'crown');
+  const hair0 = [mix(c.shadow, '#4a2c1a', 0.45), mix(c.shadow, c.gold, 0.35), mix(c.shadow, c.light, 0.5), mix(c.shadow, c.accent, 0.3)][(k + 1) % 4]; // the darkest is a deep warm brown, never a black blot
+  const age = useContext(AgeCtx); // a life in dates: the hero greys with age
+  const hair = age === 'old' ? mix(hair0, '#E8E2D6', 0.78) : hair0;
+  const beard = female || hat === 'greathelm' || age === 'young' ? false : beardProp ?? ((k === 0 || k === 3) && hat !== 'crown' ? true : hat === 'crown');
   const blinking = ((t + id * 1.7) % 2.7 + 2.7) % 2.7 < 0.12; // a blink every 2.7 s, each character on its own beat
   const eyes: Eyes = S.eyes === 'open' && blinking ? 'closed' : S.eyes;
   const talk = Math.max(0, Math.sin(t * 7.5 + seed * 3) * 0.7 + Math.sin(t * 11 + seed) * 0.3) * (S.moving ? 0 : 1);
@@ -344,7 +347,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   const throwU = (t * 2.2 + seed * 0.3) % 1;
   const mid: XY = [(nearX + farX) / 2, (nearY + farY) / 2];
   return (
-    <g transform={`scale(${scale})`}>
+    <g transform={`scale(${scale * (age === 'young' ? 0.9 : 1)})`}>
       <defs>
         <filter id="figure-ink" x="-25%" y="-15%" width="150%" height="130%">
           <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves={2} seed={Math.floor(t * 8) % 97} result="noise" />
@@ -369,7 +372,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
       <g transform={`translate(${jit} ${S.lift}) rotate(${S.rot}) scale(${sqx} ${sq})`} filter="url(#figure-ink)">
         {legs}
         {seat}
-        <g transform={`translate(0 ${bob + drop}) rotate(${Math.min(S.bend, robe ? 14 : 20)} 0 -44) scale(${BODY} 1)`}>{/* a robe or a dress bends as one piece: a deep bow would tip the whole figure over */}
+        <g transform={`translate(0 ${bob + drop}) rotate(${Math.min(S.bend + (age === 'old' ? 7 : 0), robe ? 14 : 20)} 0 -44) scale(${BODY} 1)`}>{/* a robe or a dress bends as one piece: a deep bow would tip the whole figure over */}
           {cloak && !back && <path d={`M${side ? -10 : -14} -78 Q-22 -40 ${-28 + sw * 3} -6 L${side ? 6 : 28} -6 Q${side ? 2 : 22} -40 ${side ? 6 : 14} -78Z`} fill={cloak} stroke={ol} strokeWidth={0.9} />}
           {female && !updo && !back && <path d={side ? `M-4 ${HY - 16} Q-26 ${HY - 6} -18 ${HY + 34} L-1 ${HY + 30}Z` : `M-17 ${HY - 6} Q-22 ${HY + 26} -13 ${HY + 36} L13 ${HY + 36} Q22 ${HY + 26} 17 ${HY - 6}Z`} fill={hair} />}
           {sleeve(-sh, -74, farX, farY, dark)}

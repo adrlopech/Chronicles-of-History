@@ -282,6 +282,7 @@ class ArtShot(BaseModel):
     action: Optional[ActionT] = Field(default=None, description="What the PEOPLE in the picture are doing (only when the shot has soldiers, king, crowd, scholar, monk, farmer or merchant): " + ", ".join(ACTIONS) + ". Optional, but vary it from shot to shot")
     view: Optional[ViewT] = Field(default=None, description="Which way those people face: front (toward the viewer), side (in profile) or back (we see their backs, as they look at what is ahead). Optional: the action picks the natural one")
     camera: Optional[CameraT] = Field(default=None, description="How the shot is filmed: wide (the whole place: opens a new place), medium (the group), close (the hero's face: emotion, a decision), push (moves in to the hero: tension), pull (moves back to reveal the place: a consequence), follow (tracks the hero walking or running). Optional: chosen from the story when empty")
+    age: Optional[Literal["young", "adult", "old"]] = Field(default=None, description="Life-in-dates videos only: how old the hero (the first subject) is in this shot: young, adult or old, following the dates of the life")
 
 
 CAMEO_MOODS = ("neutral", "point", "surprise", "doubt")
@@ -313,6 +314,8 @@ class MotionSceneModel(BaseModel):
     callout: Optional[str] = Field(default=None, description="Set by the pipeline from the narration, never by the model: a short marginal note (a figure or a name) that pops up mid-scene")
     calloutCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model")
     accentCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the accent phrase")
+    decision: Optional[bool] = Field(default=None, description="Turning-point videos only: true on the ONE scene of the decision itself (the picture freezes under a crimson vignette)")
+    certainty: Optional[Literal["fact", "theory", "disproved"]] = Field(default=None, description="Unsolved videos only: fact (documented, on record), theory (one explanation, unproven) or disproved (a theory the evidence rules out, struck through on screen). Leave the hook and the outro empty")
     branch: Optional[Literal["real", "whatif"]] = Field(default=None, description="What-if videos only: \"real\" for a scene of real, documented history, \"whatif\" for a scene of the counterfactual (the real ones are drawn drained of colour, the counterfactual glows gold). Leave the hook and the outro empty")
     cameo: Optional[CameoModel] = Field(default=None, description="THE CHRONICLER, the channel's mascot, pops up in a corner medallion during this scene. At most TWO scenes after the first (it opens every video by itself): the most shocking figure, the twist, or a disputed claim")
     keywords: Optional[List[str]] = Field(default=None, description="1-2 KEY WORDS of this scene's narration, copied exactly as spoken (a figure said in words, a name, the twist word): the captions light only these up. Never filler words")
@@ -346,7 +349,7 @@ class MotionProject(BaseModel):
 
     def to_props(self) -> dict:
         """The JSON the MotionGraphic composition receives as inputProps."""
-        infer_branches(self)  # a what-if script without branch marks still gets its grey history and gold counterfactual
+        infer_series_marks(self)  # a script without series marks still gets its grey history, its case file, its decision and its ages
         return {
             "title": self.screen_title,
             **({"series": self.series_label} if self.series_label else {}),
@@ -466,7 +469,8 @@ FORMAT_RULES = {
 FORMAT = UNSOLVED. ONE genuinely unsolved or disputed historical mystery that is well documented (a vanished colony, a missing ship, an undeciphered text, a disputed death, a lost city, an unexplained event).
 Structure: (1) cold open with the strangest documented fact; (2) a `date` scene: when and where it happened (kicker = the place); (3) what we know for certain: a `timeline` or a `list`; (4) a `map` when the mystery is tied to a place;
 (5) the two leading explanations, each told in its own scene and clearly labelled as a theory ("one theory says", "other historians argue") with the real evidence for and against, including one `ledger` or `date` scene when a real figure or date matters;
-(6) what is still missing; (7) the outro vote between the TWO leading theories (named in the question). Never present a theory as proven, never invent evidence, never include supernatural claims as fact.""",
+(6) what is still missing; (7) the outro vote between the TWO leading theories (named in the question). Never present a theory as proven, never invent evidence, never include supernatural claims as fact.
+Mark every scene between the hook and the outro with `certainty`: fact (documented), theory (an explanation) or disproved (a theory the evidence rules out): the screen stamps it like a case file.""",
     "dayinlife": FORMAT_COMMON + """
 FORMAT = A DAY IN. The day of an ORDINARY person (a baker, a scribe, a sailor, a soldier, a monk, a farmer, a child) in a precise place and year, told in the second person ("You wake before dawn").
 Structure: (1) cold open with the most surprising detail of that life; (2) a `date` scene: the year and the place (kicker = the place and the person's job); (3) exactly ONE `timeline` scene with 5 hours of the day ("5 AM|Wake before dawn") that frames the day,
@@ -476,7 +480,8 @@ and then one scene for each of 3 or 4 of those hours: a `statement` (with an ico
 FORMAT = TURNING POINT. ONE decision or moment that changed the course of history (a crossing, an order, a signature, a refusal, a mistake), told as a countdown to the moment and its consequences.
 Structure: (1) cold open with the stakes; (2) a `date` scene: the day and the place; (3) a `statement` for who had to decide and what they feared; (4) the options on the table, as a `list` of 2-3 lines;
 (5) the decision itself in one `statement` (accent on the decision); (6) a `timeline` with 3-5 consequences in order; (7) one `ledger` with a real figure of the consequences (people, miles, years); (8) the what-if in one line and a final twist;
-(9) the outro vote on the decision ("Genius or mistake?"). Stay with what is documented: say "reportedly" for anything only one source claims.""",
+(9) the outro vote on the decision ("Genius or mistake?"). Stay with what is documented: say "reportedly" for anything only one source claims.
+Mark the scene of the decision itself with `decision: true` (exactly one): the picture freezes there under a crimson vignette.""",
     "lies": FORMAT_COMMON + """
 FORMAT = HISTORY LIES. A theme (Vikings, medieval life, ancient Rome, pirates, the Wild West, a famous person) and 4 or 5 widespread beliefs about it, each tested.
 - Each belief is a `verdict` scene: `text` = the belief exactly as people say it (max 8 words), `verdict` = myth | fact | partly, `accentText` = the one-line truth (max 6 words, REQUIRED), `kicker` = "myth or fact?".
@@ -504,7 +509,8 @@ Structure: (1) cold open with the cost or the impossibility of the journey; (2) 
 FORMAT = LIFE IN DATES. The life of ONE real, well documented person (a ruler, an explorer, a scientist, an inventor, a writer, a rebel) told through its key dates.
 Structure: (1) cold open with the paradox of the person (what they are famous for versus what they really were); (2) a `date` scene for the birth (kicker = place and family), then the rise; (3) a `timeline` with 4-5 key years of the whole life;
 (4) at least one more `date` scene for the decisive moment and one for the death or the end; (5) one `ledger` with a real figure (years ruled, books written, miles travelled, soldiers); (6) at most one `quote`, ONLY a famous, documented sentence;
-(7) the legacy in one `statement`; (8) the outro vote about the person ("Hero or villain?", "Genius or lucky?"). Only documented facts about the person: no invented dialogue, no invented feelings stated as facts.""",
+(7) the legacy in one `statement`; (8) the outro vote about the person ("Hero or villain?", "Genius or lucky?"). Only documented facts about the person: no invented dialogue, no invented feelings stated as facts.
+Give every shot an `age` (young, adult, old) for how old the person is at that moment of the life: the hero greys and stoops as the dates go by.""",
 }
 
 TOPIC_HINTS = {
@@ -582,6 +588,51 @@ def clean_cameo(s: "MotionSceneModel") -> None:
 _HEDGES = re.compile(r"\b(might|would|could|may|perhaps|maybe|imagine|likely|probably|possibly|if)\b", re.I)
 
 
+_THEORY = re.compile(r"\b(theor\w*|argue\w*|suggest\w*|perhaps|maybe|might|could|may|believe\w*|suspect\w*|possib\w*|claim\w*|some say)\b", re.I)
+_DISPROVED = re.compile(r"\b(ruled out|disproved|debunked|fake|hoax|fiction|never happened|no evidence)\b", re.I)
+
+
+def infer_certainty(p: "MotionProject") -> None:
+    """An unsolved script without `certainty` marks: a scene that hedges or speaks of a theory is a theory, one that calls it fake or ruled out is disproved, the others are facts."""
+    if p.format != "mystery" or any(s.certainty for s in p.scenes):
+        return
+    for i, s in enumerate(p.scenes):
+        if i == 0 or s.type in ("outro", "flash"):
+            continue
+        text = " ".join([s.text or "", s.accentText or "", s.narration or ""])
+        s.certainty = "disproved" if _DISPROVED.search(text) else "theory" if _THEORY.search(text) else "fact"
+
+
+def infer_decision(p: "MotionProject") -> None:
+    """A turning-point script without a `decision` mark: the decision is the first statement after the list of options (the format's own structure), else the middle statement."""
+    if p.format != "turning" or any(s.decision for s in p.scenes):
+        return
+    lists = [i for i, s in enumerate(p.scenes) if s.type == "list"]
+    after = [i for i, s in enumerate(p.scenes) if s.type == "statement" and i > 0 and (not lists or i > lists[0])]
+    statements = [i for i, s in enumerate(p.scenes) if s.type == "statement" and i > 0]
+    pick = after[0] if after else (statements[len(statements) // 2] if statements else None)
+    if pick is not None:
+        p.scenes[pick].decision = True
+
+
+def infer_ages(p: "MotionProject") -> None:
+    """A life-in-dates script without ages: the hero is young in the first third of the video, an adult in the middle and old at the end."""
+    if p.format != "portrait" or any(sh.age for s in p.scenes for sh in (s.art or [])):
+        return
+    n = max(1, len(p.scenes) - 1)
+    for i, s in enumerate(p.scenes):
+        for sh in s.art or []:
+            sh.age = "young" if i / n < 0.34 else "adult" if i / n < 0.7 else "old"
+
+
+def infer_series_marks(p: "MotionProject") -> None:
+    """Every series mark an older or hand-written script may lack: what-if branches, unsolved certainty, the turning point's decision, a life's ages."""
+    infer_branches(p)
+    infer_certainty(p)
+    infer_decision(p)
+    infer_ages(p)
+
+
 def infer_branches(p: "MotionProject") -> None:
     """A what-if script without `branch` marks (older or hand-written ones): a scene whose narration hedges (might, would, perhaps, imagine...) is the counterfactual,
     the others are real history; the hook, flashes and the outro stay unmarked."""
@@ -609,7 +660,7 @@ def _repair(p: MotionProject) -> None:
     from services.gazetteer import fix_map_places
     fix_map_places(p)  # places the gazetteer knows go to their real position
     limit_cameos(p)
-    infer_branches(p)
+    infer_series_marks(p)
     for s in p.scenes:
         s.durationInFrames = max(60, min(150, int(s.durationInFrames)))
         if s.items:

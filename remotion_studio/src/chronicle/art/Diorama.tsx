@@ -1,3 +1,4 @@
+import { AgeCtx } from '../series/Portrait';
 import React from 'react';
 import { Colors, makeColors, mix } from './palette';
 import { GY, H, W } from './draw';
@@ -123,7 +124,8 @@ export const Diorama: React.FC<{ shot: ArtShot; frame: number; dur: number; look
     const lx = -260 + cam * 200 * D.f;
     const sc = slot.s * D.s * (HUMAN.has(sj) && k === 10 ? 1.3 : 1);
     if (k === 10 && HUMAN.has(sj)) hero = { x: x + lx, head: y - 100 * sc * (isPerson ? 1.15 : 1), feet: y };
-    items.push({ z: y + (slot.d === 'far' ? -500 : 0), key: `${sj}${k}`, inked: !isPerson && !HUMAN.has(sj), node: <g transform={`translate(${x + lx} ${y}) scale(${sc})`}><C c={c} t={tq} seed={seed + k * 3} dir={dir} act={shot.action} view={shot.view} since={tq} /></g> });
+    const drawn = <C c={c} t={tq} seed={seed + k * 3} dir={dir} act={shot.action} view={shot.view} since={tq} />;
+    items.push({ z: y + (slot.d === 'far' ? -500 : 0), key: `${sj}${k}`, inked: !isPerson && !HUMAN.has(sj), node: <g transform={`translate(${x + lx} ${y}) scale(${sc})`}>{k === 10 && shot.age ? <AgeCtx.Provider value={shot.age}>{drawn}</AgeCtx.Provider> : drawn}</g> });
   };
   structures.slice(0, 2).forEach((sj, i) => put(sj, sS[i], i, false));
   actors.slice(0, 3).forEach((sj, i) => put(sj, aS[i], 10 + i, true));

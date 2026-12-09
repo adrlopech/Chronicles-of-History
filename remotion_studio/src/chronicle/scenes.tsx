@@ -6,7 +6,10 @@ import { useLook } from './looks';
 import { Seal as BrandSeal } from '../brand/Brand';
 import { Chart, CompassRose, atlasStyle, fitView, parsePlaces, placeLabels, project, smoothRoute } from './geo/atlas';
 import { CAMEO_BAND, CameoCtx } from './Cameo';
-import { FormatCtx, RoundsCtx, SceneIndexCtx, SIDE_A, SIDE_B } from './series/context';
+import { PALETTE } from './palette';
+import { CertaintyCtx, FormatCtx, RoundsCtx, SceneIndexCtx, SIDE_A, SIDE_B } from './series/context';
+import { StrikeThrough } from './series/Unsolved';
+import { routeAt } from './series/Route';
 import { DECIDE_AT, DuelSplit, Hit } from './series/Duel';
 import { statIcon } from './series/DaySun';
 import { CAPTION_SPACE, CHANNEL, FPS, HEIGHT, MotionScene, SAFE_BOTTOM, SAFE_RIGHT, SAFE_TOP } from './types';
@@ -27,6 +30,8 @@ const CAMEO_CARD = 0.76;
 const Page: React.FC<{ children: React.ReactNode; gap?: number; justify?: 'center' | 'flex-start'; card?: boolean }> = ({ children, gap = 26, justify = 'center', card = false }) => {
   const art = useContext(ArtCtx);
   const cameo = useContext(CameoCtx);
+  const certainty = useContext(CertaintyCtx);
+  const frame = useCurrentFrame();
   const look = useLook();
   const shrink = cameo && card ? { transform: `scale(${CAMEO_CARD})`, transformOrigin: '50% 100%' } : {};
   if (!art) return <AbsoluteFill style={{ padding: `${CONTENT_TOP + (cameo && !card ? CAMEO_BAND : 0)}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE}px 100px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: cameo && card ? 'flex-end' : justify, gap }}>{cameo && card ? <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap, ...shrink }}>{children}</div> : children}</AbsoluteFill>;
@@ -34,7 +39,7 @@ const Page: React.FC<{ children: React.ReactNode; gap?: number; justify?: 'cente
     <AbsoluteFill style={{ padding: `${CONTENT_TOP}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE - 10}px 56px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
       <div style={{ ...(card ? { width: '100%', maxWidth: 968, padding: '28px 36px 30px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 16), position: 'relative', zIndex: 0 } as React.CSSProperties : { width: '100%', maxWidth: 968, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 14), textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 8px 30px rgba(0,0,0,0.8)', WebkitTextStroke: '7px rgba(16,11,7,0.82)', paintOrder: 'stroke fill' } as React.CSSProperties), ...shrink }}>
         {/* the panel's paper, frame and corners boil like pencil; the text on it stays crisp */}
-        {card && <div style={{ position: 'absolute', inset: 0, zIndex: -1, background: `linear-gradient(165deg, ${look.paper}F4, ${look.paper2}F7)`, border: `3px solid ${look.accent2}`, outline: `1.5px solid ${look.accent2}88`, outlineOffset: -14, borderRadius: 6, boxShadow: '0 28px 70px rgba(0,0,0,0.7), inset 0 0 90px rgba(0,0,0,0.5)', filter: BOIL }}><Corners color={look.accent2} size={46} inset={7} /></div>}
+        {card && <div style={{ position: 'absolute', inset: 0, zIndex: -1, background: `linear-gradient(165deg, ${look.paper}F4, ${look.paper2}F7)`, border: `${certainty === 'theory' || certainty === 'disproved' ? '5px dashed' : '3px solid'} ${look.accent2}`, outline: `1.5px ${certainty === 'theory' || certainty === 'disproved' ? 'dashed' : 'solid'} ${look.accent2}88`, outlineOffset: -14, borderRadius: 6, boxShadow: '0 28px 70px rgba(0,0,0,0.7), inset 0 0 90px rgba(0,0,0,0.5)', filter: BOIL }}><Corners color={look.accent2} size={46} inset={7} /></div>}
         {children}
       </div>
     </AbsoluteFill>
@@ -62,7 +67,10 @@ export const Statement: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   return (
     <Page gap={22}>
       {scene.kicker && <Kicker text={scene.kicker} at={first ? -20 : 0} />}
-      <InkWords text={text} size={headSize} color={look.ink} font={look.head} weight={look.weight} caps={look.caps} ls={look.caps ? headSize * 0.02 : -headSize * 0.012} delay={first ? -20 : 4} stagger={first ? 0 : 3} />
+      <div style={{ position: 'relative', width: '100%' }}>
+        <InkWords text={text} size={headSize} color={look.ink} font={look.head} weight={look.weight} caps={look.caps} ls={look.caps ? headSize * 0.02 : -headSize * 0.012} delay={first ? -20 : 4} stagger={first ? 0 : 3} />
+        {useContext(CertaintyCtx) === 'disproved' && <StrikeThrough frame={useCurrentFrame()} />}
+      </div>
       {acc && art && (
         <TornLabel color={look.accent} seed={hash(acc)} at={at} tilt={-1.6 + (hash(acc) % 3)}>
           <span style={{ fontFamily: look.italic, fontWeight: 700, fontSize: Math.round(accSize * 0.9), lineHeight: 1.05, color: '#2a1a0e' }}>{acc}</span>
@@ -179,7 +187,8 @@ export const MapScene: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const places = useMemo(() => geo.map((g) => { const [x, y] = project(view, g.lon, g.lat); return { name: g.name, x, y }; }), [geo, view]);
   const labelPos = useMemo(() => placeLabels(places.map((p) => ({ ...p, size: 30 })), MW, MH), [places, MW, MH]);
   const style = useMemo(() => atlasStyle(), []);
-  const step = 20;
+  const journey = useContext(FormatCtx) === 'journey';
+  const step = journey ? Math.max(14, Math.min(34, Math.floor((scene.durationInFrames - 48) / Math.max(1, places.length)))) : 20; // a route is walked slowly (as slowly as the scene allows), the camera following the traveller
   const route = places.length > 1 ? smoothRoute(places.map((p) => [p.x, p.y] as [number, number])) : '';
   const routeP = interpolate(frame, [18, 18 + step * places.length], [0, 1], clamp);
   const tSize = fit(scene.text, 62, W, 2, look.k, 38);
@@ -187,12 +196,19 @@ export const MapScene: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const zoom = 1.03 - 0.03 * interpolate(frame, [0, 120], [0, 1], clamp); // the camera settles slowly over the map
   const seed = hash(scene.text) % 9973;
   const last = places[places.length - 1];
+  // THE ROUTE: the camera follows the head of the trail close in, then pulls back to show the whole route; the traveller (a ship at sea, a walker on land) rides the head
+  const head = journey && places.length > 1 ? routeAt(geo, places, routeP) : null;
+  const endAt = 18 + step * places.length;
+  const zJ = journey ? interpolate(frame, [18, endAt, endAt + 26], [1.75, 1.75, 1], { ...clamp, easing: EASE_OUT }) : 1;
+  const cx = head ? Math.max(MW - MW * zJ, Math.min(0, MW / 2 - head.x * zJ)) : 0;
+  const cy = head ? Math.max(MH - MH * zJ, Math.min(0, MH / 2 - head.y * zJ)) : 0;
   const xPop = spring({ frame: frame - (18 + places.length * step), fps: FPS, config: { damping: 9, stiffness: 160, mass: 0.7 } });
   return (
     <Page gap={20} card>
       <InkWords text={scene.text} size={tSize} color={look.ink} font={look.head} weight={look.weight} caps={look.caps} delay={2} />
       <div style={{ opacity: frameIn, transform: `scale(${0.96 + 0.04 * frameIn}) rotate(${((seed % 7) - 3) * 0.25}deg)`, filter: 'drop-shadow(0 20px 28px rgba(0,0,0,0.6))' }}>
-        <svg width={MW} height={MH} viewBox={`0 0 ${MW} ${MH}`} style={{ display: 'block', transform: `scale(${zoom})`, transformOrigin: '50% 50%', overflow: 'visible' }}>
+        <svg width={MW} height={MH} viewBox={`0 0 ${MW} ${MH}`} style={{ display: 'block', transform: journey ? undefined : `scale(${zoom})`, transformOrigin: '50% 50%', overflow: journey ? 'hidden' : 'visible' }}>
+          <g transform={journey ? `translate(${cx} ${cy}) scale(${zJ})` : undefined}>
           <Chart v={view} s={style} id="atlas" places={places} seed={seed} />
           {/* the trail: a dashed line in red ink, revealed along the route and ending at the X */}
           <defs>
@@ -222,6 +238,32 @@ export const MapScene: React.FC<{ scene: MotionScene }> = ({ scene }) => {
             </g>
           )}
           <CompassRose x={96} y={MH - 120} r={62} ink={style.ink} ink2={style.ink2} />
+          {head && routeP > 0 && routeP < 1 && (
+            <g transform={`translate(${head.x} ${head.y}) scale(${1 / Math.max(1, zJ * 0.8)}) scale(${Math.cos(head.angle) < 0 ? -1 : 1} 1)`}>
+              {head.sea ? (
+                <g transform="translate(0 -6)">
+                  <path d="M-26 0 L26 0 L18 12 L-18 12Z" fill={PALETTE.umber} stroke={style.ink} strokeWidth={3} strokeLinejoin="round" />
+                  <path d="M-2 0 V-40 M-2 -38 Q18 -26 -2 -12Z M-4 -34 Q-22 -22 -4 -10Z" fill={PALETTE.vellum} stroke={style.ink} strokeWidth={2.6} strokeLinejoin="round" />
+                  <path d="M-2 -40 L12 -44 L-2 -48" fill={PALETTE.rust} stroke={style.ink} strokeWidth={1.6} />
+                  <path d={`M-30 16 Q-20 ${12 + Math.sin(frame / 3) * 2} -10 16 T10 16 T30 16`} stroke={style.ink2} strokeWidth={2} fill="none" />
+                </g>
+              ) : (
+                <g transform={`translate(0 ${-Math.abs(Math.sin(frame / 3)) * 3})`}>
+                  <circle cx={0} cy={-34} r={9} fill={PALETTE.vellum} stroke={style.ink} strokeWidth={3} />
+                  <path d={`M0 -25 L0 -8 M0 -8 L${-6 + Math.sin(frame / 3) * 5} 6 M0 -8 L${6 - Math.sin(frame / 3) * 5} 6 M0 -20 L10 -14 M0 -20 L-8 -12`} stroke={style.ink} strokeWidth={3.4} strokeLinecap="round" fill="none" />
+                  <path d="M10 -14 L12 -44 M12 -44 L28 -38 L12 -32" stroke={style.ink} strokeWidth={2.4} fill={PALETTE.rust} strokeLinejoin="round" />
+                </g>
+              )}
+            </g>
+          )}
+          </g>
+          {head && (
+            <g transform="translate(18 18)" opacity={interpolate(frame, [18, 26], [0, 1], clamp)}>
+              <rect width={400} height={86} rx={10} fill={PALETTE.vellum} stroke={style.ink} strokeWidth={3} opacity={0.94} />
+              <text x={20} y={42} fontFamily="IM Fell English, serif" fontSize={36} fontWeight={700} fill={style.ink}>{Math.round(head.km).toLocaleString('en-US')} km · {Math.round(head.km * 0.621).toLocaleString('en-US')} mi</text>
+              <text x={20} y={72} fontFamily="IM Fell English, serif" fontStyle="italic" fontSize={25} fill={style.ink2}>leg {head.leg} of {head.legs}</text>
+            </g>
+          )}
         </svg>
       </div>
       {scene.accentText && <InkWords text={scene.accentText} size={fit(scene.accentText, 54, W, 2, 0.46, 34)} color={look.accent} font={look.italic} weight={400} delay={24} />}
@@ -413,6 +455,6 @@ export const Callout: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const out = interpolate(frame, [at + 70, at + 84], [1, 0], clamp);
   if (frame < at || out <= 0) return null;
   return (
-    <div style={{ position: 'absolute', right: SAFE_RIGHT, top: SAFE_TOP + 30 + (cameo ? CAMEO_BAND : 0), transform: `rotate(2.5deg) scale(${pop})`, opacity: out, padding: '12px 30px', background: look.paper, border: `4px solid ${look.accent}`, boxShadow: '0 10px 22px rgba(0,0,0,0.5)', fontFamily: look.italic, fontSize: fit(scene.callout, 64, 600, 1, 0.5, 40), color: look.ink, whiteSpace: 'nowrap' }}>{scene.callout}</div>
+    <div style={{ position: 'absolute', right: SAFE_RIGHT, top: SAFE_TOP + 110 + (cameo ? CAMEO_BAND : 0), /* under the series plates at the top right (the badge, the score, the year, the case file) */ transform: `rotate(2.5deg) scale(${pop})`, opacity: out, padding: '12px 30px', background: look.paper, border: `4px solid ${look.accent}`, boxShadow: '0 10px 22px rgba(0,0,0,0.5)', fontFamily: look.italic, fontSize: fit(scene.callout, 64, 600, 1, 0.5, 40), color: look.ink, whiteSpace: 'nowrap' }}>{scene.callout}</div>
   );
 };

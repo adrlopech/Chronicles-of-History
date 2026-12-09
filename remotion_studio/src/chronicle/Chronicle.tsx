@@ -1,9 +1,12 @@
 import React, { useMemo } from 'react';
-import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Easing, Freeze, Sequence, interpolate, useCurrentFrame } from 'remotion';
 import { Captions, chunkCaptions, fallbackCaptions, keyMarks } from './captions';
 import { BOIL, BoilDefs, Corners, clamp, EASE_OUT, InkWords, fit } from './ink';
 import { EmphCtx } from './emphasis';
-import { FormatCtx, RoundsCtx, SceneIndexCtx } from './series/context';
+import { CertaintyCtx, FormatCtx, RoundsCtx, SceneIndexCtx } from './series/context';
+import { PinnedYear, ScrollRail, lifeYears } from './series/Portrait';
+import { DECISION_HOLD, DecisionVignette, decisionArt } from './series/Turning';
+import { CaseTab, TheoryMarks, certaintyArt } from './series/Unsolved';
 import { DaySunBar, DayTint } from './series/DaySun';
 import { DuelScore, duelRounds } from './series/Duel';
 import { BranchBadge, WhatIfFork, WhatIfGlow, branchFilter } from './series/WhatIf';
@@ -40,6 +43,7 @@ const SceneShell: React.FC<{ scene: MotionScene; index: number; last: boolean; c
   const style: React.CSSProperties = !last && pout > 0 ? { opacity: 1 - pout, transform: `translateY(${-pout * 24}px)` } : index === 0 ? {} : enter(kind, pin);
   return (
     <SceneIndexCtx.Provider value={index}>
+    <CertaintyCtx.Provider value={scene.certainty}>
     <FirstCtx.Provider value={index === 0}>
     <CameoCtx.Provider value={index === 0 || !!scene.cameo}>
     <ArtCtx.Provider value={!!scene.art?.length}>
@@ -50,6 +54,7 @@ const SceneShell: React.FC<{ scene: MotionScene; index: number; last: boolean; c
     </ArtCtx.Provider>
     </CameoCtx.Provider>
     </FirstCtx.Provider>
+    </CertaintyCtx.Provider>
     </SceneIndexCtx.Provider>
   );
 };
@@ -73,6 +78,7 @@ const Rail: React.FC<{ starts: number[]; scenes: MotionScene[]; total: number }>
     </div>
   );
 };
+const Vignette: React.FC<{ dur: number }> = ({ dur }) => <DecisionVignette frame={useCurrentFrame()} dur={dur} />;
 const ForkAt: React.FC<{ dur: number }> = ({ dur }) => <WhatIfFork frame={useCurrentFrame()} dur={dur} />;
 const EraCtx = React.createContext<Look>(lookFor(undefined));
 
@@ -100,7 +106,7 @@ const LoopTease: React.FC<{ scene: MotionScene; opening?: FilmShot; era: Look }>
   );
 };
 
-export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, look: lookName, theme, captions, format }) => {
+export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, look: lookName, theme, captions, format, series }) => {
   if (!scenes?.length) throw new Error('MotionGraphic needs at least one scene');
   const frame = useCurrentFrame();
   const era = themedLook(lookName, theme);
@@ -140,6 +146,11 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
     return before !== null && u < 1 ? before + (now - before) * u : now;
   })();
   const firstWhatIf = format === 'whatif' ? scenes.findIndex((s, i) => s.branch === 'whatif' && i > 0) : -1;
+  const years = useMemo(() => (format === 'portrait' ? lifeYears(scenes, starts) : []), [format, scenes, starts]);
+  const decision = format === 'turning' ? scenes.findIndex((s) => s.decision) : -1;
+  const inDecision = decision >= 0 && frame >= starts[decision] && frame < starts[decision] + scenes[decision].durationInFrames;
+  const certainty = format === 'mystery' ? scenes[cur]?.certainty : undefined;
+  const caseNo = parseInt((series ?? '').match(/#\s*(\d+)/)?.[1] ?? '1', 10);
   const flash = (() => {
     for (let i = 0; i < scenes.length; i++) if (frame >= starts[i] && frame < starts[i] + scenes[i].durationInFrames) return scenes[i].type === 'flash';
     return false;
@@ -151,7 +162,12 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
         <AbsoluteFill style={{ width: WIDTH, height: HEIGHT }} data-title={title}>
           <BoilDefs frame={frame} />
           <ModernBackdrop look={look} frame={frame} />
-          <AbsoluteFill style={{ filter: branchFilter(branchK) }}><ArtFilm film={film} look={era} /></AbsoluteFill>
+          <AbsoluteFill style={{ filter: branchFilter(branchK), ...(inDecision ? decisionArt(frame - starts[decision]) : {}), ...certaintyArt(certainty) }}>
+            {/* at a turning point's decision the picture freezes for half a second */}
+            <Freeze frame={decision >= 0 ? starts[decision] + DECISION_HOLD[0] : 0} active={(f) => decision >= 0 && f >= starts[decision] + DECISION_HOLD[0] && f < starts[decision] + DECISION_HOLD[1]}><ArtFilm film={film} look={era} /></Freeze>
+          </AbsoluteFill>
+          {decision >= 0 && <Sequence from={starts[decision]} durationInFrames={scenes[decision].durationInFrames + 8} layout="none"><Vignette dur={scenes[decision].durationInFrames} /></Sequence>}
+          {(certainty === 'theory' || certainty === 'disproved') && <TheoryMarks frame={frame} />}
           {format === 'dayinlife' && <DayTint progress={frame / Math.max(1, total)} />}
           {branchK !== null && <WhatIfGlow k={branchK} />}
           <FormatCtx.Provider value={format}><RoundsCtx.Provider value={rounds}>
@@ -170,7 +186,9 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
           {branchK !== null && <BranchBadge k={branchK} frame={frame - starts[cur]} />}
           {firstWhatIf > 0 && <Sequence from={starts[firstWhatIf]} durationInFrames={48} layout="none"><ForkAt dur={48} /></Sequence>}
           <Sequence from={Math.max(0, total - TEASE)} durationInFrames={TEASE} layout="none"><LoopTease scene={scenes[0]} opening={film[0]?.start === 0 ? film[0] : undefined} era={era} /></Sequence>
-          {!flash && <Rail starts={starts} scenes={scenes} total={total} />}
+          {!flash && (format === 'portrait' ? <ScrollRail frame={frame} total={total} years={years} /> : <Rail starts={starts} scenes={scenes} total={total} />)}
+          {format === 'portrait' && <PinnedYear frame={frame} years={years} />}
+          {format === 'mystery' && <CaseTab frame={frame} certainty={certainty} since={frame - starts[cur]} caseNo={caseNo} />}
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', filter: BOIL }}><Corners color={look.accent2} size={64} inset={26} weight={5} /></div>
           {cameos.map((c) => <Sequence key={`cameo${c.seed}`} from={c.from} durationInFrames={c.dur} layout="none"><ChroniclerCameo mood={c.mood} say={c.say} dur={c.dur} seed={c.seed} /></Sequence>)}
           <Captions chunks={chunks} marks={marks} />
