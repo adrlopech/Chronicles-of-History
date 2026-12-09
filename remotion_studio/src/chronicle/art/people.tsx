@@ -52,6 +52,10 @@ const NOHAIR: Hat[] = ['hood', 'greathelm', 'nemes', 'wig'];
 const HEAD = 1.62;
 /** How far the head is lifted above the shoulders, so a stick neck shows and the head no longer hides where the arms start. */
 const NECK = 9;
+/** The one iconic attribute of a character (its hat or headgear, the thing in its hand) is drawn this much larger: the era and the role read at a glance on a phone. */
+const ICON = 1.18;
+/** Headgear that frames the face (a wig, a hood, the pharaoh's nemes) keeps its size: enlarged, it would cover the eyes in a close shot. */
+const FRAMES_FACE: Hat[] = ['wig', 'hood', 'nemes'];
 /** The body is drawn this much narrower than it was built (the head keeps its own width), so the head leads like a stick figure's. */
 const BODY = 0.64; // the clothes hug the stick: a slim tunic, a narrow coat, a slender robe
 
@@ -66,15 +70,16 @@ const TORSO_FRONT = 'M-15 -80 Q-20 -78 -19 -71 L-15.5 -56 Q-16.5 -48 -15 -42 L15
 const TORSO_SIDE = 'M-9 -80 Q-13 -76 -11 -64 Q-10 -52 -9 -42 L9 -42 Q11.5 -56 11 -66 Q11 -78 6 -80 Q-2 -83 -9 -80Z';
 /** A pattern string of many small marks in one path (mail rings, lamellar lacing), clipped by eye to the chest. */
 const mailPath = (side: boolean) => {
+  // three bold rows of scallops: the old fine rings turned to mush in a compressed Short
   let d = '';
   const w = side ? 9 : 14;
-  for (let r = 0; r < 8; r++) for (let x = -w + (r % 2 ? 2 : 0); x <= w - 2; x += 4) { const y = -76 + r * 4; d += `M${x - 2} ${y} Q${x} ${y + 2.8} ${x + 2} ${y} `; }
+  for (let r = 0; r < 3; r++) for (let x = -w + (r % 2 ? 3.5 : 0); x <= w - 4; x += 7) { const y = -74 + r * 8; d += `M${x - 3.5} ${y} Q${x} ${y + 5} ${x + 3.5} ${y} `; }
   return d;
 };
 const lamellarPath = (side: boolean) => {
   let d = '';
   const w = side ? 9 : 14;
-  for (let r = 0; r < 6; r++) { const y = -74 + r * 5.4; d += `M${-w} ${y} H${w} `; for (let x = -w + 2; x < w; x += 3.2) d += `M${x} ${y} V${y + 5.4} `; }
+  for (let r = 0; r < 3; r++) { const y = -74 + r * 9; d += `M${-w} ${y} H${w} `; for (let x = -w + 4; x < w; x += 7) d += `M${x} ${y} V${y + 9} `; }
   return d;
 };
 
@@ -344,7 +349,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
         <filter id="figure-ink" x="-25%" y="-15%" width="150%" height="130%">
           <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves={2} seed={Math.floor(t * 8) % 97} result="noise" />
           <feDisplacementMap in="SourceGraphic" in2="noise" scale={2.6} xChannelSelector="R" yChannelSelector="G" result="wobbly" />
-          <feMorphology in="wobbly" operator="dilate" radius="1.35" result="grown" />
+          <feMorphology in="wobbly" operator="dilate" radius="2.1" result="grown" />
           <feFlood floodColor="#24160d" floodOpacity="0.95" />
           <feComposite in2="grown" operator="in" result="contour" />
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={11} result="grain" />
@@ -352,23 +357,30 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
           <feComposite in="specks" in2="wobbly" operator="in" result="crayon" />
           <feMerge><feMergeNode in="contour" /><feMergeNode in="wobbly" /><feMergeNode in="crayon" /></feMerge>
         </filter>
+        {/* the shadow side of the clothes is cross-hatched in thin ink, like an engraving, instead of a flat wash */}
+        <pattern id="figure-hatch" width={2.6} height={2.6} patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+          <path d="M0 0 V2.6" stroke={INK} strokeWidth={0.55} />
+        </pattern>
+        <pattern id="figure-xhatch" width={3} height={3} patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+          <path d="M0 0 V3 M0 0 H3" stroke={INK} strokeWidth={0.45} />
+        </pattern>
       </defs>
       <ellipse cx={side ? 2 : 0} cy={1} rx={robe || S.rot ? 23 : 18} ry={3.6} fill={c.shadow} opacity={0.3} />
       <g transform={`translate(${jit} ${S.lift}) rotate(${S.rot}) scale(${sqx} ${sq})`} filter="url(#figure-ink)">
         {legs}
         {seat}
         <g transform={`translate(0 ${bob + drop}) rotate(${Math.min(S.bend, robe ? 14 : 20)} 0 -44) scale(${BODY} 1)`}>{/* a robe or a dress bends as one piece: a deep bow would tip the whole figure over */}
-          {cloak && !back && <path d={`M${side ? -10 : -14} -78 Q-22 -40 ${-28 + sw * 3} -6 L${side ? 6 : 28} -6 Q${side ? 2 : 22} -40 ${side ? 6 : 14} -78Z`} fill={cloak} stroke={ol} strokeWidth={1.3} />}
+          {cloak && !back && <path d={`M${side ? -10 : -14} -78 Q-22 -40 ${-28 + sw * 3} -6 L${side ? 6 : 28} -6 Q${side ? 2 : 22} -40 ${side ? 6 : 14} -78Z`} fill={cloak} stroke={ol} strokeWidth={0.9} />}
           {female && !updo && !back && <path d={side ? `M-4 ${HY - 16} Q-26 ${HY - 6} -18 ${HY + 34} L-1 ${HY + 30}Z` : `M-17 ${HY - 6} Q-22 ${HY + 26} -13 ${HY + 36} L13 ${HY + 36} Q22 ${HY + 26} 17 ${HY - 6}Z`} fill={hair} />}
           {sleeve(-sh, -74, farX, farY, dark)}
           {hand(farX, farY)}
           {robe ? (
             <>
-              <path d={female ? (side ? `M-9 -79 Q-11 -68 -8 -56 Q-20 -30 ${-22 + sw * 2} ${rb} L${25 + sw * 2} ${rb} Q20 -30 9 -56 Q11 -68 9 -79 Q0 -83 -9 -79Z` : `M-13 -79 Q-15 -68 -10.5 -56 Q-25 -30 ${-28 + sw * 2} ${rb} L${28 + sw * 2} ${rb} Q25 -30 10.5 -56 Q15 -68 13 -79 Q0 -84 -13 -79Z`) : side ? `M-10 -78 Q-14 -38 ${-17 + sw * 2} ${rb} L${19 + sw * 2} ${rb} Q12 -38 10 -78 Q0 -83 -10 -78Z` : `M-14 -78 Q-18 -38 ${-23 + sw * 2} ${rb} L${23 + sw * 2} ${rb} Q18 -38 14 -78 Q0 -84 -14 -78Z`} fill={robe} stroke={ol} strokeWidth={1.4} />
+              <path d={female ? (side ? `M-9 -79 Q-11 -68 -8 -56 Q-20 -30 ${-22 + sw * 2} ${rb} L${25 + sw * 2} ${rb} Q20 -30 9 -56 Q11 -68 9 -79 Q0 -83 -9 -79Z` : `M-13 -79 Q-15 -68 -10.5 -56 Q-25 -30 ${-28 + sw * 2} ${rb} L${28 + sw * 2} ${rb} Q25 -30 10.5 -56 Q15 -68 13 -79 Q0 -84 -13 -79Z`) : side ? `M-10 -78 Q-14 -38 ${-17 + sw * 2} ${rb} L${19 + sw * 2} ${rb} Q12 -38 10 -78 Q0 -83 -10 -78Z` : `M-14 -78 Q-18 -38 ${-23 + sw * 2} ${rb} L${23 + sw * 2} ${rb} Q18 -38 14 -78 Q0 -84 -14 -78Z`} fill={robe} stroke={ol} strokeWidth={1} />
               {female && !back && <path d={side ? `M-4 -50 Q-10 -24 ${-12 + sw * 2} ${rb - 2} M6 -50 Q10 -24 ${14 + sw * 2} ${rb - 2}` : `M-6 -50 Q-14 -24 ${-17 + sw * 2} ${rb - 2} M0 -50 L${sw * 2} ${rb - 2} M6 -50 Q14 -24 ${17 + sw * 2} ${rb - 2}`} stroke={mix(robe, c.shadow, 0.32)} strokeWidth={1.2} fill="none" opacity={0.8} />}
               {female && !back && <path d={side ? `M${-22 + sw * 2} ${rb - 5} Q0 ${rb - 1} ${25 + sw * 2} ${rb - 5}` : `M${-27 + sw * 2} ${rb - 5} Q0 ${rb - 1} ${27 + sw * 2} ${rb - 5}`} stroke={mix(c.gold, robe, 0.35)} strokeWidth={2} fill="none" />}
               {!back && <path d={`M${side ? 4 : 0} -74 L${sw * 2 + (side ? 4 : 0)} ${rb + 2}`} stroke={mix(robe, c.shadow, 0.3)} strokeWidth={1.6} />}
-              <path d={side ? `M-10 -78 Q-14 -38 ${-17 + sw * 2} ${rb} L${-6 + sw * 2} ${rb} Q-6 -40 -4 -79Z` : `M-14 -78 Q-18 -38 ${-23 + sw * 2} ${rb} L${-11 + sw * 2} ${rb} Q-9 -40 -6 -80Z`} fill={c.shadow} opacity={0.2} />
+              <path d={side ? `M-10 -78 Q-14 -38 ${-17 + sw * 2} ${rb} L${-6 + sw * 2} ${rb} Q-6 -40 -4 -79Z` : `M-14 -78 Q-18 -38 ${-23 + sw * 2} ${rb} L${-11 + sw * 2} ${rb} Q-9 -40 -6 -80Z`} fill="url(#figure-hatch)" opacity={0.7} />
               {!back && <path d={`M${side ? 3 : -8} -70 Q${side ? 0 : -10} -30 ${side ? -2 : -12 + sw} ${rb - 4}`} stroke={mix(robe, c.shadow, 0.35)} strokeWidth={1.2} fill="none" opacity={0.8} />}
               {female ? <path d={side ? 'M-8.5 -58.5 Q0 -55 9.5 -58.5 L9.5 -54 Q0 -50.5 -8.5 -54Z' : 'M-11 -58.5 Q0 -55 11 -58.5 L11 -54 Q0 -50.5 -11 -54Z'} fill={mix(c.accent, robe, 0.35)} stroke={ol} strokeWidth={0.8} />
                 : <path d={side ? 'M-11 -56 Q0 -50 11 -56 L11 -50 Q0 -44 -11 -50Z' : 'M-15 -56 Q0 -50 15 -56 L15 -50 Q0 -44 -15 -50Z'} fill={c.gold} stroke={ol} strokeWidth={0.8} />}
@@ -378,15 +390,15 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
             </>
           ) : (
             <>
-              {cut === 'coat' && <path d={side ? `M-9 -46 L${-13 + sw * 2} -12 L${4 + sw * 2} -14 L8 -46Z` : `M-15 -46 L${-18 + sw * 2} -12 L-3 -15 L0 -36 L3 -15 L${18 + sw * 2} -12 L15 -46Z`} fill={mix(cloth, c.shadow, 0.12)} stroke={ol} strokeWidth={1.3} />}
+              {cut === 'coat' && <path d={side ? `M-9 -46 L${-13 + sw * 2} -12 L${4 + sw * 2} -14 L8 -46Z` : `M-15 -46 L${-18 + sw * 2} -12 L-3 -15 L0 -36 L3 -15 L${18 + sw * 2} -12 L15 -46Z`} fill={mix(cloth, c.shadow, 0.12)} stroke={ol} strokeWidth={0.9} />}
               {cut === 'tunic' && (
                 <g>
-                  <path d={side ? `M-10 -46 L${-13 + sw * 2} -23 Q0 ${-20 + Math.abs(sw)} ${13 + sw * 2} -24 L10 -46Z` : `M-15.5 -46 L${-19 + sw * 2} -24 Q0 -19 ${19 + sw * 2} -24 L15.5 -46Z`} fill={cloth} stroke={ol} strokeWidth={1.3} />
+                  <path d={side ? `M-10 -46 L${-13 + sw * 2} -23 Q0 ${-20 + Math.abs(sw)} ${13 + sw * 2} -24 L10 -46Z` : `M-15.5 -46 L${-19 + sw * 2} -24 Q0 -19 ${19 + sw * 2} -24 L15.5 -46Z`} fill={cloth} stroke={ol} strokeWidth={0.9} />
                   <path d={side ? `M${-13 + sw * 2} -24.5 Q0 ${-21.5 + Math.abs(sw)} ${13 + sw * 2} -25.5` : `M${-19 + sw * 2} -25 Q0 -20 ${19 + sw * 2} -25`} stroke={mix(c.gold, cloth, 0.3)} strokeWidth={2.2} fill="none" />
                   {!side && [-9, 0, 9].map((x) => <path key={x} d={`M${x} -44 L${x * 1.25 + sw} -23`} stroke={mix(cloth, c.shadow, 0.3)} strokeWidth={1} opacity={0.7} />)}
                 </g>
               )}
-              <path d={side ? TORSO_SIDE : TORSO_FRONT} fill={cloth} stroke={ol} strokeWidth={1.4} />
+              <path d={side ? TORSO_SIDE : TORSO_FRONT} fill={cloth} stroke={ol} strokeWidth={1} />
               {!back && !side && cut !== 'coat' && <path d="M-6.5 -81 Q0 -70 6.5 -81" fill={skin} stroke={mix(cloth, c.shadow, 0.4)} strokeWidth={1.2} />}
               {!back && !side && cut === 'tunic' && <path d="M-6.5 -81 Q0 -70 6.5 -81" fill="none" stroke={mix(c.gold, cloth, 0.3)} strokeWidth={2} />}
               {!back && !side && cut === 'coat' && (
@@ -396,8 +408,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
                   {[-60, -54, -48].map((y) => <g key={y}><circle cx={-4} cy={y} r={1.4} fill={c.gold} /><circle cx={4} cy={y} r={1.4} fill={c.gold} /></g>)}
                 </g>
               )}
-              {!back && !side && !cut && [-70, -62, -54].map((y) => <circle key={y} cx={0} cy={y} r={1.2} fill={mix(cloth, c.shadow, 0.5)} />)}
-              <path d={side ? 'M-9 -80 Q-13 -76 -11 -64 Q-10 -52 -9 -42 L-3 -42 Q-4 -60 -3 -81Z' : 'M-15 -80 Q-20 -78 -19 -71 L-15.5 -56 Q-16.5 -48 -15 -42 L-6 -42 Q-8 -60 -6 -82Z'} fill={c.shadow} opacity={0.2} />
+              <path d={side ? 'M-9 -80 Q-13 -76 -11 -64 Q-10 -52 -9 -42 L-3 -42 Q-4 -60 -3 -81Z' : 'M-15 -80 Q-20 -78 -19 -71 L-15.5 -56 Q-16.5 -48 -15 -42 L-6 -42 Q-8 -60 -6 -82Z'} fill="url(#figure-hatch)" opacity={0.7} />
               <path d={side ? 'M8 -78 Q10.5 -66 9 -50' : 'M14 -78 Q17.5 -70 15 -58'} stroke={mix(cloth, '#ffffff', 0.35)} strokeWidth={1.4} fill="none" opacity={0.5} strokeLinecap="round" />
               <path d={side ? 'M-10 -52 Q0 -50.5 10 -52 L10 -46 Q0 -44.5 -10 -46Z' : 'M-16 -52 Q0 -50 16 -52 L16 -46 Q0 -44 -16 -46Z'} fill={leather} stroke={sole} strokeWidth={0.8} />
               {!back && <g><rect x={side ? 2 : -4.5} y={-53.5} width={9} height={9} rx={1.5} fill={c.gold} stroke={ol} strokeWidth={0.9} /><rect x={side ? 4 : -2.5} y={-51.5} width={5} height={5} rx={1} fill="none" stroke={mix(c.gold, c.shadow, 0.4)} strokeWidth={0.9} /></g>}
@@ -410,21 +421,21 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
                 !back && <g>{[0, 1, 2].map((i) => <path key={i} d={side ? `M-8 ${-80 + i * 3.4} Q2 ${-72 + i * 3.4} 9 ${-80 + i * 3.4}` : `M-15 ${-80 + i * 3.6} Q0 ${-66 + i * 3.6} 15 ${-80 + i * 3.6}`} stroke={[c.gold, mix(c.accent, c.gold, 0.3), mix(c.accent2, c.gold, 0.4)][i]} strokeWidth={3.4} fill="none" />)}</g>
               ) : (
                 <g>
-                  <path d={side ? TORSO_SIDE : TORSO_FRONT} transform="translate(0 -1) scale(1 0.92)" fill={armor} stroke={ol} strokeWidth={1.4} />
+                  <path d={side ? TORSO_SIDE : TORSO_FRONT} transform="translate(0 -1) scale(1 0.92)" fill={armor} stroke={ol} strokeWidth={1} />
                   {!back && armorKind === 'segmentata' && <path d={(side ? [-73, -66, -59, -52] : [-72, -65, -58, -51]).map((y) => (side ? `M-10 ${y} Q0 ${y + 2} 10.5 ${y}` : `M-16 ${y} Q0 ${y + 3.5} 16 ${y}`)).join(' ')} stroke={mix(armor, c.shadow, 0.45)} strokeWidth={1.3} fill="none" />}
-                  {!back && armorKind === 'mail' && <path d={mailPath(side)} stroke={mix(armor, c.shadow, 0.45)} strokeWidth={0.8} fill="none" />}
-                  {!back && armorKind === 'lamellar' && <path d={lamellarPath(side)} stroke={mix(c.accent, armor, 0.35)} strokeWidth={0.9} fill="none" />}
+                  {!back && armorKind === 'mail' && <path d={mailPath(side)} stroke={mix(armor, c.shadow, 0.5)} strokeWidth={1.4} fill="none" />}
+                  {!back && armorKind === 'lamellar' && <path d={lamellarPath(side)} stroke={mix(c.accent, armor, 0.35)} strokeWidth={1.5} fill="none" />}
                   {!back && armorKind === 'plate' && <path d={side ? 'M6 -76 Q9 -64 6 -50' : 'M0 -79 L0 -48 M-9 -74 Q-12 -62 -8 -50'} stroke={mix(armor, '#ffffff', 0.5)} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.85} />}
                   {!back && armorKind === 'suit' && <g><rect x={side ? -2 : -7} y={-70} width={side ? 8 : 14} height={9} rx={1.5} fill={mix(armor, c.shadow, 0.25)} stroke={ol} strokeWidth={0.8} />{!side && [-4, 0, 4].map((x, i) => <circle key={x} cx={x} cy={-65.5} r={1.3} fill={[c.accent, c.gold, c.accent2][i]} />)}<path d={side ? 'M-6 -60 Q-12 -54 -8 -46' : 'M-10 -60 Q-16 -54 -12 -46'} stroke={mix(armor, c.shadow, 0.4)} strokeWidth={2} fill="none" /></g>}
                   {!back && hat === 'greathelm' && <g><path d={side ? 'M-6 -78 L-8 -44 L8 -44 L6 -78Z' : 'M-9 -80 L-11 -40 L11 -40 L9 -80Z'} fill={cloak ?? c.accent} stroke={ol} strokeWidth={1.1} />{!side && <path d="M0 -74 V-50 M-6 -64 H6" stroke={c.gold} strokeWidth={2.6} />}</g>}
                   <path d={side ? `M-4 -80 Q-12 -80 -11 -70 Q-6 -73 -2 -72Z` : `M${-sh - 7} -72 Q${-sh - 8} -82 ${-sh + 2} -82 Q${-sh + 4} -76 ${-sh + 3} -72 Q${-sh - 2} -74 ${-sh - 7} -72Z`} fill={armor} stroke={ol} strokeWidth={1.1} />
                   {!side && <path d={`M${sh + 7} -72 Q${sh + 8} -82 ${sh - 2} -82 Q${sh - 4} -76 ${sh - 3} -72 Q${sh + 2} -74 ${sh + 7} -72Z`} fill={armor} stroke={ol} strokeWidth={1.1} />}
-                  <path d={side ? 'M-9 -79 Q-12 -70 -10 -50 L-4 -50 Q-5 -66 -4 -80Z' : 'M-15 -79 Q-19 -72 -15 -50 L-7 -50 Q-9 -66 -7 -81Z'} fill={c.shadow} opacity={0.18} />
+                  <path d={side ? 'M-9 -79 Q-12 -70 -10 -50 L-4 -50 Q-5 -66 -4 -80Z' : 'M-15 -79 Q-19 -72 -15 -50 L-7 -50 Q-9 -66 -7 -81Z'} fill="url(#figure-xhatch)" opacity={0.6} />
                 </g>
               )}
             </g>
           )}
-          {cloak && back && <path d={`M-14 -80 Q-22 -40 ${-28 + sw * 3} -6 L${28 + sw * 3} -6 Q22 -40 14 -80Z`} fill={cloak} stroke={ol} strokeWidth={1.3} />}
+          {cloak && back && <path d={`M-14 -80 Q-22 -40 ${-28 + sw * 3} -6 L${28 + sw * 3} -6 Q22 -40 14 -80Z`} fill={cloak} stroke={ol} strokeWidth={0.9} />}
           {(hold === 'shield' || shield) && !back && (
             <g transform={`translate(${side ? 8 : -22} -50) scale(${1 / BODY} 1)`}>{/* the shield keeps its round shape on the slim body */}
               {hat === 'crest' ? (
@@ -438,7 +449,6 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
                 <g>
                   <circle r={15} fill={mix(c.accent2, c.mid, 0.3)} stroke={c.shadow} strokeWidth={2.4} />
                   <path d={`M0 0 L0 -14 A14 14 0 0 1 14 0Z M0 0 L0 14 A14 14 0 0 1 -14 0Z`} fill={mix(c.accent, c.mid, 0.2)} opacity={0.9} />
-                  {[0, 60, 120, 180, 240, 300].map((a) => <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 12.2} cy={Math.sin((a * Math.PI) / 180) * 12.2} r={0.9} fill={c.gold} />)}
                   <circle r={14} fill="none" stroke={mix(c.gold, c.shadow, 0.3)} strokeWidth={1.4} />
                   <circle r={4.6} fill={mix(c.light, c.shadow, 0.2)} stroke={c.shadow} strokeWidth={1} /><circle cx={-1.2} cy={-1.2} r={1.4} fill="#fff" opacity={0.6} />
                 </g>
@@ -454,7 +464,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
           {sleeve(sh, -74, nearX, nearY, cloth)}
           <g transform={`translate(${nearX} ${nearY}) scale(${1 / BODY} 1)`}>{/* the held thing keeps its shape too */}
             <g transform={`translate(0 ${S.itemDy}) rotate(${S.itemRot})`}>
-              {item && <ItemShape item={item} c={c} t={t} seed={seed} />}
+              {item && <g transform={`scale(${ICON})`}><ItemShape item={item} c={c} t={t} seed={seed} /></g>}
             </g>
             {hand(0, 0)}
           </g>
@@ -508,7 +518,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
               </>
             )}
             {updo && (hat === 'none' || hat === undefined) && (back ? <circle cx={0} cy={HY - 12} r={7.5} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} /> : side ? <circle cx={-10} cy={HY - 13} r={7} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} /> : <g><circle cx={0} cy={HY - 21} r={7} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} /><path d={`M-4 ${HY - 24} Q0 ${HY - 27} 4 ${HY - 24}`} stroke={mix(hair, '#ffffff', 0.25)} strokeWidth={1.1} fill="none" /></g>)}
-            <g transform={`translate(${side ? 1 : 0} 0)`}><HatShape hat={hat} c={c} t={t} seed={seed} HY={HY} side={side} back={back} color={hatColor} cloth={robe ?? cloth} /></g>
+            <g transform={`translate(${side ? 1 : 0} ${HY - 12}) scale(${FRAMES_FACE.includes(hat) ? 1 : ICON}) translate(0 ${-(HY - 12)})`}><HatShape hat={hat} c={c} t={t} seed={seed} HY={HY} side={side} back={back} color={hatColor} cloth={robe ?? cloth} /></g>
             {face && !back && fx()}
           </g>
         </g>
