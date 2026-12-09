@@ -284,6 +284,15 @@ class ArtShot(BaseModel):
     camera: Optional[CameraT] = Field(default=None, description="How the shot is filmed: wide (the whole place: opens a new place), medium (the group), close (the hero's face: emotion, a decision), push (moves in to the hero: tension), pull (moves back to reveal the place: a consequence), follow (tracks the hero walking or running). Optional: chosen from the story when empty")
 
 
+CAMEO_MOODS = ("neutral", "point", "surprise", "doubt")
+
+
+class CameoModel(BaseModel):
+    at: Optional[float] = Field(default=None, description="Seconds after the scene starts; leave empty to appear on the scene's first key word")
+    say: Optional[str] = Field(default=None, description="2-5 words of THE CHRONICLER's own reaction in a speech bubble (\"Twenty years!\", \"Or was it?\"), never a repeat of the narration")
+    mood: Optional[Literal["neutral", "point", "surprise", "doubt"]] = Field(default=None, description="point (at a map or a figure), surprise (a shocking figure), doubt (a disputed claim) or neutral")
+
+
 class MotionSceneModel(BaseModel):
     type: SceneType
     text: str = Field(..., description="Main line, at most 8 words. date: the year as digits. chapter: the chapter title. map: the title above the map. quote: the quotation (at most 30 words). ledger: the label above the figure")
@@ -304,6 +313,7 @@ class MotionSceneModel(BaseModel):
     callout: Optional[str] = Field(default=None, description="Set by the pipeline from the narration, never by the model: a short marginal note (a figure or a name) that pops up mid-scene")
     calloutCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model")
     accentCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the accent phrase")
+    cameo: Optional[CameoModel] = Field(default=None, description="THE CHRONICLER, the channel's mascot, pops up in a corner medallion during this scene. At most TWO scenes after the first (it opens every video by itself): the most shocking figure, the twist, or a disputed claim")
     keywords: Optional[List[str]] = Field(default=None, description="1-2 KEY WORDS of this scene's narration, copied exactly as spoken (a figure said in words, a name, the twist word): the captions light only these up. Never filler words")
     keywordTone: Optional[Literal["gold", "red"]] = Field(default=None, description="The colour of the key words: gold (default) or red for loss, death, danger or betrayal")
     narration: str = Field(default="", description="What the narrator SAYS during this scene: one or two natural spoken sentences, 8-16 words, that explain the idea on screen")
@@ -442,6 +452,7 @@ RETENTION RULES (they decide whether people keep watching; the validator checks 
 - HOOK. Scene 1 states a tension or a verdict, not the topic ("A label would be 'The fall of Rome'; a hook is 'Rome fell and almost nobody alive noticed'"). Never "Let us", "Let's" or "Did you know".
 - YOU. Put the viewer in the story when it helps ("you wake before dawn", "your army is out of food"), not "people back then".
 - KEY WORDS. Give every scene with a narration `keywords`: the 1-2 words the viewer must catch, copied exactly as the narrator says them (a figure in words such as "twenty", a name, the twist word). The captions light up only these. Use `keywordTone` "red" for loss, death, danger or betrayal.
+- THE CHRONICLER. The channel's mascot, a white-bearded scribe in a gilt medallion, opens every video by itself. Give a `cameo` to ONE or TWO later scenes, the biggest moments: the most shocking figure (mood surprise), a map or a key date (point), a disputed claim (doubt); `say` is 2-5 words of his own reaction ("Twenty years!", "Or was it?"), never a repeat of the narration.
 - ACCENT. `accentText` adds words that are NOT in `text` (the headline and the accent are drawn one under the other): never repeat the headline's last word in the accent."""
 
 FORMAT_COMMON = """
@@ -553,11 +564,34 @@ def clean_keywords(keys: Optional[List[str]], narration: str) -> Optional[List[s
     return list(dict.fromkeys(out))[:2] or None
 
 
+def clean_cameo(s: "MotionSceneModel") -> None:
+    """A cameo's bubble is at most five words and its cue falls inside the scene; an empty cameo (no words, no mood, no cue) is still a cameo."""
+    c = s.cameo
+    if c is None:
+        return
+    if c.say:
+        words = c.say.split()
+        c.say = " ".join(words[:5]) or None
+    if c.at is not None and not 0 <= c.at < s.durationInFrames / 30:
+        c.at = None
+
+
+def limit_cameos(p: "MotionProject", most: int = 2) -> None:
+    """THE CHRONICLER opens every video by itself; besides the first scene, at most `most` scenes keep theirs (the first ones)."""
+    kept = 0
+    for s in p.scenes[1:]:
+        if s.cameo is not None:
+            kept += 1
+            if kept > most:
+                s.cameo = None
+
+
 def _repair(p: MotionProject) -> None:
     """Fixes what can be fixed without asking again: clamps scene lengths, trims lists, makes a date scene's text its year, drops unknown icons and unusable media."""
     strip_markers(p)
     from services.gazetteer import fix_map_places
     fix_map_places(p)  # places the gazetteer knows go to their real position
+    limit_cameos(p)
     for s in p.scenes:
         s.durationInFrames = max(60, min(150, int(s.durationInFrames)))
         if s.items:
@@ -579,6 +613,7 @@ def _repair(p: MotionProject) -> None:
             s.icon = s.icon.lower()
         s.mediaSrc = None
         s.keywords = clean_keywords(s.keywords, s.narration)
+        clean_cameo(s)
         if s.art is not None:
             kept = []
             for sh in s.art[:2]:

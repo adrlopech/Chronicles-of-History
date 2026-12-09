@@ -137,7 +137,11 @@
       "durationInFrames": 120,
       "keywords": [
         "one thousand and ninety-three"
-      ]
+      ],
+      "cameo": {
+        "say": "Over a thousand!",
+        "mood": "surprise"
+      }
     },
     {
       "type": "statement",
@@ -321,7 +325,11 @@
       "durationInFrames": 120,
       "keywords": [
         "Edison Medal"
-      ]
+      ],
+      "cameo": {
+        "say": "His rival's medal?",
+        "mood": "doubt"
+      }
     },
     {
       "type": "flash",

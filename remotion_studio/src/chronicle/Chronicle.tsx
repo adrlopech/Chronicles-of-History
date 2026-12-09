@@ -6,7 +6,8 @@ import { Look, LookCtx, lookFor, modernLook, themedLook, useLook } from './looks
 import { ModernBackdrop } from './paper';
 import { ArtFilm, FilmShot, buildFilm } from './art/Stage';
 import { ArtCtx, FirstCtx, Callout, Chapter, DateScene, Flash, Ledger, ListScene, MapScene, Outro, Quote, Statement, Timeline, Verdict, Versus } from './scenes';
-import { HEIGHT, MotionGraphicProps, MotionScene, OVERLAP, SAFE_BOTTOM, SAFE_TOP, WIDTH, totalFrames } from './types';
+import { CAMEO_INSET, ChroniclerCameo } from './Cameo';
+import { Cameo, FPS, HEIGHT, MotionGraphicProps, MotionScene, OVERLAP, SAFE_BOTTOM, SAFE_TOP, WIDTH, totalFrames } from './types';
 
 export { totalFrames };
 
@@ -103,6 +104,17 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
   }, [scenes]);
   // the pictures of every scene play as one film under the text (art/Stage.tsx), cut where the narration moves on
   const marks = useMemo(() => keyMarks(scenes, starts, chunks.flatMap((c) => c.words)), [scenes, starts, chunks]);
+  // THE CHRONICLER's appearances: the brand hook on the first scene (from frame 0, so the loop back to the start stays seamless) and any scene that asks for one,
+  // timed on its `at`, else on the scene's first key word, else a third of the way in
+  const cameos = useMemo(() => scenes.flatMap((sc, i) => {
+    const c: Cameo | undefined = sc.cameo ?? (i === 0 ? { mood: 'point' } : undefined);
+    if (!c) return [];
+    const s = starts[i], e = s + sc.durationInFrames;
+    const firstKey = [...marks.keys.keys()].filter((f) => f >= s && f < e).sort((a, b) => a - b)[0];
+    const from = c.at !== undefined ? s + Math.round(c.at * FPS) : i === 0 ? 0 : firstKey !== undefined ? firstKey - 4 : s + Math.round(sc.durationInFrames / 3);
+    const dur = Math.min(c.say ? 75 : 60, Math.max(36, total - from - 30));
+    return [{ ...c, from, dur, seed: i }];
+  }), [scenes, starts, marks, total]);
   const film = useMemo(() => buildFilm(scenes, starts, chunks.map((c) => c.s)), [scenes, starts, chunks]);
   const flash = (() => {
     for (let i = 0; i < scenes.length; i++) if (frame >= starts[i] && frame < starts[i] + scenes[i].durationInFrames) return scenes[i].type === 'flash';
@@ -126,7 +138,8 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
           <Sequence from={Math.max(0, total - TEASE)} durationInFrames={TEASE} layout="none"><LoopTease scene={scenes[0]} opening={film[0]?.start === 0 ? film[0] : undefined} era={era} /></Sequence>
           {!flash && <Rail starts={starts} scenes={scenes} total={total} />}
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}><Corners color={look.accent2} size={64} inset={26} weight={5} /></div>
-          <Captions chunks={chunks} marks={marks} />
+          {cameos.map((c) => <Sequence key={`cameo${c.seed}`} from={c.from} durationInFrames={c.dur} layout="none"><ChroniclerCameo mood={c.mood} say={c.say} dur={c.dur} seed={c.seed} /></Sequence>)}
+          <Captions chunks={chunks} marks={marks} inset={CAMEO_INSET * Math.max(0, ...cameos.map((c) => Math.min(interpolate(frame, [c.from - 2, c.from + 8], [0, 1], clamp), interpolate(frame, [c.from + c.dur - 10, c.from + c.dur], [1, 0], clamp))))} />
         </AbsoluteFill>
       </LookCtx.Provider>
     </EraCtx.Provider>

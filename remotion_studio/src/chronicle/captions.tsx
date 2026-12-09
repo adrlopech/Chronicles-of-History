@@ -75,7 +75,7 @@ const TONES = {
 };
 const PLAIN = '0 5px 0 rgba(0,0,0,0.65), 0 10px 22px rgba(0,0,0,0.75)';
 
-export const Captions: React.FC<{ chunks: Chunk[]; marks?: KeyMarks }> = ({ chunks, marks }) => {
+export const Captions: React.FC<{ chunks: Chunk[]; marks?: KeyMarks; inset?: number }> = ({ chunks, marks, inset = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const look = useLook();
@@ -88,10 +88,10 @@ export const Captions: React.FC<{ chunks: Chunk[]; marks?: KeyMarks }> = ({ chun
   const fade = isLast ? interpolate(frame, [chunk.e + 20, chunk.e + 30], [1, 0], clamp) : 1;
   const edge = '#100b07';
   const len = chunk.words.map((w) => w.w).join(' ').length;
-  const size = Math.max(38, Math.min(56, Math.floor(800 / (Math.max(8, len) * look.k * 1.08))));
+  const size = Math.max(38, Math.min(56, Math.floor((800 - inset * 0.8) / (Math.max(8, len) * look.k * 1.08))));
   const rule = look.accent2;
   return (
-    <div style={{ position: 'absolute', left: SAFE_LEFT, right: SAFE_RIGHT, bottom: SAFE_BOTTOM + 8, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: fade, transform: `translateY(${(1 - pop) * 16}px)` }}>
+    <div style={{ position: 'absolute', left: SAFE_LEFT + inset, right: SAFE_RIGHT, bottom: SAFE_BOTTOM + 8, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: fade, transform: `translateY(${(1 - pop) * 16}px)` }}>
       {/* the documentary title rule: two gold lines around a diamond */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, width: 300, marginBottom: 4, opacity: 0.9 }}>
         <div style={{ height: 3, flex: 1, background: `linear-gradient(90deg, transparent, ${rule})` }} />

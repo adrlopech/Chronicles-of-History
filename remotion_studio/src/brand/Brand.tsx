@@ -23,7 +23,22 @@ const CLOAK = { hi: '#9A6335', mid: '#6E4224', lo: '#40230F' };
 
 /** The mascot, THE CHRONICLER: a kindly white-bearded scribe with a laurel wreath, a brown cloak with a gold clasp, a scroll in one hand and a quill in the other. A badge of 800 x 800;
  *  `simple` is the flat one-colour version for the watermark (head, beard, wreath and ring). The face follows the drawing language of the people in the videos, only larger. */
-export const Seal: React.FC<{ id?: string; simple?: boolean }> = ({ id = 's', simple = false }) => {
+export type ChroniclerMood = 'neutral' | 'point' | 'surprise' | 'doubt';
+/** What a living Chronicler does on a given frame (the cameo in the videos); the brand images use none of it and stay as they were. */
+export interface SealFace {
+  mood?: ChroniclerMood;
+  blink?: boolean; // eyes shut for this frame
+  talk?: number; // 0 closed .. 1 wide open
+  tilt?: number; // head tilt in degrees
+  look?: number; // pupils -1 left .. 1 right
+  point?: number; // 0..1 how far the quill hand is raised to point at the screen
+  boil?: number; // the line-boil seed (a new one 7.5 times a second): the pencil outline wobbles
+}
+export const Seal: React.FC<{ id?: string; simple?: boolean } & SealFace> = ({ id = 's', simple = false, mood = 'neutral', blink = false, talk = 0, tilt = 0, look = 0, point = 0, boil }) => {
+  const surprise = mood === 'surprise', doubt = mood === 'doubt';
+  const browL = surprise ? 'translate(0 -22)' : doubt ? 'translate(0 8) rotate(8 338 280)' : mood === 'point' ? 'translate(0 -8)' : '';
+  const browR = surprise ? 'translate(0 -22)' : doubt ? 'translate(0 -20) rotate(-6 462 280)' : mood === 'point' ? 'translate(0 -8)' : '';
+  const px = look * 8;
   const laurel = Array.from({ length: 11 }, (_, i) => {
     const t = i / 10;
     const ang = Math.PI * (1.06 + t * 0.88);
@@ -52,8 +67,15 @@ export const Seal: React.FC<{ id?: string; simple?: boolean }> = ({ id = 's', si
         <linearGradient id={`${id}-ring`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={GOLD.hi} /><stop offset="0.5" stopColor={GOLD.lo} /><stop offset="1" stopColor={GOLD.mid} /></linearGradient>
         <linearGradient id={`${id}-beard`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fbf8f0" /><stop offset="1" stopColor="#d9d3c4" /></linearGradient>
         <clipPath id={`${id}-clip`}><circle cx={400} cy={400} r={380} /></clipPath>
+        {boil !== undefined && (
+          <filter id={`${id}-boil`} x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves={2} seed={boil} result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale={9} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        )}
       </defs>
       <g clipPath={`url(#${id}-clip)`}>
+      <g filter={boil !== undefined ? `url(#${id}-boil)` : undefined}>
         <rect width={800} height={800} fill={`url(#${id}-bg)`} />
         {Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * Math.PI * 2, d = a + 0.12; return <path key={i} d={`M400 330 L${400 + Math.cos(a) * 560} ${330 + Math.sin(a) * 560} L${400 + Math.cos(d) * 560} ${330 + Math.sin(d) * 560}Z`} fill={GOLD.mid} opacity={0.11} />; })}
         <circle cx={400} cy={330} r={290} fill={`url(#${id}-halo)`} />
@@ -65,6 +87,7 @@ export const Seal: React.FC<{ id?: string; simple?: boolean }> = ({ id = 's', si
         <circle cx={400} cy={684} r={26} fill={`url(#${id}-gold)`} stroke={GOLD.deep} strokeWidth={4} /><circle cx={400} cy={684} r={11} fill={EMBER} stroke="#8a2a1a" strokeWidth={2} />
         {/* neck, hair, ears, head */}
         <ellipse cx={400} cy={540} rx={64} ry={52} fill={SK.shade} />
+        <g transform={tilt ? `rotate(${tilt} 400 560)` : undefined}>
         <ellipse cx={400} cy={296} rx={186} ry={186} fill="#ece7dc" />
         {[[246, 330, 40, 52], [554, 330, 40, 52], [262, 250, 36, 44], [538, 250, 36, 44]].map(([x, y, rx, ry], i) => <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="#f4f0e6" stroke="#cbc4b2" strokeWidth={3} />)}
         <ellipse cx={252} cy={360} rx={22} ry={34} fill={SK.base} stroke={SK.shade} strokeWidth={4} /><ellipse cx={548} cy={360} rx={22} ry={34} fill={SK.base} stroke={SK.shade} strokeWidth={4} />
@@ -75,18 +98,26 @@ export const Seal: React.FC<{ id?: string; simple?: boolean }> = ({ id = 's', si
         <path d="M330 520 Q340 580 356 600 M400 540 V626 M470 520 Q460 580 444 600 M300 470 Q300 520 316 550 M500 470 Q500 520 484 550" stroke="#c9c2b0" strokeWidth={5} fill="none" strokeLinecap="round" />
         <path d="M400 452 Q420 504 470 500" stroke="none" fill="none" />
         <path d="M338 418 Q366 394 400 416 Q434 394 462 418 Q440 452 400 440 Q360 452 338 418Z" fill="#f6f2e8" stroke="#bdb6a4" strokeWidth={4} strokeLinejoin="round" />
-        <path d="M376 452 Q400 478 424 452" stroke="#7a2c2c" strokeWidth={9} fill="none" strokeLinecap="round" />
-        <ellipse cx={400} cy={462} rx={20} ry={9} fill="#5a1f1f" opacity={0.85} />
+        {surprise ? <ellipse cx={400} cy={466} rx={17} ry={22 + talk * 6} fill="#5a1f1f" stroke="#7a2c2c" strokeWidth={6} />
+          : doubt ? <path d={`M374 466 Q398 ${460 - talk * 6} 428 452`} stroke="#7a2c2c" strokeWidth={9} fill="none" strokeLinecap="round" />
+          : <><path d="M376 452 Q400 478 424 452" stroke="#7a2c2c" strokeWidth={9} fill="none" strokeLinecap="round" /><ellipse cx={400} cy={462 + talk * 4} rx={20 + talk * 4} ry={9 + talk * 14} fill="#5a1f1f" opacity={0.85} /></>}
         {/* the face */}
         <ellipse cx={400} cy={372} rx={25} ry={30} fill={SK.base} stroke={SK.shade} strokeWidth={4} /><path d="M388 392 Q400 402 412 392" stroke={SK.shade} strokeWidth={5} fill="none" strokeLinecap="round" />
         <circle cx={316} cy={398} r={26} fill={SK.blush} opacity={0.3} /><circle cx={484} cy={398} r={26} fill={SK.blush} opacity={0.3} />
-        {[336, 464].map((x) => (
-          <g key={x}><ellipse cx={x} cy={326} rx={30} ry={25} fill="#fffaf0" stroke="#7a5a3a" strokeWidth={3} /><circle cx={x + (x < 400 ? 4 : -4)} cy={330} r={14} fill="#4a2c14" /><circle cx={x + (x < 400 ? 4 : -4)} cy={330} r={6.5} fill="#140a05" /><circle cx={x + (x < 400 ? 9 : -1)} cy={323} r={5} fill="#fff" /></g>
+        {[336, 464].map((x) => blink ? (
+          <path key={x} d={`M${x - 28} 326 Q${x} 344 ${x + 28} 326`} stroke="#4a2c14" strokeWidth={7} fill="none" strokeLinecap="round" />
+        ) : (
+          <g key={x}>
+            <ellipse cx={x} cy={326} rx={30} ry={surprise ? 31 : 25} fill="#fffaf0" stroke="#7a5a3a" strokeWidth={3} />
+            <circle cx={x + (x < 400 ? 4 : -4) + px} cy={330} r={surprise ? 10 : 14} fill="#4a2c14" /><circle cx={x + (x < 400 ? 4 : -4) + px} cy={330} r={surprise ? 5 : 6.5} fill="#140a05" /><circle cx={x + (x < 400 ? 9 : -1) + px} cy={323} r={5} fill="#fff" />
+            {doubt && x < 400 && <path d={`M${x - 31} 326 Q${x} 296 ${x + 31} 326 L${x + 31} 318 Q${x} 300 ${x - 31} 318Z`} fill={SK.base} stroke="#7a5a3a" strokeWidth={3} />}
+          </g>
         ))}
-        <path d="M296 286 Q340 252 380 282 Q336 276 296 296Z" fill="#f4f0e6" stroke="#bdb6a4" strokeWidth={4} strokeLinejoin="round" /><path d="M504 286 Q460 252 420 282 Q464 276 504 296Z" fill="#f4f0e6" stroke="#bdb6a4" strokeWidth={4} strokeLinejoin="round" />
+        <path transform={browL || undefined} d="M296 286 Q340 252 380 282 Q336 276 296 296Z" fill="#f4f0e6" stroke="#bdb6a4" strokeWidth={4} strokeLinejoin="round" /><path transform={browR || undefined} d="M504 286 Q460 252 420 282 Q464 276 504 296Z" fill="#f4f0e6" stroke="#bdb6a4" strokeWidth={4} strokeLinejoin="round" />
         {/* the laurel */}
         {laurel.map((l) => <ellipse key={l.k} cx={l.x} cy={l.y} rx={14} ry={35} transform={`rotate(${l.rot} ${l.x} ${l.y})`} fill={`url(#${id}-gold)`} stroke={GOLD.deep} strokeWidth={3} />)}
         <path d="M244 296 Q400 84 556 296" stroke={GOLD.lo} strokeWidth={6} fill="none" opacity={0.7} />
+        </g>
         {/* the scroll and its hand, the quill and its hand */}
         <g transform="translate(48 -14)">
         <g transform="rotate(-14 210 640)">
@@ -97,13 +128,14 @@ export const Seal: React.FC<{ id?: string; simple?: boolean }> = ({ id = 's', si
         </g>
         <circle cx={232} cy={668} r={36} fill={SK.base} stroke={SK.shade} strokeWidth={4} />
         </g>
-        <g transform="translate(-50 6)">
+        <g transform={`translate(-50 ${6 - point * 70}) rotate(${-point * 18} 582 640)`}>
         <path d="M584 626 Q640 480 726 288" stroke="#f4e6c8" strokeWidth={9} strokeLinecap="round" fill="none" />
         <path d="M726 288 Q790 380 668 520 Q700 430 726 288Z" fill={PARCHMENT} stroke="#bba575" strokeWidth={4} strokeLinejoin="round" />
         <path d="M726 288 Q752 356 706 424" stroke="#bba575" strokeWidth={3} fill="none" />
         <circle cx={582} cy={640} r={37} fill={SK.base} stroke={SK.shade} strokeWidth={4} />
         <path d="M722 262 l8 18 l-8 18 l-8 -18z" fill={GOLD.hi} />
         </g>
+      </g>
       </g>
       <circle cx={400} cy={400} r={380} fill="none" stroke={`url(#${id}-ring)`} strokeWidth={22} />
       <circle cx={400} cy={400} r={354} fill="none" stroke={GOLD.lo} strokeWidth={3} opacity={0.8} />
