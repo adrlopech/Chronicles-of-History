@@ -84,6 +84,9 @@ const lamellarPath = (side: boolean) => {
   return d;
 };
 
+/** A gradient id for a colour (the same colour always gets the same gradient, so two figures in the same cloth share it). */
+const gid = (kind: string, col: string) => `${kind}-${col.replace(/[^0-9a-zA-Z]/g, '')}`;
+
 const specFor = (P: Pose, side: boolean, t: number, seed: number, held: Hold): Spec => {
   const hold: Hold = KEEPS_HOLD.includes(P) ? held : 'none';
   const p0 = t * 7 + seed;
@@ -203,9 +206,10 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   const id = ident ?? seed; // the look of the face; `seed` only drives the motion
   const k = Math.floor(id * 13) % 4;
   const tones = [mix(c.skin, c.light, 0.2), c.skin, mix(c.skin, c.shadow, 0.28), mix(c.skin, c.shadow, 0.5)];
-  const skin = skinIdx !== undefined ? tones[Math.max(0, Math.min(3, skinIdx))] : mix(c.skin, k % 2 ? c.shadow : c.light, [0, 0.14, 0.08, 0.2][k] * 0.8);
-  const skinD = mix(skin, c.shadow, 0.3);
-  const PAPER = '#F8EEDA'; // the stick figure's head: the colour of the page
+  const skin0 = skinIdx !== undefined ? tones[Math.max(0, Math.min(3, skinIdx))] : mix(c.skin, k % 2 ? c.shadow : c.light, [0, 0.14, 0.08, 0.2][k] * 0.8);
+  // skin in the family of The Chronicler's (#E3B282), each person still a shade of their own and the era's light on it
+  const skin = mix(skin0, ['#EEC79A', '#E3B282', '#D49C6A', '#BF8758'][skinIdx !== undefined ? Math.max(0, Math.min(3, skinIdx)) : k], 0.8);
+  const skinD = mix(skin, '#8A5A2A', 0.36);
   const hair0 = [mix(c.shadow, '#4a2c1a', 0.45), mix(c.shadow, c.gold, 0.35), mix(c.shadow, c.light, 0.5), mix(c.shadow, c.accent, 0.3)][(k + 1) % 4]; // the darkest is a deep warm brown, never a black blot
   const age = useContext(AgeCtx); // a life in dates: the hero greys with age
   const hair = age === 'old' ? mix(hair0, '#E8E2D6', 0.78) : hair0;
@@ -241,9 +245,11 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
     );
   };
   // a hand with a thumb, not a ball
-  const hand = (x: number, y: number) => (
-    <g>
-      <circle cx={x} cy={y} r={2.2} fill="#24160d" />
+  const hand = (x: number, y: number, upright = false) => (
+    <g transform={`translate(${x} ${y}) scale(${upright ? 1 : 1 / BODY} 1)`}>
+      <ellipse cx={0} cy={0} rx={3.4} ry={3.7} fill={skin} stroke="#24160d" strokeWidth={1.3} />
+      <ellipse cx={2.7} cy={-2} rx={1.45} ry={2.1} transform="rotate(32 2.7 -2)" fill={skin} stroke="#24160d" strokeWidth={1.1} />
+      <path d="M-1.8 1.4 Q0 2.6 1.8 1.4" stroke={skinD} strokeWidth={0.6} fill="none" />
     </g>
   );
   const boot = mix(c.shadow, '#000000', 0.3);
@@ -251,7 +257,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   // a leather boot: a shaft up the shin, a shaped foot, a darker sole (it used to be a black ellipse)
   const leather = mix(mix('#5a3a24', cloth, 0.15), c.shadow, 0.2);
   const sole = mix(leather, boot, 0.6);
-  const foot = (x: number, y = -1.5, rx = 8) => <ellipse cx={side ? x - rx * 0.2 : x} cy={y} rx={rx * 0.6} ry={2.6} fill="#24160d" />;
+  const foot = (x: number, y = -1.5, rx = 8) => <g><ellipse cx={side ? x - rx * 0.2 : x} cy={y} rx={rx * 0.62} ry={2.7} fill={sole} stroke="#24160d" strokeWidth={1.1} /><ellipse cx={(side ? x - rx * 0.2 : x) - rx * 0.15} cy={y - 1} rx={rx * 0.22} ry={0.7} fill="#FFF4D8" opacity={0.35} /></g>;
   const L = (d: string, col: string) => <g><path d={d} stroke="#24160d" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none" /><path d={d} stroke={col} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" strokeDasharray={cut === 'tunic' ? '0 400' : undefined} opacity={cut === 'tunic' ? 0 : 1} /></g>;
   const legs = (() => {
     if (robe) return null;
@@ -269,17 +275,32 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   const INK = '#24160d';
   // brows: one thick stroke each, tilted twice as far as before, so anger, fear and surprise read from across the room
   const lift = S.brow[1] > 0.8 ? 0 : -talk * 1.4; // the brows rise on the stressed syllables (not when frowning)
-  const browF = (sx: 1 | -1) => <path d={`M${sx * 10} ${HY - 7 + S.brow[0] * 2 + lift} Q${sx * 6.5} ${HY - 10 + (S.brow[0] + S.brow[1]) + lift} ${sx * 2.6} ${HY - 7.6 + S.brow[1] * 2 + lift}`} stroke={INK} strokeWidth={2.4} strokeLinecap="round" fill="none" />;
+  const browCol = mix(hair, INK, 0.5);
+  const browF = (sx: 1 | -1) => <path d={`M${sx * 10.5} ${HY - 7.5 + S.brow[0] * 2 + lift} Q${sx * 6.5} ${HY - 10.6 + (S.brow[0] + S.brow[1]) + lift} ${sx * 2.4} ${HY - 8 + S.brow[1] * 2 + lift}`} stroke={browCol} strokeWidth={age === 'old' ? 3.4 : 2.8} strokeLinecap="round" fill="none" />;
   const ol2 = mix(skinD, c.shadow, 0.45); // the outline of face and ears
   const hairStyle = updo ? 2 : Math.floor(id * 7 + 2) % 4; // crop, curls, swept, long
   const beardStyle = Math.floor(id * 5 + 1) % 3; // full, short, long
-  const aged = k === 3 && !female;
+  const aged = age === 'old'; // deep wrinkles only on the old: the faces stay as clean as The Chronicler's
+  const lined = aged || (k === 3 && !female); // a few fine lines of a hard life
   // doodle eyes: a tall ink dot with a catch-light; wide = a ring with a small pupil; closed = a curve; they look down, up and around
+  const iris = ['#6B4423', '#8A5A2A', '#4A3020', '#7A6030'][Math.floor(id * 17) % 4]; // warm browns and hazels
+  const tired = ['dig', 'carry', 'push', 'hammer', 'cower'].includes(P) || age === 'old'; // bags under the eyes
   const eyeF = (cx: number, _small = false) => {
     const dy = eyes === 'down' ? 1.4 : eyes === 'up' ? -1.6 : 0;
     if (eyes === 'closed') return <path d={`M${cx - 3.2} ${HY + 0.5} Q${cx} ${HY + 3} ${cx + 3.2} ${HY + 0.5}`} stroke={INK} strokeWidth={1.9} fill="none" strokeLinecap="round" />;
-    if (eyes === 'wide') return <><circle cx={cx} cy={HY} r={3.6} fill="#fffaf0" stroke={INK} strokeWidth={1.3} /><circle cx={cx + gaze * 0.8} cy={HY + dy} r={1.5} fill={INK} /></>;
-    return <><ellipse cx={cx + gaze * 0.7} cy={HY + dy} rx={2.4} ry={3.4} fill={INK} /><circle cx={cx + 0.8 + gaze * 0.7} cy={HY - 1.1 + dy} r={0.9} fill="#fff" /></>;
+    // a full eye, as The Chronicler's: the white, a warm iris, the pupil, a catch-light and a heavier upper lid
+    const wide = eyes === 'wide';
+    const rx = wide ? 4.1 : 3.5, ry = wide ? 4.6 : 3.9, ir = wide ? 1.75 : 2.25, gx = gaze * (wide ? 0.9 : 1.05);
+    return (
+      <>
+        <ellipse cx={cx} cy={HY} rx={rx} ry={ry} fill="#FFFAF0" stroke={INK} strokeWidth={1.1} />
+        <circle cx={cx + gx} cy={HY + 0.4 + dy} r={ir} fill={iris} />
+        <circle cx={cx + gx} cy={HY + 0.4 + dy} r={ir * 0.5} fill={INK} />
+        <circle cx={cx + gx + 0.8} cy={HY - 0.6 + dy} r={0.75} fill="#fff" />
+        <path d={`M${cx - rx} ${HY - 0.2} Q${cx} ${HY - ry - 1.4} ${cx + rx} ${HY - 0.2}`} stroke={INK} strokeWidth={1.9} fill="none" strokeLinecap="round" />
+        {tired && <path d={`M${cx - rx * 0.8} ${HY + ry + 0.8} Q${cx} ${HY + ry + 2} ${cx + rx * 0.8} ${HY + ry + 0.8}`} stroke={skinD} strokeWidth={0.8} fill="none" />}
+      </>
+    );
   };
   // big cartoon mouths: a wide grin, a D-shaped open mouth with a tongue, a shout, a frown, a flat line
   const mouthAt = (x: number, w: number) => {
@@ -300,7 +321,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
       case 1: return <g>{ex.map((x) => <circle key={x} cx={x} cy={HY} r={4.8} fill="none" stroke={INK} strokeWidth={1.3} />)}{side ? <path d={`M3.2 ${HY - 0.5} L-10 ${HY - 2}`} stroke={INK} strokeWidth={1.1} /> : <path d={`M-1.4 ${HY - 0.4} Q0 ${HY - 1.6} 1.4 ${HY - 0.4}`} stroke={INK} strokeWidth={1.2} fill="none" />}</g>;
       case 2: return <g fill="#9a5a34">{(side ? [[4, 5], [6, 7.5], [2.5, 7.2]] : [[-11, 4.5], [-9, 6.5], [-12.5, 7], [11, 4.5], [9, 6.5], [12.5, 7]]).map(([x, y], n) => <circle key={n} cx={x} cy={HY + y} r={0.65} />)}</g>;
       case 3: return female || beard ? null : <path d={side ? `M4 ${HY + 6.5} Q9 ${HY + 4} 14 ${HY + 6.5} Q9 ${HY + 8.3} 4 ${HY + 6.5}Z` : `M-7 ${HY + 7} Q-3.5 ${HY + 3.6} 0 ${HY + 5.8} Q3.5 ${HY + 3.6} 7 ${HY + 7} Q3.5 ${HY + 8.6} 0 ${HY + 7.2} Q-3.5 ${HY + 8.6} -7 ${HY + 7}Z`} fill={hair} stroke={INK} strokeWidth={0.8} />;
-      case 4: return <ellipse cx={side ? 14.5 : 0} cy={HY + 4} rx={side ? 2.2 : 1.8} ry={1.5} fill="#d98a6a" stroke={INK} strokeWidth={0.8} />;
+      case 4: return female ? <circle cx={side ? 9 : 5.5} cy={HY + 7.5} r={0.7} fill={INK} /> : <path d={side ? `M6 ${HY + 1} L10 ${HY + 7} M6.5 ${HY + 3.5} L8.5 ${HY + 2.8} M7.5 ${HY + 5.2} L9.5 ${HY + 4.5}` : `M-12 ${HY + 1} L-8.5 ${HY + 7.5} M-11.5 ${HY + 3.6} L-9.5 ${HY + 2.9} M-10.6 ${HY + 5.4} L-8.6 ${HY + 4.7}`} stroke={mix(skinD, '#8E2A1C', 0.4)} strokeWidth={0.8} strokeLinecap="round" />;
       case 5: return female ? <g stroke={INK} strokeWidth={1.1} strokeLinecap="round">{ex.map((x) => <path key={x} d={`M${x + 1.8} ${HY - 2.6} L${x + 3.6} ${HY - 4.2} M${x - 0.4} ${HY - 3.2} L${x + 0.6} ${HY - 5.2}`} />)}</g> : <g stroke={INK} strokeWidth={3.2} strokeLinecap="round">{(side ? [1] : [-1, 1]).map((sx) => <path key={sx} d={side ? `M4 ${HY - 8.5 + lift} L12.5 ${HY - 8 + lift}` : `M${sx * 10} ${HY - 8 + lift} L${sx * 2.6} ${HY - 8.8 + lift}`} />)}</g>;
       default: return null;
     }
@@ -356,10 +377,25 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
           <feFlood floodColor="#24160d" floodOpacity="0.95" />
           <feComposite in2="grown" operator="in" result="contour" />
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={11} result="grain" />
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 0 0.03  0.55 0 0 0 -0.3" result="specks" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 0 0.03  0.38 0 0 0 -0.22" result="specks" />
           <feComposite in="specks" in2="wobbly" operator="in" result="crayon" />
           <feMerge><feMergeNode in="contour" /><feMergeNode in="wobbly" /><feMergeNode in="crayon" /></feMerge>
         </filter>
+        {/* shaded fills, as on The Chronicler: cloth lit from the upper left down to a dark hem, metal with a bright streak, skin warm in the light and darker at the jaw */}
+        {[cloth, robe, cloak].filter((x): x is string => !!x).map((col) => (
+          <linearGradient key={col} id={gid('cl', col)} x1="0.15" y1="0" x2="0.75" y2="1">
+            <stop offset="0" stopColor={mix(col, '#FFF4D8', 0.22)} /><stop offset="0.45" stopColor={col} /><stop offset="1" stopColor={mix(col, c.shadow, 0.42)} />
+          </linearGradient>
+        ))}
+        {armor && (
+          <linearGradient id={gid('mt', armor)} x1="0" y1="0" x2="1" y2="0.35">
+            <stop offset="0" stopColor={mix(armor, c.shadow, 0.25)} /><stop offset="0.3" stopColor={mix(armor, '#FFF8EA', 0.55)} /><stop offset="0.42" stopColor={armor} /><stop offset="1" stopColor={mix(armor, c.shadow, 0.45)} />
+          </linearGradient>
+        )}
+        <radialGradient id={gid('sk', skin)} cx="0.38" cy="0.3" r="0.78">
+          <stop offset="0" stopColor={mix(skin, '#FFF4D8', 0.42)} /><stop offset="0.72" stopColor={skin} /><stop offset="1" stopColor={skinD} />
+        </radialGradient>
+        <linearGradient id="fig-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF1BF" /><stop offset="0.5" stopColor="#F0C25E" /><stop offset="1" stopColor="#B9822A" /></linearGradient>
         {/* the shadow side of the clothes is cross-hatched in thin ink, like an engraving, instead of a flat wash */}
         <pattern id="figure-hatch" width={2.6} height={2.6} patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
           <path d="M0 0 V2.6" stroke={INK} strokeWidth={0.55} />
@@ -373,13 +409,13 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
         {legs}
         {seat}
         <g transform={`translate(0 ${bob + drop}) rotate(${Math.min(S.bend + (age === 'old' ? 7 : 0), robe ? 14 : 20)} 0 -44) scale(${BODY} 1)`}>{/* a robe or a dress bends as one piece: a deep bow would tip the whole figure over */}
-          {cloak && !back && <path d={`M${side ? -10 : -14} -78 Q-22 -40 ${-28 + sw * 3} -6 L${side ? 6 : 28} -6 Q${side ? 2 : 22} -40 ${side ? 6 : 14} -78Z`} fill={cloak} stroke={ol} strokeWidth={0.9} />}
+          {cloak && !back && <path d={`M${side ? -10 : -14} -78 Q-22 -40 ${-28 + sw * 3} -6 L${side ? 6 : 28} -6 Q${side ? 2 : 22} -40 ${side ? 6 : 14} -78Z`} fill={`url(#${gid('cl', cloak!)})`} stroke={ol} strokeWidth={0.9} />}
           {female && !updo && !back && <path d={side ? `M-4 ${HY - 16} Q-26 ${HY - 6} -18 ${HY + 34} L-1 ${HY + 30}Z` : `M-17 ${HY - 6} Q-22 ${HY + 26} -13 ${HY + 36} L13 ${HY + 36} Q22 ${HY + 26} 17 ${HY - 6}Z`} fill={hair} />}
           {sleeve(-sh, -74, farX, farY, dark)}
           {hand(farX, farY)}
           {robe ? (
             <>
-              <path d={female ? (side ? `M-9 -79 Q-11 -68 -8 -56 Q-20 -30 ${-22 + sw * 2} ${rb} L${25 + sw * 2} ${rb} Q20 -30 9 -56 Q11 -68 9 -79 Q0 -83 -9 -79Z` : `M-13 -79 Q-15 -68 -10.5 -56 Q-25 -30 ${-28 + sw * 2} ${rb} L${28 + sw * 2} ${rb} Q25 -30 10.5 -56 Q15 -68 13 -79 Q0 -84 -13 -79Z`) : side ? `M-10 -78 Q-14 -38 ${-17 + sw * 2} ${rb} L${19 + sw * 2} ${rb} Q12 -38 10 -78 Q0 -83 -10 -78Z` : `M-14 -78 Q-18 -38 ${-23 + sw * 2} ${rb} L${23 + sw * 2} ${rb} Q18 -38 14 -78 Q0 -84 -14 -78Z`} fill={robe} stroke={ol} strokeWidth={1} />
+              <path d={female ? (side ? `M-9 -79 Q-11 -68 -8 -56 Q-20 -30 ${-22 + sw * 2} ${rb} L${25 + sw * 2} ${rb} Q20 -30 9 -56 Q11 -68 9 -79 Q0 -83 -9 -79Z` : `M-13 -79 Q-15 -68 -10.5 -56 Q-25 -30 ${-28 + sw * 2} ${rb} L${28 + sw * 2} ${rb} Q25 -30 10.5 -56 Q15 -68 13 -79 Q0 -84 -13 -79Z`) : side ? `M-10 -78 Q-14 -38 ${-17 + sw * 2} ${rb} L${19 + sw * 2} ${rb} Q12 -38 10 -78 Q0 -83 -10 -78Z` : `M-14 -78 Q-18 -38 ${-23 + sw * 2} ${rb} L${23 + sw * 2} ${rb} Q18 -38 14 -78 Q0 -84 -14 -78Z`} fill={`url(#${gid('cl', robe)})`} stroke={ol} strokeWidth={1} />
               {female && !back && <path d={side ? `M-4 -50 Q-10 -24 ${-12 + sw * 2} ${rb - 2} M6 -50 Q10 -24 ${14 + sw * 2} ${rb - 2}` : `M-6 -50 Q-14 -24 ${-17 + sw * 2} ${rb - 2} M0 -50 L${sw * 2} ${rb - 2} M6 -50 Q14 -24 ${17 + sw * 2} ${rb - 2}`} stroke={mix(robe, c.shadow, 0.32)} strokeWidth={1.2} fill="none" opacity={0.8} />}
               {female && !back && <path d={side ? `M${-22 + sw * 2} ${rb - 5} Q0 ${rb - 1} ${25 + sw * 2} ${rb - 5}` : `M${-27 + sw * 2} ${rb - 5} Q0 ${rb - 1} ${27 + sw * 2} ${rb - 5}`} stroke={mix(c.gold, robe, 0.35)} strokeWidth={2} fill="none" />}
               {!back && <path d={`M${side ? 4 : 0} -74 L${sw * 2 + (side ? 4 : 0)} ${rb + 2}`} stroke={mix(robe, c.shadow, 0.3)} strokeWidth={1.6} />}
@@ -396,12 +432,12 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
               {cut === 'coat' && <path d={side ? `M-9 -46 L${-13 + sw * 2} -12 L${4 + sw * 2} -14 L8 -46Z` : `M-15 -46 L${-18 + sw * 2} -12 L-3 -15 L0 -36 L3 -15 L${18 + sw * 2} -12 L15 -46Z`} fill={mix(cloth, c.shadow, 0.12)} stroke={ol} strokeWidth={0.9} />}
               {cut === 'tunic' && (
                 <g>
-                  <path d={side ? `M-10 -46 L${-13 + sw * 2} -23 Q0 ${-20 + Math.abs(sw)} ${13 + sw * 2} -24 L10 -46Z` : `M-15.5 -46 L${-19 + sw * 2} -24 Q0 -19 ${19 + sw * 2} -24 L15.5 -46Z`} fill={cloth} stroke={ol} strokeWidth={0.9} />
+                  <path d={side ? `M-10 -46 L${-13 + sw * 2} -23 Q0 ${-20 + Math.abs(sw)} ${13 + sw * 2} -24 L10 -46Z` : `M-15.5 -46 L${-19 + sw * 2} -24 Q0 -19 ${19 + sw * 2} -24 L15.5 -46Z`} fill={`url(#${gid('cl', cloth)})`} stroke={ol} strokeWidth={0.9} />
                   <path d={side ? `M${-13 + sw * 2} -24.5 Q0 ${-21.5 + Math.abs(sw)} ${13 + sw * 2} -25.5` : `M${-19 + sw * 2} -25 Q0 -20 ${19 + sw * 2} -25`} stroke={mix(c.gold, cloth, 0.3)} strokeWidth={2.2} fill="none" />
                   {!side && [-9, 0, 9].map((x) => <path key={x} d={`M${x} -44 L${x * 1.25 + sw} -23`} stroke={mix(cloth, c.shadow, 0.3)} strokeWidth={1} opacity={0.7} />)}
                 </g>
               )}
-              <path d={side ? TORSO_SIDE : TORSO_FRONT} fill={cloth} stroke={ol} strokeWidth={1} />
+              <path d={side ? TORSO_SIDE : TORSO_FRONT} fill={`url(#${gid('cl', cloth)})`} stroke={ol} strokeWidth={1} />
               {!back && !side && cut !== 'coat' && <path d="M-6.5 -81 Q0 -70 6.5 -81" fill={skin} stroke={mix(cloth, c.shadow, 0.4)} strokeWidth={1.2} />}
               {!back && !side && cut === 'tunic' && <path d="M-6.5 -81 Q0 -70 6.5 -81" fill="none" stroke={mix(c.gold, cloth, 0.3)} strokeWidth={2} />}
               {!back && !side && cut === 'coat' && (
@@ -413,8 +449,12 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
               )}
               <path d={side ? 'M-9 -80 Q-13 -76 -11 -64 Q-10 -52 -9 -42 L-3 -42 Q-4 -60 -3 -81Z' : 'M-15 -80 Q-20 -78 -19 -71 L-15.5 -56 Q-16.5 -48 -15 -42 L-6 -42 Q-8 -60 -6 -82Z'} fill="url(#figure-hatch)" opacity={0.7} />
               <path d={side ? 'M8 -78 Q10.5 -66 9 -50' : 'M14 -78 Q17.5 -70 15 -58'} stroke={mix(cloth, '#ffffff', 0.35)} strokeWidth={1.4} fill="none" opacity={0.5} strokeLinecap="round" />
+              {!back && <path d={side ? 'M-6 -70 Q-3 -64 -5 -58 M5 -72 Q8 -66 6 -60' : 'M-11 -68 Q-7 -63 -9.5 -57 M10.5 -70 Q7 -64 9 -58 M-4 -60 Q0 -57 4 -60'} stroke={mix(cloth, INK, 0.45)} strokeWidth={0.8} fill="none" strokeLinecap="round" opacity={0.75} />}
+              {!back && !side && cut !== 'coat' && <path d="M0 -79 L0 -53" stroke={mix(cloth, INK, 0.35)} strokeWidth={0.6} strokeDasharray="1.4 1.6" />}
+              <path d={side ? 'M-10 -46 Q0 -44.5 10 -46 L10 -43 Q0 -41.5 -10 -43Z' : 'M-16 -46 Q0 -44 16 -46 L16 -43 Q0 -41 -16 -43Z'} fill={INK} opacity={0.2} />
               <path d={side ? 'M-10 -52 Q0 -50.5 10 -52 L10 -46 Q0 -44.5 -10 -46Z' : 'M-16 -52 Q0 -50 16 -52 L16 -46 Q0 -44 -16 -46Z'} fill={leather} stroke={sole} strokeWidth={0.8} />
-              {!back && <g><rect x={side ? 2 : -4.5} y={-53.5} width={9} height={9} rx={1.5} fill={c.gold} stroke={ol} strokeWidth={0.9} /><rect x={side ? 4 : -2.5} y={-51.5} width={5} height={5} rx={1} fill="none" stroke={mix(c.gold, c.shadow, 0.4)} strokeWidth={0.9} /></g>}
+              <path d={side ? 'M-9 -49.2 Q0 -47.8 9 -49.2' : 'M-15 -49.2 Q0 -47.4 15 -49.2'} stroke={mix(leather, '#FFF4D8', 0.35)} strokeWidth={0.5} strokeDasharray="1.2 1.4" fill="none" />
+              {!back && <g><rect x={side ? 2 : -4.5} y={-53.5} width={9} height={9} rx={1.5} fill="url(#fig-gold)" stroke={ol} strokeWidth={0.9} /><rect x={side ? 4 : -2.5} y={-51.5} width={5} height={5} rx={1} fill="none" stroke={mix(c.gold, c.shadow, 0.4)} strokeWidth={0.9} /></g>}
             </>
           )}
           {armor && (
@@ -424,7 +464,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
                 !back && <g>{[0, 1, 2].map((i) => <path key={i} d={side ? `M-8 ${-80 + i * 3.4} Q2 ${-72 + i * 3.4} 9 ${-80 + i * 3.4}` : `M-15 ${-80 + i * 3.6} Q0 ${-66 + i * 3.6} 15 ${-80 + i * 3.6}`} stroke={[c.gold, mix(c.accent, c.gold, 0.3), mix(c.accent2, c.gold, 0.4)][i]} strokeWidth={3.4} fill="none" />)}</g>
               ) : (
                 <g>
-                  <path d={side ? TORSO_SIDE : TORSO_FRONT} transform="translate(0 -1) scale(1 0.92)" fill={armor} stroke={ol} strokeWidth={1} />
+                  <path d={side ? TORSO_SIDE : TORSO_FRONT} transform="translate(0 -1) scale(1 0.92)" fill={`url(#${gid('mt', armor)})`} stroke={ol} strokeWidth={1} />
                   {!back && armorKind === 'segmentata' && <path d={(side ? [-73, -66, -59, -52] : [-72, -65, -58, -51]).map((y) => (side ? `M-10 ${y} Q0 ${y + 2} 10.5 ${y}` : `M-16 ${y} Q0 ${y + 3.5} 16 ${y}`)).join(' ')} stroke={mix(armor, c.shadow, 0.45)} strokeWidth={1.3} fill="none" />}
                   {!back && armorKind === 'mail' && <path d={mailPath(side)} stroke={mix(armor, c.shadow, 0.5)} strokeWidth={1.4} fill="none" />}
                   {!back && armorKind === 'lamellar' && <path d={lamellarPath(side)} stroke={mix(c.accent, armor, 0.35)} strokeWidth={1.5} fill="none" />}
@@ -469,9 +509,11 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
             <g transform={`translate(0 ${S.itemDy}) rotate(${S.itemRot})`}>
               {item && <g transform={`scale(${ICON})`}><ItemShape item={item} c={c} t={t} seed={seed} /></g>}
             </g>
-            {hand(0, 0)}
+            {hand(0, 0, true)}
           </g>
           {P === 'throw' && throwU >= 0.62 && <circle cx={nearX + 10 + (throwU - 0.62) * 260} cy={nearY - 8 - (throwU - 0.62) * 70 + Math.pow((throwU - 0.62) * 10, 2) * 4.5} r={5} fill={mix(c.light, c.shadow, 0.5)} stroke={c.shadow} strokeWidth={1} />}
+          {/* the head's shadow on the chest, then the neck and the head */}
+          {!back && <ellipse cx={side ? 2 : 0} cy={-78} rx={side ? 7 : 11} ry={2.6} fill={INK} opacity={0.2} />}
           {/* neck and head */}
           <path d={`M0 ${-84 - NECK} L0 -74`} stroke="#24160d" strokeWidth={3} strokeLinecap="round" />
           <g transform={`scale(${1 / BODY} 1) translate(0 ${-NECK - talk * 1.6 + ee * 2.4}) rotate(${S.tilt + lag + (S.moving ? 0 : talk * 2.2)} 0 -80) translate(0 -80) scale(${HEAD}) translate(0 80)`}>
@@ -486,7 +528,10 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
               <>
                 {!NOHAIR.includes(hat) && <ellipse cx={-6} cy={HY - 2} rx={11.5} ry={14.5} fill={hair} />}
                 {!NOHAIR.includes(hat) && hairStyle === 3 && <path d={`M-14 ${HY - 2} Q-24 ${HY + 10} -16 ${HY + 22} L-8 ${HY + 6}Z`} fill={hair} />}
-                <path d={PROFILE} fill={PAPER} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+                <path d={PROFILE} fill={`url(#${gid('sk', skin)})`} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+                {/* the profile's nose, the ear, the jaw's shadow */}
+                <path d={`M15.4 ${HY - 1.5} Q20.4 ${HY + 3.2} 15.8 ${HY + 5.4}`} fill={skin} stroke={INK} strokeWidth={1.4} strokeLinecap="round" />
+                <ellipse cx={-2.5} cy={HY + 1.5} rx={3} ry={4.3} fill={skin} stroke={INK} strokeWidth={1.3} /><path d={`M-2.2 ${HY - 0.8} Q-4 ${HY + 1.5} -2.2 ${HY + 3.6}`} stroke={skinD} strokeWidth={0.9} fill="none" />
                 {!NOHAIR.includes(hat) && <path d={`M-10 ${HY - 14} Q8 ${HY - 23} 14 ${HY - 7} Q8 ${HY - 12} 2 ${HY - 10} Q-4 ${HY - 6} -10 ${HY + 4}Z`} fill={hair} />}
                 {beard && <path d={`M-4 ${HY + 8} Q-3 ${HY + (beardStyle === 2 ? 30 : 20)} ${beardStyle === 2 ? 4 : 8} ${HY + (beardStyle === 2 ? 30 : 18.5)} Q15 ${HY + 14} 13 ${HY + 9} Q8 ${HY + 11.5} 4 ${HY + 7} Q0 ${HY + 3} -4 ${HY + 8}Z`} fill={hair} opacity={beardStyle === 1 ? 0.55 : 1} />}
                 {eyeF(8)}
@@ -501,18 +546,26 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
               <>
                 {!NOHAIR.includes(hat) && hairStyle === 3 && <path d={`M-14 ${HY - 6} Q-24 ${HY + 6} -16 ${HY + 22} L-11 ${HY + 8}Z M14 ${HY - 6} Q24 ${HY + 6} 16 ${HY + 22} L11 ${HY + 8}Z`} fill={hair} />}
                 {!NOHAIR.includes(hat) && <path d={`M-15 ${HY - 2} Q-17 ${HY - 20} 0 ${HY - 19} Q17 ${HY - 20} 15 ${HY - 2} L12 ${HY - 5} Q0 ${HY - 13} -12 ${HY - 5}Z`} fill={hair} />}
-                <path d={FACE} fill={PAPER} stroke={INK} strokeWidth={2} />
+                {/* the ears, behind the face */}
+                {[-1, 1].map((sx) => <g key={sx}><ellipse cx={sx * 16} cy={HY + 2} rx={3.3} ry={4.6} fill={skin} stroke={INK} strokeWidth={1.4} /><path d={`M${sx * 16.4} ${HY - 0.5} Q${sx * 14.8} ${HY + 2} ${sx * 16.4} ${HY + 4.4}`} stroke={skinD} strokeWidth={0.9} fill="none" /></g>)}
+                <path d={FACE} fill={`url(#${gid('sk', skin)})`} stroke={INK} strokeWidth={2} />
+                {/* the nose: a bridge and the shadow under it */}
+                <path d={`M-0.4 ${HY + 0.2} Q2.2 ${HY + 3.9} 0 ${HY + 5.2}`} stroke={mix(skinD, INK, 0.35)} strokeWidth={1.2} fill="none" strokeLinecap="round" />
+                <ellipse cx={-0.6} cy={HY + 5.6} rx={2.2} ry={0.9} fill={skinD} opacity={0.55} />
                 {!NOHAIR.includes(hat) && hairStyle === 0 && <path d={`M-15 ${HY - 3} Q-14 ${HY - 17} 0 ${HY - 17} Q14 ${HY - 17} 15 ${HY - 3} Q9 ${HY - 12} 0 ${HY - 11} Q-9 ${HY - 12} -15 ${HY - 3}Z`} fill={hair} />}
                 {!NOHAIR.includes(hat) && hairStyle === 1 && [200, 222, 244, 266, 288, 310, 332].map((d) => <circle key={d} cx={Math.cos((d * Math.PI) / 180) * 13.5} cy={HY - 3 + Math.sin((d * Math.PI) / 180) * 14} r={4.3} fill={hair} />)}
                 {!NOHAIR.includes(hat) && (hairStyle === 2 || hairStyle === 3) && <path d={`M-15 ${HY - 2} Q-17 ${HY - 19} 2 ${HY - 19} Q17 ${HY - 18} 15.5 ${HY - 2} Q12 ${HY - 12} 4 ${HY - 11} Q-2 ${HY - 15} -9 ${HY - 9} Q-13 ${HY - 7} -15 ${HY - 2}Z`} fill={hair} />}
                 {!NOHAIR.includes(hat) && hairStyle !== 1 && <path d={`M-6 ${HY - 15} Q0 ${HY - 17} 7 ${HY - 14}`} stroke={mix(hair, '#ffffff', 0.22)} strokeWidth={1.2} fill="none" opacity={0.7} />}
+                {!NOHAIR.includes(hat) && hairStyle !== 1 && <path d={`M-11 ${HY - 8} Q-9 ${HY - 14} -4 ${HY - 16} M-2 ${HY - 12} Q2 ${HY - 17} 8 ${HY - 15} M6 ${HY - 11} Q10 ${HY - 13} 12.5 ${HY - 7}`} stroke={mix(hair, INK, 0.45)} strokeWidth={0.9} fill="none" strokeLinecap="round" />}
                 {beard && face && beardStyle === 0 && <path d={`M-14 ${HY + 3} Q-13 ${HY + 21} 0 ${HY + 21} Q13 ${HY + 21} 14 ${HY + 3} Q8 ${HY + 8} 0 ${HY + 8} Q-8 ${HY + 8} -14 ${HY + 3}Z`} fill={hair} />}
                 {beard && face && beardStyle === 1 && <path d={`M-14 ${HY + 3} Q-13 ${HY + 17} 0 ${HY + 17.5} Q13 ${HY + 17} 14 ${HY + 3} Q8 ${HY + 8} 0 ${HY + 8} Q-8 ${HY + 8} -14 ${HY + 3}Z`} fill={hair} opacity={0.55} />}
                 {beard && face && beardStyle === 2 && <path d={`M-14 ${HY + 3} Q-13 ${HY + 18} -5 ${HY + 26} L0 ${HY + 33} L5 ${HY + 26} Q13 ${HY + 18} 14 ${HY + 3} Q8 ${HY + 8} 0 ${HY + 8} Q-8 ${HY + 8} -14 ${HY + 3}Z`} fill={hair} />}
                 {beard && face && beardStyle !== 1 && <path d={`M-4 ${HY + 14} Q0 ${HY + 18} 4 ${HY + 14} M-8 ${HY + 11} Q-6 ${HY + 18} -2 ${HY + 20} M8 ${HY + 11} Q6 ${HY + 18} 2 ${HY + 20}`} stroke={mix(hair, '#ffffff', 0.18)} strokeWidth={0.9} fill="none" opacity={0.7} />}
+                {beard && face && beardStyle !== 1 && <path d={`M-11 ${HY + 8} Q-10 ${HY + 15} -6 ${HY + 18} M-5 ${HY + 11} Q-4 ${HY + 17} -1 ${HY + 20} M11 ${HY + 8} Q10 ${HY + 15} 6 ${HY + 18} M5 ${HY + 11} Q4 ${HY + 17} 1 ${HY + 20}`} stroke={mix(hair, INK, 0.45)} strokeWidth={0.8} fill="none" strokeLinecap="round" />}
                 {eyeF(-6.2)}{eyeF(6.2)}
                 {browF(-1)}{browF(1)}
-                {aged && <path d={`M-6 ${HY + 6} Q-8.5 ${HY + 9} -6.5 ${HY + 12} M6 ${HY + 6} Q8.5 ${HY + 9} 6.5 ${HY + 12} M-6 ${HY - 11} Q0 ${HY - 12.5} 6 ${HY - 11}`} stroke={skinD} strokeWidth={0.8} fill="none" opacity={0.7} />}
+                {aged && <path d={`M-6 ${HY + 6} Q-8.5 ${HY + 9} -6.5 ${HY + 12} M6 ${HY + 6} Q8.5 ${HY + 9} 6.5 ${HY + 12} M-7 ${HY - 11.5} Q0 ${HY - 13} 7 ${HY - 11.5} M-5 ${HY - 13.8} Q0 ${HY - 15} 5 ${HY - 13.8} M-10.5 ${HY - 1} l-2 -1.2 M-10.5 ${HY + 0.6} l-2.2 0.4 M10.5 ${HY - 1} l2 -1.2 M10.5 ${HY + 0.6} l2.2 0.4`} stroke={mix(skinD, INK, 0.3)} strokeWidth={0.8} fill="none" strokeLinecap="round" opacity={0.85} />}
+                {lined && !aged && <path d={`M-6 ${HY - 11} Q0 ${HY - 12.3} 6 ${HY - 11}`} stroke={skinD} strokeWidth={0.7} fill="none" opacity={0.6} />}
                 {mouthF()}
                 {face && featureF(false)}
                 {beard && face && beardStyle !== 1 && <path d={`M-6.5 ${HY + 9.2} Q-3 ${HY + 6.6} 0 ${HY + 8} Q3 ${HY + 6.6} 6.5 ${HY + 9.2} Q3 ${HY + 10.4} 0 ${HY + 9.4} Q-3 ${HY + 10.4} -6.5 ${HY + 9.2}Z`} fill={hair} />}
@@ -521,6 +574,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
               </>
             )}
             {updo && (hat === 'none' || hat === undefined) && (back ? <circle cx={0} cy={HY - 12} r={7.5} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} /> : side ? <circle cx={-10} cy={HY - 13} r={7} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} /> : <g><circle cx={0} cy={HY - 21} r={7} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} /><path d={`M-4 ${HY - 24} Q0 ${HY - 27} 4 ${HY - 24}`} stroke={mix(hair, '#ffffff', 0.25)} strokeWidth={1.1} fill="none" /></g>)}
+            {!back && hat !== 'none' && !FRAMES_FACE.includes(hat) && hat !== 'astro' && <ellipse cx={side ? 2 : 0} cy={HY - 10.5} rx={side ? 13 : 14.5} ry={3.4} fill={INK} opacity={0.22} />}
             <g transform={`translate(${side ? 1 : 0} ${HY - 12}) scale(${FRAMES_FACE.includes(hat) ? 1 : ICON}) translate(0 ${-(HY - 12)})`}><HatShape hat={hat} c={c} t={t} seed={seed} HY={HY} side={side} back={back} color={hatColor} cloth={robe ?? cloth} /></g>
             {face && !back && fx()}
           </g>

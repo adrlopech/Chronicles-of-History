@@ -73,6 +73,15 @@ export const Seal: React.FC<{ id?: string; simple?: boolean } & SealFace> = ({ i
             <feDisplacementMap in="SourceGraphic" in2="n" scale={9} xChannelSelector="R" yChannelSelector="G" />
           </filter>
         )}
+        {boil !== undefined && (
+          /* the ink contour of the people in the videos, around his head and his hands, so he is drawn by the same hand */
+          <filter id={`${id}-ink`} x="-10%" y="-10%" width="120%" height="120%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="12" result="grown" />
+            <feFlood floodColor="#24160d" floodOpacity="0.95" />
+            <feComposite in2="grown" operator="in" result="contour" />
+            <feMerge><feMergeNode in="contour" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        )}
       </defs>
       <g clipPath={`url(#${id}-clip)`}>
       <g filter={boil !== undefined ? `url(#${id}-boil)` : undefined}>
@@ -87,7 +96,7 @@ export const Seal: React.FC<{ id?: string; simple?: boolean } & SealFace> = ({ i
         <circle cx={400} cy={684} r={26} fill={`url(#${id}-gold)`} stroke={GOLD.deep} strokeWidth={4} /><circle cx={400} cy={684} r={11} fill={EMBER} stroke="#8a2a1a" strokeWidth={2} />
         {/* neck, hair, ears, head */}
         <ellipse cx={400} cy={540} rx={64} ry={52} fill={SK.shade} />
-        <g transform={tilt ? `rotate(${tilt} 400 560)` : undefined}>
+        <g transform={tilt ? `rotate(${tilt} 400 560)` : undefined} filter={boil !== undefined ? `url(#${id}-ink)` : undefined}>
         <ellipse cx={400} cy={296} rx={186} ry={186} fill="#ece7dc" />
         {[[246, 330, 40, 52], [554, 330, 40, 52], [262, 250, 36, 44], [538, 250, 36, 44]].map(([x, y, rx, ry], i) => <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="#f4f0e6" stroke="#cbc4b2" strokeWidth={3} />)}
         <ellipse cx={252} cy={360} rx={22} ry={34} fill={SK.base} stroke={SK.shade} strokeWidth={4} /><ellipse cx={548} cy={360} rx={22} ry={34} fill={SK.base} stroke={SK.shade} strokeWidth={4} />
@@ -119,7 +128,7 @@ export const Seal: React.FC<{ id?: string; simple?: boolean } & SealFace> = ({ i
         <path d="M244 296 Q400 84 556 296" stroke={GOLD.lo} strokeWidth={6} fill="none" opacity={0.7} />
         </g>
         {/* the scroll and its hand, the quill and its hand */}
-        <g transform="translate(48 -14)">
+        <g transform="translate(48 -14)" filter={boil !== undefined ? `url(#${id}-ink)` : undefined}>
         <g transform="rotate(-14 210 640)">
           <rect x={120} y={604} width={200} height={72} rx={34} fill={PARCHMENT} stroke="#bba575" strokeWidth={4} />
           <ellipse cx={128} cy={640} rx={26} ry={38} fill="#ead8aa" stroke="#bba575" strokeWidth={4} /><ellipse cx={128} cy={640} rx={11} ry={18} fill="none" stroke="#bba575" strokeWidth={3} />
@@ -128,7 +137,7 @@ export const Seal: React.FC<{ id?: string; simple?: boolean } & SealFace> = ({ i
         </g>
         <circle cx={232} cy={668} r={36} fill={SK.base} stroke={SK.shade} strokeWidth={4} />
         </g>
-        <g transform={`translate(-50 ${6 - point * 70}) rotate(${-point * 18} 582 640)`}>
+        <g transform={`translate(-50 ${6 - point * 70}) rotate(${-point * 18} 582 640)`} filter={boil !== undefined ? `url(#${id}-ink)` : undefined}>
         <path d="M584 626 Q640 480 726 288" stroke="#f4e6c8" strokeWidth={9} strokeLinecap="round" fill="none" />
         <path d="M726 288 Q790 380 668 520 Q700 430 726 288Z" fill={PARCHMENT} stroke="#bba575" strokeWidth={4} strokeLinejoin="round" />
         <path d="M726 288 Q752 356 706 424" stroke="#bba575" strokeWidth={3} fill="none" />
