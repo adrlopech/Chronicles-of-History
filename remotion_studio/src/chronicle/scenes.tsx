@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame } from 'remotion';
 import { Engraving, pickIcon } from './icons';
-import { Corners, EASE_OUT, InkWords, Kicker, Ornament, ROMAN, Stamp, TornLabel, Underline, clamp, fit, foilText, hash, lines } from './ink';
+import { BOIL, Corners, EASE_OUT, InkWords, Kicker, Ornament, ROMAN, Stamp, TornLabel, Underline, clamp, fit, foilText, hash, lines } from './ink';
 import { useLook } from './looks';
 import { Seal as BrandSeal } from '../brand/Brand';
 import { Chart, CompassRose, atlasStyle, fitView, parsePlaces, placeLabels, project, smoothRoute } from './geo/atlas';
@@ -29,7 +29,11 @@ const Page: React.FC<{ children: React.ReactNode; gap?: number; justify?: 'cente
   if (!art) return <AbsoluteFill style={{ padding: `${CONTENT_TOP + (cameo && !card ? CAMEO_BAND : 0)}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE}px 100px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: cameo && card ? 'flex-end' : justify, gap }}>{cameo && card ? <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap, ...shrink }}>{children}</div> : children}</AbsoluteFill>;
   return (
     <AbsoluteFill style={{ padding: `${CONTENT_TOP}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE - 10}px 56px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
-      <div style={{ ...(card ? { width: '100%', maxWidth: 968, padding: '28px 36px 30px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 16), position: 'relative', background: `linear-gradient(165deg, ${look.paper}F4, ${look.paper2}F7)`, border: `3px solid ${look.accent2}`, outline: `1.5px solid ${look.accent2}88`, outlineOffset: -14, borderRadius: 6, boxShadow: '0 28px 70px rgba(0,0,0,0.7), inset 0 0 90px rgba(0,0,0,0.5)' } as React.CSSProperties : { width: '100%', maxWidth: 968, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 14), textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 8px 30px rgba(0,0,0,0.8)', WebkitTextStroke: '7px rgba(16,11,7,0.82)', paintOrder: 'stroke fill' } as React.CSSProperties), ...shrink }}>{card && <Corners color={look.accent2} size={46} inset={7} />}{children}</div>
+      <div style={{ ...(card ? { width: '100%', maxWidth: 968, padding: '28px 36px 30px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 16), position: 'relative', zIndex: 0 } as React.CSSProperties : { width: '100%', maxWidth: 968, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 14), textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 8px 30px rgba(0,0,0,0.8)', WebkitTextStroke: '7px rgba(16,11,7,0.82)', paintOrder: 'stroke fill' } as React.CSSProperties), ...shrink }}>
+        {/* the panel's paper, frame and corners boil like pencil; the text on it stays crisp */}
+        {card && <div style={{ position: 'absolute', inset: 0, zIndex: -1, background: `linear-gradient(165deg, ${look.paper}F4, ${look.paper2}F7)`, border: `3px solid ${look.accent2}`, outline: `1.5px solid ${look.accent2}88`, outlineOffset: -14, borderRadius: 6, boxShadow: '0 28px 70px rgba(0,0,0,0.7), inset 0 0 90px rgba(0,0,0,0.5)', filter: BOIL }}><Corners color={look.accent2} size={46} inset={7} /></div>}
+        {children}
+      </div>
     </AbsoluteFill>
   );
 };
@@ -283,7 +287,7 @@ export const Versus: React.FC<{ scene: MotionScene }> = ({ scene }) => {
       <div key={key} style={{ width: 400, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: MAXH + 380 }}>
         {win && <div style={{ opacity: interpolate(frame, [44, 56], [0, 1], clamp), marginBottom: 4 }}><Engraving name="crown" size={86} color={look.ink} accent={look.accent2} at={42} len={22} /></div>}
         <div style={{ fontFamily: look.date, fontWeight: 600, fontSize: fit(Math.round(v).toLocaleString('en-US'), 100, 420, 1, 0.64, 50), color: win ? look.accent : look.ink, marginBottom: 8, fontVariantNumeric: 'tabular-nums' }}>{Math.round(v * grow).toLocaleString('en-US')}</div>
-        <svg width={250} height={h} viewBox={`0 0 250 ${h}`} style={{ display: 'block', overflow: 'visible', filter: 'drop-shadow(0 10px 14px rgba(0,0,0,0.35))' }}>
+        <svg width={250} height={h} viewBox={`0 0 250 ${h}`} style={{ display: 'block', overflow: 'visible', filter: `${BOIL} drop-shadow(0 10px 14px rgba(0,0,0,0.35))` }}>
           <path d={`M0 0 H250 V${h} L125 ${Math.max(0, h - 46)} L0 ${h} Z`} fill={col} />
           <path d={`M14 0 V${Math.max(0, h - 56)} M236 0 V${Math.max(0, h - 56)}`} stroke={look.paper} strokeOpacity={0.55} strokeWidth={3} fill="none" />
         </svg>

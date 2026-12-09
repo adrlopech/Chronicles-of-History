@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { EmphCtx, emphasisAt } from '../emphasis';
 import { Colors, mix } from './palette';
 import { Cloth, Drawn } from './draw';
 import { Action, View } from './vocab';
@@ -165,13 +166,26 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
   const xo = Math.max(0, Math.min(1, (a0 - 0.12) / 0.45)), c1 = 1.5;
   const into = a0 >= 0.57 ? 1 : a0 < 0.12 ? 0 : 1 + (c1 + 1) * Math.pow(xo - 1, 3) + c1 * Math.pow(xo - 1, 2);
   const armorKind: ArmorKind = ARMOR_KIND[hat] ?? 'plate';
-  const S = into === 1 ? target : blendSpec(specFor('stand', side, t, seed, hold), target, into);
+  const S0 = into === 1 ? target : blendSpec(specFor('stand', side, t, seed, hold), target, into);
+  // the narration's beats: on a key word the figure reacts (a beat late, each on its own delay, on twos): raised brows, wide eyes and an open mouth on a gold word,
+  // a worried frown and a sad mouth on a red one; the head tilts and dips and the body gives a small jolt
+  const emph = useContext(EmphCtx);
+  const react = emphasisAt(emph.beats, Math.floor(emph.frame / 2) * 2 - 2 - (Math.floor(seed * 7) % 3) * 2);
+  const ee = react.e * (P === 'lie' || P === 'fall' ? 0.3 : 1);
+  const strong = ee > 0.45;
+  const S: Spec = !ee ? S0 : {
+    ...S0,
+    brow: react.tone === 'red' ? [S0.brow[0] + (1.5 - S0.brow[0]) * ee, S0.brow[1] + (-1.6 - S0.brow[1]) * ee] : [S0.brow[0] - 1.2 * ee, S0.brow[1] - 1.2 * ee],
+    eyes: strong && S0.eyes === 'open' && react.tone === 'gold' ? 'wide' : S0.eyes,
+    mouth: strong && (S0.mouth === 'smile' || S0.mouth === 'flat') ? (react.tone === 'red' ? 'sad' : 'open') : S0.mouth,
+    tilt: S0.tilt + ee * 7 * (Math.floor(seed * 3) % 2 ? 1 : -1),
+  };
   const p = t * (P === 'run' ? 11 : P === 'push' || P === 'sneak' ? 5 : P === 'dance' ? 6 : 7) + seed;
   const sw = S.moving ? Math.sin(p) * S.amp : 0;
   const cheering = P === 'cheer' || P === 'lift' || P === 'dance';
   const bob = S.moving ? -Math.abs(Math.sin(p)) * (P === 'run' ? 6 : 4) * Math.min(1, S.amp + 0.3) : -Math.sin(t * 2 + seed) * 1.2 - (cheering ? Math.abs(Math.sin(t * 6 + seed)) * 10 : 0);
   const antic = a0 < 0.12 ? -Math.sin((a0 / 0.12) * Math.PI * 0.5) * 0.07 : a0 < 0.5 ? Math.sin(((a0 - 0.12) / 0.38) * Math.PI) * 0.05 - (a0 < 0.2 ? (1 - (a0 - 0.12) / 0.08) * 0.07 : 0) : 0;
-  const sq = 1 + antic
+  const sq = 1 + antic + ee * 0.035 * Math.sin(Math.min(1, ee) * Math.PI)
     + (S.moving ? -0.035 * Math.min(1, S.amp) * Math.cos(2 * p) : 0.012 * Math.sin(t * 2 + seed)) // contact squash in the walk; breathing at rest
     + (cheering ? 0.06 * Math.abs(Math.sin(t * 6 + seed)) - 0.02 : 0); // stretched at the top of a jump
   const sqx = 1 + (1 - sq) * 0.7; // the volume is kept: what is squashed widens
@@ -447,7 +461,7 @@ export const Person: React.FC<PersonProps> = ({ c, t, seed, hat = 'none', robe, 
           {P === 'throw' && throwU >= 0.62 && <circle cx={nearX + 10 + (throwU - 0.62) * 260} cy={nearY - 8 - (throwU - 0.62) * 70 + Math.pow((throwU - 0.62) * 10, 2) * 4.5} r={5} fill={mix(c.light, c.shadow, 0.5)} stroke={c.shadow} strokeWidth={1} />}
           {/* neck and head */}
           <path d={`M0 ${-84 - NECK} L0 -74`} stroke="#24160d" strokeWidth={3} strokeLinecap="round" />
-          <g transform={`scale(${1 / BODY} 1) translate(0 ${-NECK - talk * 1.6}) rotate(${S.tilt + lag + (S.moving ? 0 : talk * 2.2)} 0 -80) translate(0 -80) scale(${HEAD}) translate(0 80)`}>
+          <g transform={`scale(${1 / BODY} 1) translate(0 ${-NECK - talk * 1.6 + ee * 2.4}) rotate(${S.tilt + lag + (S.moving ? 0 : talk * 2.2)} 0 -80) translate(0 -80) scale(${HEAD}) translate(0 80)`}>
             {back ? (
               <>
                 <ellipse cx={0} cy={HY} rx={15} ry={16} fill={hair} stroke={mix(hair, '#000000', 0.3)} strokeWidth={1} />

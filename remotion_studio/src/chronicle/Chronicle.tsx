@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from 'remotion';
 import { Captions, chunkCaptions, fallbackCaptions, keyMarks } from './captions';
-import { Corners, clamp, EASE_OUT, InkWords, fit } from './ink';
+import { BOIL, BoilDefs, Corners, clamp, EASE_OUT, InkWords, fit } from './ink';
+import { EmphCtx } from './emphasis';
 import { Look, LookCtx, lookFor, modernLook, themedLook, useLook } from './looks';
 import { ModernBackdrop } from './paper';
 import { ArtFilm, FilmShot, buildFilm } from './art/Stage';
@@ -56,7 +57,7 @@ const Rail: React.FC<{ starts: number[]; scenes: MotionScene[]; total: number }>
   const h = bottom - top;
   const prog = Math.min(1, frame / Math.max(1, total));
   return (
-    <div style={{ position: 'absolute', left: 30, top, width: 4, height: h, background: 'rgba(255,255,255,0.22)', borderRadius: 2 }}>
+    <div style={{ position: 'absolute', left: 30, top, width: 4, height: h, background: 'rgba(255,255,255,0.22)', borderRadius: 2, filter: BOIL }}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: 4, height: h * prog, background: look.accent, borderRadius: 2 }} />
       {starts.map((s, i) => {
         const y = (s / Math.max(1, total)) * h;
@@ -117,6 +118,7 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
     const dur = Math.min(c.say ? 75 : 60, Math.max(36, total - from - 30));
     return [{ ...c, from, dur, seed: i }];
   }), [scenes, starts, marks, total]);
+  const beats = useMemo(() => [...marks.keys.entries()].map(([f, tone]) => ({ f, tone })).sort((a, b) => a.f - b.f), [marks]);
   const film = useMemo(() => buildFilm(scenes, starts, chunks.map((c) => c.s)), [scenes, starts, chunks]);
   const flash = (() => {
     for (let i = 0; i < scenes.length; i++) if (frame >= starts[i] && frame < starts[i] + scenes[i].durationInFrames) return scenes[i].type === 'flash';
@@ -125,7 +127,9 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
   return (
     <EraCtx.Provider value={era}>
       <LookCtx.Provider value={look}>
+        <EmphCtx.Provider value={{ frame, beats }}>
         <AbsoluteFill style={{ width: WIDTH, height: HEIGHT }} data-title={title}>
+          <BoilDefs frame={frame} />
           <ModernBackdrop look={look} frame={frame} />
           <ArtFilm film={film} look={era} />
           {scenes.map((scene, i) => {
@@ -139,10 +143,11 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
           })}
           <Sequence from={Math.max(0, total - TEASE)} durationInFrames={TEASE} layout="none"><LoopTease scene={scenes[0]} opening={film[0]?.start === 0 ? film[0] : undefined} era={era} /></Sequence>
           {!flash && <Rail starts={starts} scenes={scenes} total={total} />}
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}><Corners color={look.accent2} size={64} inset={26} weight={5} /></div>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', filter: BOIL }}><Corners color={look.accent2} size={64} inset={26} weight={5} /></div>
           {cameos.map((c) => <Sequence key={`cameo${c.seed}`} from={c.from} durationInFrames={c.dur} layout="none"><ChroniclerCameo mood={c.mood} say={c.say} dur={c.dur} seed={c.seed} /></Sequence>)}
           <Captions chunks={chunks} marks={marks} />
         </AbsoluteFill>
+        </EmphCtx.Provider>
       </LookCtx.Provider>
     </EraCtx.Provider>
   );

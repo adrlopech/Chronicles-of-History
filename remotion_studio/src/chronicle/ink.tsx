@@ -209,6 +209,20 @@ export const TornLabel: React.FC<{ children: React.ReactNode; color: string; ink
 };
 
 /** Four ornamental corner brackets for panels and the whole frame. */
+/** LINE BOIL for the drawn parts of the interface (panel frames, corners, the chronology rail, bars): the same pencil wobble as the people, redrawn 7.5 times a second
+ *  (`Math.floor(frame / 4)`). Mounted once per video; anything opts in with `style={{ filter: BOIL }}`. Never on text, which must stay crisp. */
+export const BOIL = 'url(#ui-boil)';
+export const BoilDefs: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg width={0} height={0} style={{ position: 'absolute' }} aria-hidden>
+    <defs>
+      <filter id="ui-boil" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves={2} seed={Math.floor(frame / 4) % 97} result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale={4.5} xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+);
+
 export const Corners: React.FC<{ color: string; size?: number; inset?: number; weight?: number }> = ({ color, size = 40, inset = 10, weight = 4 }) => (
   <>
     {([[0, 0, 0], [1, 0, 90], [1, 1, 180], [0, 1, 270]] as const).map(([rx, ry, rot], i) => (
