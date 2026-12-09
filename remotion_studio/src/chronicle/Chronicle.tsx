@@ -6,7 +6,7 @@ import { Look, LookCtx, lookFor, modernLook, themedLook, useLook } from './looks
 import { ModernBackdrop } from './paper';
 import { ArtFilm, FilmShot, buildFilm } from './art/Stage';
 import { ArtCtx, FirstCtx, Callout, Chapter, DateScene, Flash, Ledger, ListScene, MapScene, Outro, Quote, Statement, Timeline, Verdict, Versus } from './scenes';
-import { CAMEO_INSET, ChroniclerCameo } from './Cameo';
+import { CameoCtx, ChroniclerCameo } from './Cameo';
 import { Cameo, FPS, HEIGHT, MotionGraphicProps, MotionScene, OVERLAP, SAFE_BOTTOM, SAFE_TOP, WIDTH, totalFrames } from './types';
 
 export { totalFrames };
@@ -35,12 +35,14 @@ const SceneShell: React.FC<{ scene: MotionScene; index: number; last: boolean; c
   const style: React.CSSProperties = !last && pout > 0 ? { opacity: 1 - pout, transform: `translateY(${-pout * 24}px)` } : index === 0 ? {} : enter(kind, pin);
   return (
     <FirstCtx.Provider value={index === 0}>
+    <CameoCtx.Provider value={index === 0 || !!scene.cameo}>
     <ArtCtx.Provider value={!!scene.art?.length}>
       <AbsoluteFill style={style}>
         {children}
         <Callout scene={scene} />
       </AbsoluteFill>
     </ArtCtx.Provider>
+    </CameoCtx.Provider>
     </FirstCtx.Provider>
   );
 };
@@ -139,7 +141,7 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
           {!flash && <Rail starts={starts} scenes={scenes} total={total} />}
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}><Corners color={look.accent2} size={64} inset={26} weight={5} /></div>
           {cameos.map((c) => <Sequence key={`cameo${c.seed}`} from={c.from} durationInFrames={c.dur} layout="none"><ChroniclerCameo mood={c.mood} say={c.say} dur={c.dur} seed={c.seed} /></Sequence>)}
-          <Captions chunks={chunks} marks={marks} inset={CAMEO_INSET * Math.max(0, ...cameos.map((c) => Math.min(interpolate(frame, [c.from - 2, c.from + 8], [0, 1], clamp), interpolate(frame, [c.from + c.dur - 10, c.from + c.dur], [1, 0], clamp))))} />
+          <Captions chunks={chunks} marks={marks} />
         </AbsoluteFill>
       </LookCtx.Provider>
     </EraCtx.Provider>

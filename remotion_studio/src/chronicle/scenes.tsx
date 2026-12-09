@@ -5,6 +5,7 @@ import { Corners, EASE_OUT, InkWords, Kicker, Ornament, ROMAN, Stamp, TornLabel,
 import { useLook } from './looks';
 import { Seal as BrandSeal } from '../brand/Brand';
 import { Chart, CompassRose, atlasStyle, fitView, parsePlaces, placeLabels, project, smoothRoute } from './geo/atlas';
+import { CAMEO_BAND, CameoCtx } from './Cameo';
 import { CAPTION_SPACE, CHANNEL, FPS, HEIGHT, MotionScene, SAFE_BOTTOM, SAFE_RIGHT, SAFE_TOP } from './types';
 
 /** Content area: below the platform's top bar, above the caption strip and the platform's bottom bar. */
@@ -17,13 +18,18 @@ export const ArtCtx = createContext(false);
 /** True for the first scene of the video: its words are already on screen on frame 0 (the feed starts playing there, so the first frame must be the hook). */
 export const FirstCtx = createContext(false);
 
+/** In a scene where THE CHRONICLER appears, a tall panel (a card) is drawn at this size, from its bottom edge, so it clears the medallion at the top left. */
+const CAMEO_CARD = 0.76;
+
 const Page: React.FC<{ children: React.ReactNode; gap?: number; justify?: 'center' | 'flex-start'; card?: boolean }> = ({ children, gap = 26, justify = 'center', card = false }) => {
   const art = useContext(ArtCtx);
+  const cameo = useContext(CameoCtx);
   const look = useLook();
-  if (!art) return <AbsoluteFill style={{ padding: `${CONTENT_TOP}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE}px 100px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: justify, gap }}>{children}</AbsoluteFill>;
+  const shrink = cameo && card ? { transform: `scale(${CAMEO_CARD})`, transformOrigin: '50% 100%' } : {};
+  if (!art) return <AbsoluteFill style={{ padding: `${CONTENT_TOP + (cameo && !card ? CAMEO_BAND : 0)}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE}px 100px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: cameo && card ? 'flex-end' : justify, gap }}>{cameo && card ? <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap, ...shrink }}>{children}</div> : children}</AbsoluteFill>;
   return (
     <AbsoluteFill style={{ padding: `${CONTENT_TOP}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE - 10}px 56px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
-      <div style={card ? { width: '100%', maxWidth: 968, padding: '28px 36px 30px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 16), position: 'relative', background: `linear-gradient(165deg, ${look.paper}F4, ${look.paper2}F7)`, border: `3px solid ${look.accent2}`, outline: `1.5px solid ${look.accent2}88`, outlineOffset: -14, borderRadius: 6, boxShadow: '0 28px 70px rgba(0,0,0,0.7), inset 0 0 90px rgba(0,0,0,0.5)' } : { width: '100%', maxWidth: 968, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 14), textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 8px 30px rgba(0,0,0,0.8)', WebkitTextStroke: '7px rgba(16,11,7,0.82)', paintOrder: 'stroke fill' }}>{card && <Corners color={look.accent2} size={46} inset={7} />}{children}</div>
+      <div style={{ ...(card ? { width: '100%', maxWidth: 968, padding: '28px 36px 30px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 16), position: 'relative', background: `linear-gradient(165deg, ${look.paper}F4, ${look.paper2}F7)`, border: `3px solid ${look.accent2}`, outline: `1.5px solid ${look.accent2}88`, outlineOffset: -14, borderRadius: 6, boxShadow: '0 28px 70px rgba(0,0,0,0.7), inset 0 0 90px rgba(0,0,0,0.5)' } as React.CSSProperties : { width: '100%', maxWidth: 968, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 14), textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 8px 30px rgba(0,0,0,0.8)', WebkitTextStroke: '7px rgba(16,11,7,0.82)', paintOrder: 'stroke fill' } as React.CSSProperties), ...shrink }}>{card && <Corners color={look.accent2} size={46} inset={7} />}{children}</div>
     </AbsoluteFill>
   );
 };
@@ -385,12 +391,13 @@ export const Outro: React.FC<{ scene: MotionScene }> = ({ scene }) => {
 export const Callout: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const look = useLook();
   const frame = useCurrentFrame();
+  const cameo = useContext(CameoCtx);
   if (!scene.callout || scene.calloutCue == null) return null;
   const at = Math.round(scene.calloutCue * FPS);
   const pop = spring({ frame: frame - at, fps: FPS, config: { damping: 12, stiffness: 200, mass: 0.6 } });
   const out = interpolate(frame, [at + 70, at + 84], [1, 0], clamp);
   if (frame < at || out <= 0) return null;
   return (
-    <div style={{ position: 'absolute', right: SAFE_RIGHT, top: SAFE_TOP + 30, transform: `rotate(2.5deg) scale(${pop})`, opacity: out, padding: '12px 30px', background: look.paper, border: `4px solid ${look.accent}`, boxShadow: '0 10px 22px rgba(0,0,0,0.5)', fontFamily: look.italic, fontSize: fit(scene.callout, 64, 600, 1, 0.5, 40), color: look.ink, whiteSpace: 'nowrap' }}>{scene.callout}</div>
+    <div style={{ position: 'absolute', right: SAFE_RIGHT, top: SAFE_TOP + 30 + (cameo ? CAMEO_BAND : 0), transform: `rotate(2.5deg) scale(${pop})`, opacity: out, padding: '12px 30px', background: look.paper, border: `4px solid ${look.accent}`, boxShadow: '0 10px 22px rgba(0,0,0,0.5)', fontFamily: look.italic, fontSize: fit(scene.callout, 64, 600, 1, 0.5, 40), color: look.ink, whiteSpace: 'nowrap' }}>{scene.callout}</div>
   );
 };
