@@ -32,7 +32,7 @@ logs/
 
 # Remotion
 remotion_studio/build
-remotion_studio/node_modules/
+remotion_studio/node_modules
 remotion_studio/public/
 .remotion/
 

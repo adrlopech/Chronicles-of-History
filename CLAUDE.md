@@ -27,7 +27,7 @@ The visual style is new (an illustrated archive with eleven era looks (antiquity
 
 ## Setup notes
 
-- `.venv` and `remotion_studio/node_modules` are symlinks to the Silicon Verdict ones (saves about 2 GB). Updating dependencies there affects both projects. To make this repo standalone: delete the symlinks, then `python -m venv .venv && .venv/bin/pip install -r requirements.txt` and `cd remotion_studio && npm install`.
+- `.venv` and `remotion_studio/node_modules` are symlinks to the Silicon Verdict ones (saves about 2 GB). Updating dependencies there affects both projects. To make this repo standalone: delete the symlinks, then `python -m venv .venv && .venv/bin/pip install -r requirements.txt` and `cd remotion_studio && npm install`. Neither symlink is in Git, so a fresh clone (another PC) just runs those two installs.
 - Secrets (`.env`, `client_secrets.json`, `token.json`, `tokens/`) are gitignored and must be created for this project.
 - Facts in history scripts must be verifiable; no invented dates or quotes.
 - Commit and push straight to `main`, no branches.
