@@ -402,7 +402,7 @@ def index() -> str:
     thumbs = "".join(f'<img src="assets/themes/{k}.jpg" alt="Cover in the {n} colour theme" class="tsl{" on" if i == 0 else ""}" data-k="{k}" loading="lazy" width="540" height="960">' for i, (k, n) in enumerate(THEMES))
     btns = "".join(f'<button type="button" class="tb{" on" if i == 0 else ""}" data-k="{k}" data-desc="{THEME_DESC[k]}"><i style="background:{THEME_DOT[k]}"></i>{n}</button>' for i, (k, n) in enumerate(THEMES))
     colour = f'''<section class="block colour" id="colour"><div class="container two rev">
-<div class="phone big rv zoom"><div class="bezel"><div class="sstack">{thumbs}</div><span class="shine"></span></div></div>
+<div class="phone big rv zoom"><div class="bezel"><div class="stack">{thumbs}</div><span class="shine"></span></div></div>
 <div class="copy">{kicker("IX", "Seven colour styles")}<h2 class="rv">Always brown and gold, <em>never the same</em></h2>
 <p class="sub rv">A palette of parchment, leather, brick and gold leaf, dressed in seven moods that rotate from video to video. Pick one and watch the cover change.</p>
 <div class="tbs rv" id="tbs">{btns}</div><p class="tname rv" id="tname">{THEME_DESC["gilded"]}</p></div></div></section>'''
