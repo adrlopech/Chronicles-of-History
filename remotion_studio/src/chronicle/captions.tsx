@@ -2,9 +2,11 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { clamp } from './ink';
 import { useLook } from './looks';
-import { CaptionWord, SAFE_BOTTOM } from './types';
+import { PALETTE } from './palette';
+import { CaptionWord, MotionScene, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT } from './types';
 
-/** Word-by-word captions: a few words at a time, the spoken word in the rubric colour with an ink underline. They sit just above the platform's bottom bar. */
+/** Word-by-word captions: a few words at a time, in the channel's serif capitals with a dark ink outline, just above the platform's bottom bar and left of its buttons.
+    A scene that names its `keywords` lights up only those (gold, or lit brick for loss and danger) as they are said, and they stay lit; a scene without them lights each word as it is said. */
 export type Chunk = { words: CaptionWord[]; s: number; e: number };
 
 export const chunkCaptions = (words: CaptionWord[], maxWords = 4, maxChars = 24): Chunk[] => {
@@ -43,7 +45,37 @@ export const fallbackCaptions = (scenes: { type: string; text?: string; accentTe
   return out;
 };
 
-export const Captions: React.FC<{ chunks: Chunk[] }> = ({ chunks }) => {
+/** The key words of each scene: a caption word is key when it is part of a run of words, said inside that scene, that spells one of the scene's `keywords` (a phrase lights up only as a whole).
+    The result maps each key word's first frame to its colour; scenes without `keywords` are left out (their captions light each word as it is said). */
+export type KeyMarks = { keys: Map<number, 'gold' | 'red'>; scenes: { s: number; e: number }[] };
+const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9'-]/g, '').replace(/'s$/, '');
+export const keyMarks = (scenes: MotionScene[], starts: number[], words: CaptionWord[]): KeyMarks => {
+  const keys = new Map<number, 'gold' | 'red'>();
+  const marked: { s: number; e: number }[] = [];
+  scenes.forEach((sc, i) => {
+    if (!sc.keywords?.length) return;
+    const s = starts[i], e = starts[i] + sc.durationInFrames;
+    marked.push({ s, e });
+    const inScene = words.filter((w) => w.s >= s && w.s < e);
+    const toks = inScene.map((w) => norm(w.w));
+    for (const k of sc.keywords) {
+      const phrase = k.split(/\s+/).map(norm).filter(Boolean);
+      if (!phrase.length) continue;
+      for (let j = 0; j + phrase.length <= toks.length; j++) {
+        if (phrase.every((p, n) => toks[j + n] === p)) phrase.forEach((_, n) => keys.set(inScene[j + n].s, sc.keywordTone ?? 'gold'));
+      }
+    }
+  });
+  return { keys, scenes: marked };
+};
+
+const TONES = {
+  gold: { fill: PALETTE.goldLeaf, under: '0 3px 0 #D9A021, 0 6px 0 #8a5a0c, 0 0 30px rgba(255,200,90,0.75), 0 12px 22px rgba(0,0,0,0.7)' },
+  red: { fill: PALETTE.brickLit, under: '0 3px 0 #A8442A, 0 6px 0 #6B2D2A, 0 0 26px rgba(224,101,63,0.6), 0 12px 22px rgba(0,0,0,0.7)' },
+};
+const PLAIN = '0 5px 0 rgba(0,0,0,0.65), 0 10px 22px rgba(0,0,0,0.75)';
+
+export const Captions: React.FC<{ chunks: Chunk[]; marks?: KeyMarks }> = ({ chunks, marks }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const look = useLook();
@@ -56,10 +88,10 @@ export const Captions: React.FC<{ chunks: Chunk[] }> = ({ chunks }) => {
   const fade = isLast ? interpolate(frame, [chunk.e + 20, chunk.e + 30], [1, 0], clamp) : 1;
   const edge = '#100b07';
   const len = chunk.words.map((w) => w.w).join(' ').length;
-  const size = Math.max(38, Math.min(56, Math.floor(860 / (Math.max(8, len) * look.k * 1.08))));
+  const size = Math.max(38, Math.min(56, Math.floor(800 / (Math.max(8, len) * look.k * 1.08))));
   const rule = look.accent2;
   return (
-    <div style={{ position: 'absolute', left: 54, right: 54, bottom: SAFE_BOTTOM + 8, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: fade, transform: `translateY(${(1 - pop) * 16}px)` }}>
+    <div style={{ position: 'absolute', left: SAFE_LEFT, right: SAFE_RIGHT, bottom: SAFE_BOTTOM + 8, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: fade, transform: `translateY(${(1 - pop) * 16}px)` }}>
       {/* the documentary title rule: two gold lines around a diamond */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, width: 300, marginBottom: 4, opacity: 0.9 }}>
         <div style={{ height: 3, flex: 1, background: `linear-gradient(90deg, transparent, ${rule})` }} />
@@ -68,9 +100,17 @@ export const Captions: React.FC<{ chunks: Chunk[] }> = ({ chunks }) => {
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: `0 ${Math.round(size * 0.3)}px`, transform: `scale(${0.95 + 0.05 * pop})` }}>
         {chunk.words.map((w, i) => {
-          const on = frame >= w.s - 1 && frame <= w.e + 2;
+          const speaking = frame >= w.s - 1 && frame <= w.e + 2;
+          const mark = !!marks?.scenes.some((m) => w.s >= m.s && w.s < m.e); // this scene names its key words
+          const keyTone = marks?.keys.get(w.s);
+          const key = !!keyTone;
+          // key-word mode: only the key words light up, the moment they are said, and stay lit; the other words stay cream (the spoken one a touch larger)
+          const lit = mark ? key && frame >= w.s - 1 : speaking;
+          const tone = TONES[keyTone ?? 'gold'];
+          const kick = key ? spring({ frame: Math.max(0, frame - w.s + 1), fps, config: { damping: 9, stiffness: 260, mass: 0.5 } }) : 0;
+          const grow = lit ? (key ? 1 + 0.12 * Math.max(0, 1 - kick) + 0.06 : 1.05) : mark && speaking ? 1.03 : 1;
           return (
-            <span key={i} style={{ position: 'relative', fontFamily: look.head, fontWeight: look.weight, fontSize: size, lineHeight: 1.12, textTransform: 'uppercase', letterSpacing: 1.5, color: on ? '#FFE08A' : '#FFF8EA', transform: on ? 'scale(1.05)' : 'none', margin: on ? `0 ${Math.round(size * 0.12)}px` : 0, WebkitTextStroke: `${Math.round(size / 8)}px ${edge}`, paintOrder: 'stroke fill', textShadow: on ? '0 3px 0 #D9A021, 0 6px 0 #8a5a0c, 0 0 30px rgba(255,200,90,0.75), 0 12px 22px rgba(0,0,0,0.7)' : '0 5px 0 rgba(0,0,0,0.65), 0 10px 22px rgba(0,0,0,0.75)' }}>
+            <span key={i} style={{ position: 'relative', fontFamily: look.head, fontWeight: look.weight, fontSize: size, lineHeight: 1.12, textTransform: 'uppercase', letterSpacing: 1.5, color: lit ? tone.fill : '#FFF8EA', transform: grow !== 1 ? `scale(${grow.toFixed(3)})` : 'none', margin: lit ? `0 ${Math.round(size * (key ? 0.17 : 0.12))}px` : 0, WebkitTextStroke: `${Math.round(size / 8)}px ${edge}`, paintOrder: 'stroke fill', textShadow: lit ? tone.under : PLAIN }}>
               {w.w}
             </span>
           );

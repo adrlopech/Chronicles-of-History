@@ -304,6 +304,8 @@ class MotionSceneModel(BaseModel):
     callout: Optional[str] = Field(default=None, description="Set by the pipeline from the narration, never by the model: a short marginal note (a figure or a name) that pops up mid-scene")
     calloutCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model")
     accentCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the accent phrase")
+    keywords: Optional[List[str]] = Field(default=None, description="1-2 KEY WORDS of this scene's narration, copied exactly as spoken (a figure said in words, a name, the twist word): the captions light only these up. Never filler words")
+    keywordTone: Optional[Literal["gold", "red"]] = Field(default=None, description="The colour of the key words: gold (default) or red for loss, death, danger or betrayal")
     narration: str = Field(default="", description="What the narrator SAYS during this scene: one or two natural spoken sentences, 8-16 words, that explain the idea on screen")
     durationInFrames: int = Field(..., description="Minimum scene length in frames at 30 fps (60-150); the pipeline stretches it to fit the narration")
 
@@ -336,6 +338,7 @@ class MotionProject(BaseModel):
         return {
             "title": self.screen_title,
             **({"series": self.series_label} if self.series_label else {}),
+            **({"format": self.format} if self.format else {}),
             "scenes": [s.model_dump(exclude_none=True) for s in self.scenes],
             **({"look": self.look} if self.look else {}),
             **({"theme": self.theme} if self.theme else {}),
@@ -438,6 +441,7 @@ RETENTION RULES (they decide whether people keep watching; the validator checks 
   The Short loops: after the vote it starts again on the cold open, so let the question come back to the subject of the first line (the hook asks "Did he fake his death?", the vote asks "Faked it or shot dead?").
 - HOOK. Scene 1 states a tension or a verdict, not the topic ("A label would be 'The fall of Rome'; a hook is 'Rome fell and almost nobody alive noticed'"). Never "Let us", "Let's" or "Did you know".
 - YOU. Put the viewer in the story when it helps ("you wake before dawn", "your army is out of food"), not "people back then".
+- KEY WORDS. Give every scene with a narration `keywords`: the 1-2 words the viewer must catch, copied exactly as the narrator says them (a figure in words such as "twenty", a name, the twist word). The captions light up only these. Use `keywordTone` "red" for loss, death, danger or betrayal.
 - ACCENT. `accentText` adds words that are NOT in `text` (the headline and the accent are drawn one under the other): never repeat the headline's last word in the accent."""
 
 FORMAT_COMMON = """
@@ -537,6 +541,18 @@ def strip_markers(p: MotionProject) -> None:
             s.items = [clean(i) for i in s.items]
 
 
+_WORD = re.compile(r"[a-z0-9']+")
+
+
+def clean_keywords(keys: Optional[List[str]], narration: str) -> Optional[List[str]]:
+    """The scene's key words that are really spoken in its narration (every word of a key phrase must be there), at most two; None when nothing is left."""
+    if not keys:
+        return None
+    said = set(_WORD.findall((narration or "").lower()))
+    out = [k.strip() for k in keys if k and k.strip() and all(w in said for w in _WORD.findall(k.lower())) and _WORD.findall(k.lower())]
+    return list(dict.fromkeys(out))[:2] or None
+
+
 def _repair(p: MotionProject) -> None:
     """Fixes what can be fixed without asking again: clamps scene lengths, trims lists, makes a date scene's text its year, drops unknown icons and unusable media."""
     strip_markers(p)
@@ -562,6 +578,7 @@ def _repair(p: MotionProject) -> None:
         else:
             s.icon = s.icon.lower()
         s.mediaSrc = None
+        s.keywords = clean_keywords(s.keywords, s.narration)
         if s.art is not None:
             kept = []
             for sh in s.art[:2]:

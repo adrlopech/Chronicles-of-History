@@ -30,6 +30,8 @@ export interface MotionScene {
   cursor?: string; // ignored
   transition?: string; // ignored (entrances are picked per scene)
   narration?: string; // spoken line (used by the pipeline for the voice; not drawn)
+  keywords?: string[]; // 1-2 words of the narration the captions light up (as spoken); without them the caption lights each word as it is said
+  keywordTone?: 'gold' | 'red'; // the key words' colour: gold, or brick red for loss, death, danger
   durationInFrames: number;
 }
 
@@ -42,6 +44,7 @@ export interface CaptionWord {
 export interface MotionGraphicProps {
   title: string;
   series?: string;
+  format?: string; // the content format (mystery, dayinlife, turning, lies, whatif, duel, journey, portrait): the series components key off it
   theme?: string; // the colour theme (palette.ts THEMES): gilded, sepia, ember, regal, bronze, ivory or smoke
   look?: string; // an era look (looks.ts): antiquity, manuscript, seachart, empire, industrial, wartime
   captions?: CaptionWord[];
@@ -54,6 +57,11 @@ export const HEIGHT = 1920;
 /** Shorts / TikTok cover the top ~12% and the bottom ~20% with their own interface: nothing important lives there. */
 export const SAFE_TOP = Math.round(HEIGHT * 0.12);
 export const SAFE_BOTTOM = Math.round(HEIGHT * 0.2);
+/** Shorts and TikTok put their buttons (like, comment, share) down the right edge: faces, headlines, captions and markers stay left of it. */
+export const SAFE_RIGHT = Math.round(WIDTH * 0.12);
+export const SAFE_LEFT = 54;
+/** The area where everything that must be read lives (the picture may bleed past it). */
+export const SAFE_AREA = { top: SAFE_TOP, bottom: HEIGHT - SAFE_BOTTOM, left: SAFE_LEFT, right: WIDTH - SAFE_RIGHT };
 export const CAPTION_SPACE = 250;
 export const OVERLAP = 12; // frames a scene stays under the next one while they cross
 export const CHANNEL = '@chroniclesofhistorytv';

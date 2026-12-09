@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from 'remotion';
-import { Captions, chunkCaptions, fallbackCaptions } from './captions';
+import { Captions, chunkCaptions, fallbackCaptions, keyMarks } from './captions';
 import { Corners, clamp, EASE_OUT, InkWords, fit } from './ink';
 import { Look, LookCtx, lookFor, modernLook, themedLook, useLook } from './looks';
 import { ModernBackdrop } from './paper';
@@ -102,6 +102,7 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
     return { starts: s, total: at };
   }, [scenes]);
   // the pictures of every scene play as one film under the text (art/Stage.tsx), cut where the narration moves on
+  const marks = useMemo(() => keyMarks(scenes, starts, chunks.flatMap((c) => c.words)), [scenes, starts, chunks]);
   const film = useMemo(() => buildFilm(scenes, starts, chunks.map((c) => c.s)), [scenes, starts, chunks]);
   const flash = (() => {
     for (let i = 0; i < scenes.length; i++) if (frame >= starts[i] && frame < starts[i] + scenes[i].durationInFrames) return scenes[i].type === 'flash';
@@ -125,7 +126,7 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
           <Sequence from={Math.max(0, total - TEASE)} durationInFrames={TEASE} layout="none"><LoopTease scene={scenes[0]} opening={film[0]?.start === 0 ? film[0] : undefined} era={era} /></Sequence>
           {!flash && <Rail starts={starts} scenes={scenes} total={total} />}
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}><Corners color={look.accent2} size={64} inset={26} weight={5} /></div>
-          <Captions chunks={chunks} />
+          <Captions chunks={chunks} marks={marks} />
         </AbsoluteFill>
       </LookCtx.Provider>
     </EraCtx.Provider>

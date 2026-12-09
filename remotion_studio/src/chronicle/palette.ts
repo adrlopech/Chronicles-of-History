@@ -11,7 +11,7 @@ export const PALETTE = {
   // browns, from light leather to the darkest umber
   leather: '#9A6335', umber: '#6E4224', chocolate: '#40230F', cocoa: '#2A170A', obsidian: '#100B07', ink: '#3B2411',
   // the warm accents
-  ember: '#FF7A55', copper: '#C8642A', brick: '#A8442A', oxblood: '#6B2D2A', rust: '#8E2A1C',
+  ember: '#FF7A55', copper: '#C8642A', brick: '#A8442A', brickLit: '#E0653F', oxblood: '#6B2D2A', rust: '#8E2A1C',
   // the neutral cream used for text on dark
   cream: '#FFF4D8',
 } as const;

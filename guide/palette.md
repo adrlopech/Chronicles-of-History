@@ -35,6 +35,7 @@ One rule: **everything is brown or gold, with a historical air.** Parchment, lea
 | Ember | `#FF7A55` | the one hot accent: the gem of the clasp, small marks |
 | Copper | `#C8642A` | the second warm accent, copper roofs |
 | Brick | `#A8442A` | terracotta, the legion's red |
+| Lit brick | `#E0653F` | brick bright enough to read on dark: the key words of the captions that speak of loss, death or danger |
 | Oxblood | `#6B2D2A` | deep red-brown, cloaks and banners |
 | Rust | `#8E2A1C` | the X of the treasure map, the trail |
 

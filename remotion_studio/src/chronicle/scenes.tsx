@@ -5,7 +5,7 @@ import { Corners, EASE_OUT, InkWords, Kicker, Ornament, ROMAN, Stamp, TornLabel,
 import { useLook } from './looks';
 import { Seal as BrandSeal } from '../brand/Brand';
 import { Chart, CompassRose, atlasStyle, fitView, parsePlaces, placeLabels, project, smoothRoute } from './geo/atlas';
-import { CAPTION_SPACE, CHANNEL, FPS, HEIGHT, MotionScene, SAFE_BOTTOM, SAFE_TOP } from './types';
+import { CAPTION_SPACE, CHANNEL, FPS, HEIGHT, MotionScene, SAFE_BOTTOM, SAFE_RIGHT, SAFE_TOP } from './types';
 
 /** Content area: below the platform's top bar, above the caption strip and the platform's bottom bar. */
 export const CONTENT_TOP = SAFE_TOP + 40;
@@ -20,9 +20,9 @@ export const FirstCtx = createContext(false);
 const Page: React.FC<{ children: React.ReactNode; gap?: number; justify?: 'center' | 'flex-start'; card?: boolean }> = ({ children, gap = 26, justify = 'center', card = false }) => {
   const art = useContext(ArtCtx);
   const look = useLook();
-  if (!art) return <AbsoluteFill style={{ padding: `${CONTENT_TOP}px 100px ${SAFE_BOTTOM + CAPTION_SPACE}px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: justify, gap }}>{children}</AbsoluteFill>;
+  if (!art) return <AbsoluteFill style={{ padding: `${CONTENT_TOP}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE}px 100px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: justify, gap }}>{children}</AbsoluteFill>;
   return (
-    <AbsoluteFill style={{ padding: `${CONTENT_TOP}px 56px ${SAFE_BOTTOM + CAPTION_SPACE - 10}px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
+    <AbsoluteFill style={{ padding: `${CONTENT_TOP}px ${SAFE_RIGHT}px ${SAFE_BOTTOM + CAPTION_SPACE - 10}px 56px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
       <div style={card ? { width: 968, padding: '28px 36px 30px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 16), position: 'relative', background: `linear-gradient(165deg, ${look.paper}F4, ${look.paper2}F7)`, border: `3px solid ${look.accent2}`, outline: `1.5px solid ${look.accent2}88`, outlineOffset: -14, borderRadius: 6, boxShadow: '0 28px 70px rgba(0,0,0,0.7), inset 0 0 90px rgba(0,0,0,0.5)' } : { width: 968, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: Math.min(gap, 14), textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 8px 30px rgba(0,0,0,0.8)', WebkitTextStroke: '7px rgba(16,11,7,0.82)', paintOrder: 'stroke fill' }}>{card && <Corners color={look.accent2} size={46} inset={7} />}{children}</div>
     </AbsoluteFill>
   );
@@ -391,6 +391,6 @@ export const Callout: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const out = interpolate(frame, [at + 70, at + 84], [1, 0], clamp);
   if (frame < at || out <= 0) return null;
   return (
-    <div style={{ position: 'absolute', right: 70, top: SAFE_TOP + 30, transform: `rotate(2.5deg) scale(${pop})`, opacity: out, padding: '12px 30px', background: look.paper, border: `4px solid ${look.accent}`, boxShadow: '0 10px 22px rgba(0,0,0,0.5)', fontFamily: look.italic, fontSize: fit(scene.callout, 64, 600, 1, 0.5, 40), color: look.ink, whiteSpace: 'nowrap' }}>{scene.callout}</div>
+    <div style={{ position: 'absolute', right: SAFE_RIGHT, top: SAFE_TOP + 30, transform: `rotate(2.5deg) scale(${pop})`, opacity: out, padding: '12px 30px', background: look.paper, border: `4px solid ${look.accent}`, boxShadow: '0 10px 22px rgba(0,0,0,0.5)', fontFamily: look.italic, fontSize: fit(scene.callout, 64, 600, 1, 0.5, 40), color: look.ink, whiteSpace: 'nowrap' }}>{scene.callout}</div>
   );
 };

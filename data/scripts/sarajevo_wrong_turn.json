@@ -53,7 +53,10 @@
         }
       ],
       "narration": "What if one driver in Sarajevo had not taken a wrong turn?",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "wrong turn"
+      ]
     },
     {
       "type": "date",
@@ -77,7 +80,10 @@
         }
       ],
       "narration": "June twenty-eighth, nineteen fourteen: Archduke Franz Ferdinand, heir to Austria-Hungary, visits Sarajevo.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "Sarajevo"
+      ]
     },
     {
       "type": "statement",
@@ -98,7 +104,10 @@
         }
       ],
       "narration": "That morning, a bomb bounces off his car. Stay to the end, the catch comes last.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "bomb"
+      ]
     },
     {
       "type": "timeline",
@@ -124,7 +133,10 @@
         }
       ],
       "narration": "After his speech, he decides to visit the wounded in hospital.",
-      "durationInFrames": 150
+      "durationInFrames": 150,
+      "keywords": [
+        "hospital"
+      ]
     },
     {
       "type": "statement",
@@ -145,7 +157,10 @@
         }
       ],
       "narration": "Nobody tells the driver. He turns into the wrong street and stops.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "wrong street"
+      ]
     },
     {
       "type": "ledger",
@@ -168,7 +183,10 @@
         }
       ],
       "narration": "Standing right there: Gavrilo Princip, nineteen years old, one of the plotters.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "nineteen"
+      ]
     },
     {
       "type": "statement",
@@ -189,7 +207,11 @@
         }
       ],
       "narration": "Two shots. Franz Ferdinand and his wife Sophie both die soon after.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "die"
+      ],
+      "keywordTone": "red"
     },
     {
       "type": "date",
@@ -213,7 +235,11 @@
         }
       ],
       "narration": "One month later, Austria-Hungary declares war on Serbia. Europe slides into world war.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "war"
+      ],
+      "keywordTone": "red"
     },
     {
       "type": "statement",
@@ -234,7 +260,10 @@
         }
       ],
       "narration": "Now imagine the driver takes the right road, and the archduke goes home alive.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "alive"
+      ]
     },
     {
       "type": "list",
@@ -259,7 +288,10 @@
         }
       ],
       "narration": "Perhaps no war in nineteen fourteen. He may even have tried to reform the empire.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "Perhaps"
+      ]
     },
     {
       "type": "statement",
@@ -280,7 +312,10 @@
         }
       ],
       "narration": "But many historians think war might have come anyway. The alliances were already set.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "anyway"
+      ]
     },
     {
       "type": "ledger",
@@ -303,7 +338,10 @@
         }
       ],
       "narration": "The catch: Princip was under twenty, too young to hang. He got twenty years.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "twenty"
+      ]
     },
     {
       "type": "statement",
@@ -324,7 +362,11 @@
         }
       ],
       "narration": "He died of tuberculosis in prison in nineteen eighteen, before the war ended.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "tuberculosis"
+      ],
+      "keywordTone": "red"
     },
     {
       "type": "flash",
@@ -340,7 +382,11 @@
         "Inevitable"
       ],
       "narration": "So was the First World War avoidable, or inevitable?",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "avoidable",
+        "inevitable"
+      ]
     }
   ]
 }

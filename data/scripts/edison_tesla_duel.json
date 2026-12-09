@@ -53,7 +53,10 @@
         }
       ],
       "narration": "Two geniuses fought to light up the world. Who really won?",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "geniuses"
+      ]
     },
     {
       "type": "date",
@@ -77,7 +80,11 @@
         }
       ],
       "narration": "In eighteen eighty-four, young Nikola Tesla starts working for Thomas Edison in New York.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "Tesla",
+        "Edison"
+      ]
     },
     {
       "type": "statement",
@@ -98,7 +105,10 @@
         }
       ],
       "narration": "He quits within a year, over a bonus he says was never paid.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "bonus"
+      ]
     },
     {
       "type": "versus",
@@ -124,7 +134,10 @@
         }
       ],
       "narration": "Round one, patents: Edison, one thousand and ninety-three. Tesla, about one hundred and twelve.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "one thousand and ninety-three"
+      ]
     },
     {
       "type": "statement",
@@ -145,7 +158,10 @@
         }
       ],
       "narration": "Then the war of the currents begins. Stay to the end, the catch comes last.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "war"
+      ]
     },
     {
       "type": "versus",
@@ -171,7 +187,10 @@
         }
       ],
       "narration": "Round two, reach: Edison's direct current, about one mile. Tesla's alternating current, over twenty.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "twenty"
+      ]
     },
     {
       "type": "date",
@@ -195,7 +214,10 @@
         }
       ],
       "narration": "In eighteen ninety-three, Tesla's alternating current lights the Chicago World's Fair.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "World's Fair"
+      ]
     },
     {
       "type": "statement",
@@ -216,7 +238,10 @@
         }
       ],
       "narration": "Then Niagara Falls powers Buffalo with Tesla's system, in eighteen ninety-six.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "Niagara Falls"
+      ]
     },
     {
       "type": "versus",
@@ -242,7 +267,10 @@
         }
       ],
       "narration": "Round three, a long life: Edison lives to eighty-four, Tesla to eighty-six.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "eighty-six"
+      ]
     },
     {
       "type": "statement",
@@ -263,7 +291,10 @@
         }
       ],
       "narration": "Edison dies rich in nineteen thirty-one. Tesla dies in debt, alone, in a hotel room.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "debt"
+      ]
     },
     {
       "type": "date",
@@ -287,7 +318,10 @@
         }
       ],
       "narration": "The catch: in nineteen seventeen, Tesla accepted the Edison Medal, named after his rival.",
-      "durationInFrames": 120
+      "durationInFrames": 120,
+      "keywords": [
+        "Edison Medal"
+      ]
     },
     {
       "type": "flash",
