@@ -313,6 +313,7 @@ class MotionSceneModel(BaseModel):
     callout: Optional[str] = Field(default=None, description="Set by the pipeline from the narration, never by the model: a short marginal note (a figure or a name) that pops up mid-scene")
     calloutCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model")
     accentCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the accent phrase")
+    branch: Optional[Literal["real", "whatif"]] = Field(default=None, description="What-if videos only: \"real\" for a scene of real, documented history, \"whatif\" for a scene of the counterfactual (the real ones are drawn drained of colour, the counterfactual glows gold). Leave the hook and the outro empty")
     cameo: Optional[CameoModel] = Field(default=None, description="THE CHRONICLER, the channel's mascot, pops up in a corner medallion during this scene. At most TWO scenes after the first (it opens every video by itself): the most shocking figure, the twist, or a disputed claim")
     keywords: Optional[List[str]] = Field(default=None, description="1-2 KEY WORDS of this scene's narration, copied exactly as spoken (a figure said in words, a name, the twist word): the captions light only these up. Never filler words")
     keywordTone: Optional[Literal["gold", "red"]] = Field(default=None, description="The colour of the key words: gold (default) or red for loss, death, danger or betrayal")
@@ -345,6 +346,7 @@ class MotionProject(BaseModel):
 
     def to_props(self) -> dict:
         """The JSON the MotionGraphic composition receives as inputProps."""
+        infer_branches(self)  # a what-if script without branch marks still gets its grey history and gold counterfactual
         return {
             "title": self.screen_title,
             **({"series": self.series_label} if self.series_label else {}),
@@ -485,7 +487,8 @@ FORMAT = HISTORY LIES. A theme (Vikings, medieval life, ancient Rome, pirates, t
 FORMAT = WHAT IF. ONE counterfactual built on a real, documented hinge of history, told as clearly hypothetical ("What if the Armada had reached London?").
 Structure: (1) cold open: scene 1's narration STARTS with "What if" and states the hinge; (2) a `date` scene with the REAL event and its real date (kicker = place); (3) a `statement` or `list` for how close it really came (documented);
 (4) the fork in one `statement` (accent on the change); (5) three plausible consequences, each in its own scene (statement, map, ledger or timeline), each hedged with words like "historians think", "it is likely", "might"; never state a consequence as a fact;
-(6) what actually happened instead, with a real figure or date; (7) the outro vote between two outcomes ("Better world or worse?"). Keep the hypothetical clearly separate from the history, and always say what is speculation.""",
+(6) what actually happened instead, with a real figure or date; (7) the outro vote between two outcomes ("Better world or worse?"). Keep the hypothetical clearly separate from the history, and always say what is speculation.
+Mark every scene between the hook and the outro with `branch`: "real" for documented history (the real event, how close it came, what actually happened), "whatif" for the counterfactual (the fork and the consequences): the screen drains the real ones of colour and gilds the counterfactual.""",
     "duel": FORMAT_COMMON + """
 FORMAT = HISTORY DUEL. Two real contenders (two armies, empires, leaders, cities, fleets, inventions, dynasties) compared over 3 to 5 ROUNDS.
 - Each round is ONE `versus` scene about ONE measurable thing (soldiers, ships, territory in thousand square miles, population in millions, years in power, treasure): `left` and `right` are the SAME two names in every versus scene (max 16 characters),
@@ -576,6 +579,20 @@ def clean_cameo(s: "MotionSceneModel") -> None:
         c.at = None
 
 
+_HEDGES = re.compile(r"\b(might|would|could|may|perhaps|maybe|imagine|likely|probably|possibly|if)\b", re.I)
+
+
+def infer_branches(p: "MotionProject") -> None:
+    """A what-if script without `branch` marks (older or hand-written ones): a scene whose narration hedges (might, would, perhaps, imagine...) is the counterfactual,
+    the others are real history; the hook, flashes and the outro stay unmarked."""
+    if p.format != "whatif" or any(s.branch for s in p.scenes):
+        return
+    for i, s in enumerate(p.scenes):
+        if i == 0 or s.type in ("outro", "flash"):
+            continue
+        s.branch = "whatif" if _HEDGES.search(s.narration or "") else "real"
+
+
 def limit_cameos(p: "MotionProject", most: int = 2) -> None:
     """THE CHRONICLER opens every video by itself; besides the first scene, at most `most` scenes keep theirs (the first ones)."""
     kept = 0
@@ -592,6 +609,7 @@ def _repair(p: MotionProject) -> None:
     from services.gazetteer import fix_map_places
     fix_map_places(p)  # places the gazetteer knows go to their real position
     limit_cameos(p)
+    infer_branches(p)
     for s in p.scenes:
         s.durationInFrames = max(60, min(150, int(s.durationInFrames)))
         if s.items:

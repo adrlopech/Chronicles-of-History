@@ -6,6 +6,9 @@ import { useLook } from './looks';
 import { Seal as BrandSeal } from '../brand/Brand';
 import { Chart, CompassRose, atlasStyle, fitView, parsePlaces, placeLabels, project, smoothRoute } from './geo/atlas';
 import { CAMEO_BAND, CameoCtx } from './Cameo';
+import { FormatCtx, RoundsCtx, SceneIndexCtx, SIDE_A, SIDE_B } from './series/context';
+import { DECIDE_AT, DuelSplit, Hit } from './series/Duel';
+import { statIcon } from './series/DaySun';
 import { CAPTION_SPACE, CHANNEL, FPS, HEIGHT, MotionScene, SAFE_BOTTOM, SAFE_RIGHT, SAFE_TOP } from './types';
 
 /** Content area: below the platform's top bar, above the caption strip and the platform's bottom bar. */
@@ -259,6 +262,7 @@ export const Ledger: React.FC<{ scene: MotionScene }> = ({ scene }) => {
       <AbsoluteFill style={{ opacity: 0.42 * rules, backgroundImage: `repeating-linear-gradient(180deg, transparent 0, transparent 70px, ${look.muted} 70px, ${look.muted} 72px)`, backgroundPosition: `0 ${CONTENT_TOP}px`, WebkitMaskImage: `linear-gradient(180deg, transparent ${CONTENT_TOP - 20}px, #000 ${CONTENT_TOP}px, #000 ${HEIGHT - SAFE_BOTTOM - CAPTION_SPACE}px, transparent ${HEIGHT - SAFE_BOTTOM - CAPTION_SPACE + 20}px)` }} />
       <div style={{ position: 'absolute', left: 120, top: CONTENT_TOP, height: CONTENT_H, width: 3, background: look.accent, opacity: 0.45 * rules }} />
       <Page gap={14}>
+        {useContext(FormatCtx) === 'dayinlife' && <Engraving name={statIcon(scene.unit)} size={useContext(ArtCtx) ? 96 : 150} color={look.ink} accent={look.accent2} at={0} len={20} />}
         <InkWords text={scene.text} size={fit(scene.text, 70, W, 2, 0.74, 34)} color={look.accent2 === look.accent ? look.ink : look.ink} font={look.date} weight={600} caps ls={4} delay={2} lh={1.15} />
         <div style={{ fontFamily: look.date, fontWeight: look.weight, fontSize: size, lineHeight: 1.05, fontVariantNumeric: 'tabular-nums', opacity: interpolate(frame, [4, 12], [0, 1], clamp), ...(useContext(ArtCtx) ? foilText : { color: look.ink }) }}>{shown}</div>
         <Underline width={Math.min(W, shown.length * size * 0.6 + 40)} at={44} len={14} color={look.accent} thick={6} double />
@@ -278,15 +282,18 @@ export const Versus: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const winner = scene.winner ?? (lv === rv ? 'none' : lv > rv ? 'left' : 'right');
   const max = Math.max(lv, rv, 1);
   const MAXH = 400;
+  const duel = useContext(FormatCtx) === 'duel';
+  const round = useContext(RoundsCtx).get(useContext(SceneIndexCtx));
   const grow = interpolate(frame, [10, 46], [0, 1], { ...clamp, easing: EASE_OUT });
   const side = (name: string, v: number, win: boolean, key: string) => {
     const h = Math.max(70, (v / max) * MAXH * grow);
-    const col = win || winner === 'none' ? look.accent : look.muted;
+    const col = duel ? (key === 'l' ? SIDE_A : SIDE_B).fill : win || winner === 'none' ? look.accent : look.muted;
+    const dim = duel && !win && winner !== 'none' ? interpolate(frame, [DECIDE_AT - 4, DECIDE_AT + 8], [1, 0.5], clamp) : 1;
     const nSize = fit(name, 58, 390, 2, look.k, 30);
     return (
-      <div key={key} style={{ width: 400, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: MAXH + 380 }}>
+      <div key={key} style={{ width: 400, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: MAXH + 380, opacity: dim }}>
         {win && <div style={{ opacity: interpolate(frame, [44, 56], [0, 1], clamp), marginBottom: 4 }}><Engraving name="crown" size={86} color={look.ink} accent={look.accent2} at={42} len={22} /></div>}
-        <div style={{ fontFamily: look.date, fontWeight: 600, fontSize: fit(Math.round(v).toLocaleString('en-US'), 100, 420, 1, 0.64, 50), color: win ? look.accent : look.ink, marginBottom: 8, fontVariantNumeric: 'tabular-nums' }}>{Math.round(v * grow).toLocaleString('en-US')}</div>
+        <div style={{ position: 'relative', zIndex: 0, fontFamily: look.date, fontWeight: 600, fontSize: fit(Math.round(v).toLocaleString('en-US'), 100, 420, 1, 0.64, 50), color: duel ? (key === 'l' ? SIDE_A : SIDE_B).lit : win ? look.accent : look.ink, marginBottom: 8, fontVariantNumeric: 'tabular-nums', transform: duel && win ? `scale(${1 + 0.18 * Math.max(0, 1 - Math.abs(frame - DECIDE_AT + 2) / 8)})` : undefined }}>{duel && win && <Hit frame={frame} at={DECIDE_AT - 4} color={(key === 'l' ? SIDE_A : SIDE_B).lit} />}{Math.round(v * grow).toLocaleString('en-US')}</div>
         <svg width={250} height={h} viewBox={`0 0 250 ${h}`} style={{ display: 'block', overflow: 'visible', filter: `${BOIL} drop-shadow(0 10px 14px rgba(0,0,0,0.35))` }}>
           <path d={`M0 0 H250 V${h} L125 ${Math.max(0, h - 46)} L0 ${h} Z`} fill={col} />
           <path d={`M14 0 V${Math.max(0, h - 56)} M236 0 V${Math.max(0, h - 56)}`} stroke={look.paper} strokeOpacity={0.55} strokeWidth={3} fill="none" />
@@ -296,13 +303,17 @@ export const Versus: React.FC<{ scene: MotionScene }> = ({ scene }) => {
     );
   };
   return (
+    <>
+    {duel && <DuelSplit frame={frame} />}
     <Page gap={24} card>
+      {duel && round && <div style={{ fontFamily: look.head, fontWeight: 800, fontSize: 28, letterSpacing: 6, color: look.accent2, opacity: interpolate(frame, [0, 8], [0, 1], clamp) }}>ROUND {round}</div>}
       <InkWords text={scene.text} size={fit(scene.text, 70, W, 2, look.k, 40)} color={look.ink} font={look.head} weight={look.weight} caps={look.caps} delay={2} />
       <div style={{ display: 'flex', width: W, justifyContent: 'space-between' }}>
         {side(scene.left ?? 'Left', lv, winner === 'left', 'l')}
         {side(scene.right ?? 'Right', rv, winner === 'right', 'r')}
       </div>
     </Page>
+    </>
   );
 };
 

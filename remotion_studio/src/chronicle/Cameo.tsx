@@ -11,7 +11,7 @@ import { CameoMood, SAFE_LEFT, SAFE_RIGHT, SAFE_TOP, WIDTH } from './types';
  *  tilts its head with a floating "?" when in doubt, leans in and raises the quill when pointing. Its pencil line boils 7.5 times a second.
  *  A scene that has a cameo moves its panels down and its callout under the medallion (CameoCtx), so nothing collides. */
 export const CAMEO_SIZE = 260;
-export const CAMEO_TOP = SAFE_TOP + 14;
+export const CAMEO_TOP = SAFE_TOP + 64; // under the series bars at the top (the day's sun bar, the duel's score, the what-if badge)
 /** The band the medallion takes at the top of a scene: a panel scene with a cameo starts its content below it. */
 export const CAMEO_BAND = CAMEO_SIZE + 30;
 /** True while the scene being drawn has a CHRONICLER cameo. */

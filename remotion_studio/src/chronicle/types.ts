@@ -30,6 +30,7 @@ export interface MotionScene {
   cursor?: string; // ignored
   transition?: string; // ignored (entrances are picked per scene)
   narration?: string; // spoken line (used by the pipeline for the voice; not drawn)
+  branch?: 'real' | 'whatif'; // what-if videos: is this scene real history or the counterfactual (the real one is drained of colour, the counterfactual glows gold)
   cameo?: Cameo; // THE CHRONICLER pops up during this scene (the first scene gets one by itself)
   keywords?: string[]; // 1-2 words of the narration the captions light up (as spoken); without them the caption lights each word as it is said
   keywordTone?: 'gold' | 'red'; // the key words' colour: gold, or brick red for loss, death, danger

@@ -3,6 +3,10 @@ import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from 're
 import { Captions, chunkCaptions, fallbackCaptions, keyMarks } from './captions';
 import { BOIL, BoilDefs, Corners, clamp, EASE_OUT, InkWords, fit } from './ink';
 import { EmphCtx } from './emphasis';
+import { FormatCtx, RoundsCtx, SceneIndexCtx } from './series/context';
+import { DaySunBar, DayTint } from './series/DaySun';
+import { DuelScore, duelRounds } from './series/Duel';
+import { BranchBadge, WhatIfFork, WhatIfGlow, branchFilter } from './series/WhatIf';
 import { Look, LookCtx, lookFor, modernLook, themedLook, useLook } from './looks';
 import { ModernBackdrop } from './paper';
 import { ArtFilm, FilmShot, buildFilm } from './art/Stage';
@@ -35,6 +39,7 @@ const SceneShell: React.FC<{ scene: MotionScene; index: number; last: boolean; c
   const kind = index === 0 ? 'fade' : ENTRANCES[(index * 7 + scene.type.length) % ENTRANCES.length];
   const style: React.CSSProperties = !last && pout > 0 ? { opacity: 1 - pout, transform: `translateY(${-pout * 24}px)` } : index === 0 ? {} : enter(kind, pin);
   return (
+    <SceneIndexCtx.Provider value={index}>
     <FirstCtx.Provider value={index === 0}>
     <CameoCtx.Provider value={index === 0 || !!scene.cameo}>
     <ArtCtx.Provider value={!!scene.art?.length}>
@@ -45,6 +50,7 @@ const SceneShell: React.FC<{ scene: MotionScene; index: number; last: boolean; c
     </ArtCtx.Provider>
     </CameoCtx.Provider>
     </FirstCtx.Provider>
+    </SceneIndexCtx.Provider>
   );
 };
 
@@ -67,6 +73,7 @@ const Rail: React.FC<{ starts: number[]; scenes: MotionScene[]; total: number }>
     </div>
   );
 };
+const ForkAt: React.FC<{ dur: number }> = ({ dur }) => <WhatIfFork frame={useCurrentFrame()} dur={dur} />;
 const EraCtx = React.createContext<Look>(lookFor(undefined));
 
 /** The last frames fade into the video's own first frame (the same picture, the same headline), so when the Short loops the cut back to the start is invisible.
@@ -93,7 +100,7 @@ const LoopTease: React.FC<{ scene: MotionScene; opening?: FilmShot; era: Look }>
   );
 };
 
-export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, look: lookName, theme, captions }) => {
+export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, look: lookName, theme, captions, format }) => {
   if (!scenes?.length) throw new Error('MotionGraphic needs at least one scene');
   const frame = useCurrentFrame();
   const era = themedLook(lookName, theme);
@@ -120,6 +127,19 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
   }), [scenes, starts, marks, total]);
   const beats = useMemo(() => [...marks.keys.entries()].map(([f, tone]) => ({ f, tone })).sort((a, b) => a.f - b.f), [marks]);
   const film = useMemo(() => buildFilm(scenes, starts, chunks.map((c) => c.s)), [scenes, starts, chunks]);
+  // the series mechanics (series/): a duel's rounds and score, a what-if's branches, a day's clock
+  const rounds = useMemo(() => { const m = new Map<number, number>(); let n = 0; scenes.forEach((s, i) => { if (s.type === 'versus') m.set(i, ++n); }); return m; }, [scenes]);
+  const duel = useMemo(() => duelRounds(scenes, starts), [scenes, starts]);
+  const firstVersus = scenes.findIndex((s) => s.type === 'versus');
+  const cur = Math.max(0, starts.findIndex((s, i) => frame >= s && frame < s + scenes[i].durationInFrames));
+  const branchK = (() => {
+    if (format !== 'whatif') return null;
+    const val = (i: number) => (scenes[i]?.branch === 'whatif' ? 1 : scenes[i]?.branch === 'real' ? 0 : null);
+    const now = val(cur), before = cur > 0 ? val(cur - 1) : null, u = (frame - starts[cur]) / 12;
+    if (now === null) return null;
+    return before !== null && u < 1 ? before + (now - before) * u : now;
+  })();
+  const firstWhatIf = format === 'whatif' ? scenes.findIndex((s, i) => s.branch === 'whatif' && i > 0) : -1;
   const flash = (() => {
     for (let i = 0; i < scenes.length; i++) if (frame >= starts[i] && frame < starts[i] + scenes[i].durationInFrames) return scenes[i].type === 'flash';
     return false;
@@ -131,7 +151,10 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
         <AbsoluteFill style={{ width: WIDTH, height: HEIGHT }} data-title={title}>
           <BoilDefs frame={frame} />
           <ModernBackdrop look={look} frame={frame} />
-          <ArtFilm film={film} look={era} />
+          <AbsoluteFill style={{ filter: branchFilter(branchK) }}><ArtFilm film={film} look={era} /></AbsoluteFill>
+          {format === 'dayinlife' && <DayTint progress={frame / Math.max(1, total)} />}
+          {branchK !== null && <WhatIfGlow k={branchK} />}
+          <FormatCtx.Provider value={format}><RoundsCtx.Provider value={rounds}>
           {scenes.map((scene, i) => {
             const C = sceneFor(scene.type);
             const last = i === scenes.length - 1;
@@ -141,6 +164,11 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, title, loo
               </Sequence>
             );
           })}
+          </RoundsCtx.Provider></FormatCtx.Provider>
+          {format === 'dayinlife' && <DaySunBar progress={frame / Math.max(1, total)} frame={frame} />}
+          {format === 'duel' && firstVersus >= 0 && <DuelScore frame={frame} rounds={duel} left={scenes[firstVersus].left ?? 'Left'} right={scenes[firstVersus].right ?? 'Right'} from={starts[firstVersus]} />}
+          {branchK !== null && <BranchBadge k={branchK} frame={frame - starts[cur]} />}
+          {firstWhatIf > 0 && <Sequence from={starts[firstWhatIf]} durationInFrames={48} layout="none"><ForkAt dur={48} /></Sequence>}
           <Sequence from={Math.max(0, total - TEASE)} durationInFrames={TEASE} layout="none"><LoopTease scene={scenes[0]} opening={film[0]?.start === 0 ? film[0] : undefined} era={era} /></Sequence>
           {!flash && <Rail starts={starts} scenes={scenes} total={total} />}
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', filter: BOIL }}><Corners color={look.accent2} size={64} inset={26} weight={5} /></div>
