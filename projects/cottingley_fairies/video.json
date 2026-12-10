@@ -1,0 +1,514 @@
+{
+ "name": "cottingley_fairies",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.19
+ },
+ "caption_fix": "Francis=Frances,hat pins=hatpins",
+ "music": [
+  {
+   "track": "music_spirit_in_the_woods/spirit_in_the_woods.mp3",
+   "from": 0,
+   "to": 944
+  },
+  {
+   "track": "music_classical_vibes_3/classical_vibes_3.mp3",
+   "from": 944,
+   "to": 1153
+  },
+  {
+   "track": "music_piano_reflections/piano_reflections.mp3",
+   "from": 1153,
+   "to": 1257
+  },
+  {
+   "track": "music_classical_vibes_3/classical_vibes_3.mp3",
+   "from": 1257,
+   "to": 1592,
+   "offset_s": 12
+  },
+  {
+   "track": "music_spirit_in_the_woods/spirit_in_the_woods.mp3",
+   "from": 1592,
+   "offset_s": 40
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "morning_birds_singing",
+   "from": 0,
+   "to": 944,
+   "db": -32
+  },
+  {
+   "sfx": "river_water_flowing",
+   "from": 0,
+   "to": 944,
+   "db": -34
+  },
+  {
+   "sfx": "campfire_crackles",
+   "from": 944,
+   "to": 1592,
+   "db": -32
+  },
+  {
+   "sfx": "morning_birds_singing",
+   "from": 1592,
+   "db": -34
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "fast_whoosh",
+   0
+  ],
+  [
+   26,
+   "magic_sparkle_whoosh",
+   -6
+  ],
+  [
+   42,
+   "air_woosh",
+   -2
+  ],
+  [
+   103,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   110,
+   "click",
+   0
+  ],
+  [
+   139,
+   "magic_sparkle_whoosh",
+   -2
+  ],
+  [
+   150,
+   "fairy_magic_sparkle",
+   -4
+  ],
+  [
+   185,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   209,
+   "big_paper_page_turn",
+   -2
+  ],
+  [
+   229,
+   "cartoon_gasp",
+   -4
+  ],
+  [
+   281,
+   "air_woosh",
+   -2
+  ],
+  [
+   315,
+   "bubble_pop",
+   0
+  ],
+  [
+   341,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   381,
+   "boing",
+   -4
+  ],
+  [
+   419,
+   "funny_cartoon_splash",
+   -2
+  ],
+  [
+   439,
+   "cartoon_run",
+   -6
+  ],
+  [
+   466,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   517,
+   "air_woosh",
+   -2
+  ],
+  [
+   560,
+   "magic_sparkle_whoosh",
+   -6
+  ],
+  [
+   599,
+   "cartoon_laugh_voice",
+   -8
+  ],
+  [
+   635,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   647,
+   "paper_slide",
+   -4
+  ],
+  [
+   695,
+   "vintage_camera_shutter",
+   0
+  ],
+  [
+   700,
+   "camera_long_shutter",
+   -2
+  ],
+  [
+   755,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   762,
+   "bubble_pop",
+   0
+  ],
+  [
+   770,
+   "bubble_pop",
+   -2
+  ],
+  [
+   786,
+   "chime",
+   0
+  ],
+  [
+   805,
+   "magic_sparkle_whoosh",
+   -4
+  ],
+  [
+   856,
+   "air_woosh",
+   -2
+  ],
+  [
+   877,
+   "funny_fail_low_tone",
+   -6
+  ],
+  [
+   899,
+   "paper_slide",
+   -2
+  ],
+  [
+   904,
+   "quick_saber_cut",
+   -2
+  ],
+  [
+   944,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   997,
+   "air_woosh",
+   -2
+  ],
+  [
+   1031,
+   "chime",
+   -2
+  ],
+  [
+   1054,
+   "cartoon_gasp",
+   -2
+  ],
+  [
+   1101,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1153,
+   "ghostly_whoosh_passing",
+   -4
+  ],
+  [
+   1214,
+   "magic_sparkle_whoosh",
+   -4
+  ],
+  [
+   1257,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1313,
+   "big_paper_page_turn",
+   0
+  ],
+  [
+   1343,
+   "crowd_talk",
+   -6
+  ],
+  [
+   1360,
+   "reporters_crowd_and_camera_flashes",
+   -6
+  ],
+  [
+   1381,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1412,
+   "air_woosh",
+   -2
+  ],
+  [
+   1427,
+   "writing_scribble_on_paper",
+   -6
+  ],
+  [
+   1463,
+   "cartoon_gasp",
+   -4
+  ],
+  [
+   1515,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1520,
+   "vintage_camera_shutter",
+   -2
+  ],
+  [
+   1530,
+   "vintage_camera_shutter",
+   -4
+  ],
+  [
+   1540,
+   "vintage_camera_shutter",
+   -4
+  ],
+  [
+   1550,
+   "vintage_camera_shutter",
+   -4
+  ],
+  [
+   1560,
+   "vintage_camera_shutter",
+   -4
+  ],
+  [
+   1592,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   1643,
+   "air_woosh",
+   -2
+  ],
+  [
+   1678,
+   "message_pop_alert",
+   -2
+  ],
+  [
+   1709,
+   "message_pop_alert",
+   -2
+  ],
+  [
+   1750,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1768,
+   "chime",
+   -2
+  ],
+  [
+   1804,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1812,
+   "long_pop",
+   0
+  ],
+  [
+   1853,
+   "cartoon_gasp",
+   0
+  ],
+  [
+   1880,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1898,
+   "big_paper_page_turn",
+   -2
+  ],
+  [
+   1943,
+   "air_woosh",
+   -2
+  ],
+  [
+   1959,
+   "quick_saber_cut",
+   0
+  ],
+  [
+   1982,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1999,
+   "click",
+   0
+  ],
+  [
+   2036,
+   "air_woosh",
+   -2
+  ],
+  [
+   2069,
+   "bubble_pop",
+   0
+  ],
+  [
+   2105,
+   "chime",
+   -4
+  ],
+  [
+   2136,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   2171,
+   "air_woosh",
+   -2
+  ],
+  [
+   2206,
+   "ghostly_whoosh_passing",
+   -6
+  ],
+  [
+   2216,
+   "boing",
+   -6
+  ],
+  [
+   2264,
+   "magic_sparkle_whoosh",
+   -2
+  ],
+  [
+   2284,
+   "achievement_bell",
+   0
+  ]
+ ],
+ "cover": {
+  "bg": 93,
+  "theme": "#3fbf6a",
+  "top": "TWO GIRLS PHOTOGRAPHED",
+  "big": "FAIRIES",
+  "sub": "SHERLOCK'S CREATOR BELIEVED THEM",
+  "badge": "1917",
+  "chars": [
+   {
+    "type": "fairy",
+    "x": -440,
+    "y": -800,
+    "s": 0.7,
+    "dress": "#f2d06a"
+   },
+   {
+    "type": "fairy",
+    "x": 440,
+    "y": -880,
+    "s": 0.65,
+    "dress": "#a8d8f0"
+   },
+   {
+    "type": "rick",
+    "cast": {
+     "kid": true,
+     "outfit": "dress",
+     "top": "#f4a6c8",
+     "hairStyle": "pigtails",
+     "hair": "#8a5a32"
+    },
+    "opts": {
+     "expr": "beam",
+     "R": "up",
+     "L": "up",
+     "look": 0.2
+    },
+    "s": 2.4
+   },
+   {
+    "type": "fairy",
+    "x": 300,
+    "y": -1330,
+    "s": 0.55,
+    "dress": "#c8a8f0"
+   }
+  ],
+  "video": "cottingley_fairies_v2",
+  "hero_w": 1150,
+  "hero_h": 1350,
+  "badge_left": true,
+  "badge_y": 0.33,
+  "box": [
+   0,
+   0,
+   1,
+   0.72
+  ]
+ }
+}

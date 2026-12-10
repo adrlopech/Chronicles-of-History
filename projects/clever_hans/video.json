@@ -1,0 +1,550 @@
+{
+ "name": "clever_hans",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.25
+ },
+ "caption_fix": "Austin=Osten,Oscar Fungst=Oskar Pfungst,school teacher=schoolteacher",
+ "music": [
+  {
+   "track": "music_fun_and_games/fun_and_games.mp3",
+   "from": 0,
+   "to": 1501
+  },
+  {
+   "track": "music_tapis/tapis.mp3",
+   "from": 1501,
+   "to": 1938
+  },
+  {
+   "track": "music_fun_and_games/fun_and_games.mp3",
+   "from": 1938,
+   "offset_s": 60
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "crowd_talk",
+   "from": 0,
+   "to": 1027
+  },
+  {
+   "sfx": "forest_birds_ambience",
+   "from": 1027,
+   "to": 1501,
+   "db": -32
+  },
+  {
+   "sfx": "deep_cinematic_wind_hum",
+   "from": 1501,
+   "to": 1874,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "fast_whoosh",
+   0
+  ],
+  [
+   36,
+   "air_woosh",
+   -2
+  ],
+  [
+   40,
+   "horse_stallion_snore",
+   -6
+  ],
+  [
+   60,
+   "bubble_pop",
+   0
+  ],
+  [
+   100,
+   "wood_hit",
+   -2
+  ],
+  [
+   109,
+   "wood_hit",
+   -4
+  ],
+  [
+   118,
+   "wood_hit",
+   -2
+  ],
+  [
+   131,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   140,
+   "wood_hit",
+   -4
+  ],
+  [
+   163,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   187,
+   "cartoon_gasp",
+   -2
+  ],
+  [
+   213,
+   "boing",
+   -4
+  ],
+  [
+   241,
+   "air_woosh",
+   -2
+  ],
+  [
+   296,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   320,
+   "bubble",
+   0
+  ],
+  [
+   341,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   381,
+   "crowd_talk",
+   -6
+  ],
+  [
+   414,
+   "chime",
+   0
+  ],
+  [
+   445,
+   "wood_hit",
+   0
+  ],
+  [
+   451,
+   "wood_hit",
+   0
+  ],
+  [
+   457,
+   "wood_hit",
+   0
+  ],
+  [
+   461,
+   "wood_hit",
+   0
+  ],
+  [
+   469,
+   "wood_hit",
+   0
+  ],
+  [
+   476,
+   "winning_chimes",
+   -2
+  ],
+  [
+   483,
+   "air_woosh",
+   -2
+  ],
+  [
+   495,
+   "bubble_pop",
+   0
+  ],
+  [
+   530,
+   "bell_tick_tock_timer",
+   -6
+  ],
+  [
+   566,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   573,
+   "writing_scribble_on_paper",
+   -2
+  ],
+  [
+   613,
+   "cheering_crowd_loud_whistle",
+   -4
+  ],
+  [
+   640,
+   "crowd_laugh",
+   -4
+  ],
+  [
+   672,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   690,
+   "big_paper_page_turn",
+   0
+  ],
+  [
+   734,
+   "air_woosh",
+   -2
+  ],
+  [
+   750,
+   "cartoon_run",
+   -4
+  ],
+  [
+   791,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   821,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   844,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   866,
+   "paper_quick_movement",
+   -2
+  ],
+  [
+   893,
+   "cartoon_failure_piano",
+   -4
+  ],
+  [
+   923,
+   "air_woosh",
+   -2
+  ],
+  [
+   964,
+   "long_pop",
+   0
+  ],
+  [
+   984,
+   "metal_hammer_hit",
+   -4
+  ],
+  [
+   1027,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   1063,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1111,
+   "paper_slide",
+   -2
+  ],
+  [
+   1112,
+   "bubble_pop",
+   0
+  ],
+  [
+   1161,
+   "air_woosh",
+   -2
+  ],
+  [
+   1216,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1240,
+   "power_up",
+   -6
+  ],
+  [
+   1293,
+   "winning_chimes",
+   0
+  ],
+  [
+   1336,
+   "air_woosh",
+   -2
+  ],
+  [
+   1363,
+   "funny_fail_low_tone",
+   -2
+  ],
+  [
+   1388,
+   "female_shocked_gasp",
+   -4
+  ],
+  [
+   1441,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1501,
+   "ghostly_whoosh_passing",
+   -6
+  ],
+  [
+   1556,
+   "magic_sparkle_whoosh",
+   -6
+  ],
+  [
+   1601,
+   "air_woosh",
+   -4
+  ],
+  [
+   1636,
+   "wood_hit",
+   -4
+  ],
+  [
+   1646,
+   "wood_hit",
+   -4
+  ],
+  [
+   1656,
+   "wood_hit",
+   -4
+  ],
+  [
+   1666,
+   "wood_hit",
+   -4
+  ],
+  [
+   1691,
+   "air_woosh",
+   -4
+  ],
+  [
+   1724,
+   "chair_seat_wood_squeak",
+   -4
+  ],
+  [
+   1751,
+   "pop_whoosh",
+   -4
+  ],
+  [
+   1814,
+   "bubble",
+   0
+  ],
+  [
+   1841,
+   "air_woosh",
+   -4
+  ],
+  [
+   1874,
+   "wood_hit",
+   -2
+  ],
+  [
+   1884,
+   "wood_hit",
+   -2
+  ],
+  [
+   1894,
+   "wood_hit",
+   -2
+  ],
+  [
+   1914,
+   "chime",
+   0
+  ],
+  [
+   1938,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1955,
+   "boing",
+   -4
+  ],
+  [
+   1981,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   2017,
+   "air_woosh",
+   -2
+  ],
+  [
+   2045,
+   "crowd_laugh",
+   -6
+  ],
+  [
+   2073,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   2093,
+   "happy_bell_alert",
+   -2
+  ],
+  [
+   2114,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   2135,
+   "happy_bell_alert",
+   -2
+  ],
+  [
+   2156,
+   "bubble_pop",
+   0
+  ],
+  [
+   2177,
+   "air_woosh",
+   -2
+  ],
+  [
+   2177,
+   "horse_stallion_snore",
+   -6
+  ],
+  [
+   2189,
+   "achievement_bell",
+   0
+  ],
+  [
+   2214,
+   "medium_size_crowd_applause",
+   -6
+  ],
+  [
+   2240,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   2290,
+   "click",
+   0
+  ],
+  [
+   2296,
+   "typing_on_a_laptop_keyboard",
+   -6
+  ],
+  [
+   2308,
+   "electric_pop",
+   -2
+  ],
+  [
+   2336,
+   "heavy_sliding_door",
+   -4
+  ],
+  [
+   2390,
+   "wood_hit",
+   -4
+  ],
+  [
+   2401,
+   "wood_hit",
+   -4
+  ],
+  [
+   2412,
+   "wood_hit",
+   -4
+  ],
+  [
+   2420,
+   "chime",
+   0
+  ]
+ ],
+ "cover": {
+  "bg": 1265,
+  "theme": "#2f9be0",
+  "top": "THE GENIUS",
+  "big": "HORSE?",
+  "sub": "BERLIN'S EXPERTS WERE FOOLED",
+  "badge": "1904",
+  "chars": [
+   {
+    "type": "horse",
+    "opts": {
+     "expr": "proud",
+     "rosette": true,
+     "nod": 0.2
+    },
+    "s": 1.6,
+    "x": -40
+   }
+  ],
+  "video": "clever_hans",
+  "crop": 0.62,
+  "box": [
+   0.28,
+   0,
+   1,
+   0.6
+  ],
+  "hero_w": 1150,
+  "hero_h": 1300,
+  "hero_x": -90,
+  "badge_left": true
+ }
+}

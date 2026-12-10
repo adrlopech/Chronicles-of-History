@@ -1,58 +1,34 @@
-# Secrets (this project's own; never copied from Silicon Verdict)
+# Secrets
 .env
 client_secrets.json
 client_secret.json
 token.json
+data/token.json
+data/tiktok_token.json
 tokens/
-data/*token*.json
-data/token_backups/
-.claude/settings.local.json
-
-# Python
-__pycache__/
-*.py[cod]
-.venv
-.venv/
-venv/
-.pytest_cache/
-.ruff_cache/
-
-# Renders, audio and images are generated: only the ones listed below are kept
-temp/
-output/
-*.mp4
-*.mp3
-*.png
-*.jpg
-!assets/audio/*.mp3
-!assets/brand/*.png
-logs/
-*.log
-.DS_Store
-
-# Remotion
-remotion_studio/build
-remotion_studio/node_modules
-remotion_studio/public/
-.remotion/
-
-# Local state: the history and story bank, LLM cooldowns, batch manifests, analytics, notes
+# Local state
 data/history.db
-data/history.db.bak-*
-data/gemini_state.json
+.venv/
+node_modules/
+__pycache__/
+# Renders and audio
+frames/
+stills/
+out/
+demo/
+Rendered/
+*.wav
+*.mp3
+*.mp4
+blender/scene.py
+# Study material from other channels: never published
+reference/
+# Per-video working files (logs, previews, renders of characters)
+projects/*/work/*
+!projects/*/work/words.json
+output/
+data/tiktok_token.json
 data/batches/
-data/early_stats.json
-data/analytics_report.json
-notes/
-scratch_gen/
-
-# Reference clips of the ElevenLabs voices for the local backup voice (regenerate: scripts/make_voice_refs.py)
-assets/voice_refs/*.mp3
-
-# Web portal (docs/): the images it serves are kept
-!docs/*.png
-!docs/assets/brand/*.png
-!docs/assets/brand/*.zip
-!docs/assets/covers/*.jpg
-!docs/assets/recent/*.jpg
-!docs/assets/themes/*.jpg
+*.log
+characters/sheets/faces_vs_ricks.jpg
+.claude/settings.local.json

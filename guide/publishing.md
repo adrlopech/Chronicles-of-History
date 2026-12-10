@@ -1,3 +1,5 @@
+> Chronicles V2: uploads go through `scripts/upload.py`; the batch (`genera`) and `retry_youtube_uploads.py` of the old project are gone.
+
 # Publishing
 
 Official channels: YouTube [@chroniclesofhistorytv](https://www.youtube.com/@chroniclesofhistorytv) (channel id `UCgD3S0sVUW-HWYm9b8PiRRA`) and TikTok [@chroniclesofhistorytv](https://www.tiktok.com/@chroniclesofhistorytv).
@@ -8,15 +10,15 @@ Official channels: YouTube [@chroniclesofhistorytv](https://www.youtube.com/@chr
 `services/youtube.py` uploads with a resumable chunked upload (retries with backoff) and sets the category (27, Education), `#Shorts` in title or description, `selfDeclaredMadeForKids: false`, and optionally a scheduled time.
 
 ```bash
-.venv/bin/python scripts/upload_existing.py "<video.mp4>"                       # public now
-.venv/bin/python scripts/upload_existing.py "<video.mp4>" --privacy private --publish-at 2026-11-17T13:00:00Z
+.venv\Scripts\python scripts\upload.py <video.mp4> <meta.json>                       # public now
+.venv\Scripts\python scripts\upload.py <video.mp4> <meta.json> --publish-at 2026-11-17T13:00:00Z
 ```
 
-- **Two checks before every upload**, whatever the path (pipeline, `genera`, `upload_existing.py`, retries):
+- **Two checks before every upload**, whatever the path (`scripts/upload.py`):
   - **the minute:** a video under `FLOOR_SECONDS` (61 s) is refused. Lengthen the script or remake it;
   - **the channel:** the token must belong to `YOUTUBE_CHANNEL_ID` (the Chronicles channel by default). A Silicon Verdict token is always refused, even with `YOUTUBE_CHANNEL_ID=""`.
-- Title, description and hashtags come from the `.txt` next to the TikTok copy. A scheduled upload is always `private` with `publishAt` (RFC 3339, UTC); YouTube publishes it at that time.
-- **Thumbnail:** if `<video>.png` exists (the [cover](pipeline.md#7-cover)), `upload_existing.py` sets it with `thumbnails().set` after the upload. A failure is reported, never fatal. The thumbnail is the vertical cover as it is (JPEG, 9:16): Studio crops a 16:9 image to its centre, so never convert it.
+- Title, description and tags come from the project's `meta.json`. A scheduled upload is always `private` with `publishAt` (RFC 3339, UTC); YouTube publishes it at that time.
+- **Thumbnail:** if `<video>.png` exists (the [cover](pipeline.md#7-cover)), `upload.py` sets it with `thumbnails().set` after the upload. A failure is reported, never fatal. The thumbnail is the vertical cover as it is (JPEG, 9:16): Studio crops a 16:9 image to its centre, so never convert it.
 - Uploads can be refused for a daily limit (`uploadLimitExceeded`): `scripts/retry_youtube_uploads.py <manifest>` resends the missing ones.
 - Delete a video in YouTube Studio (the video's menu, Delete, tick the box, confirm).
 
@@ -45,7 +47,13 @@ A refresh must keep the stored scopes: `services/youtube.py` loads the token wit
 
 ## TikTok
 
-There is no posting API in use.
+### Content Posting API (app approved 10 Dec 2026)
+`services/tiktok.py` + `scripts/authenticate_tt.py` (sign in once) + `scripts/upload_tiktok.py` (dry run unless `--yes`). Keys in `.env`: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`,
+`TIKTOK_REDIRECT_URI` (must be registered in Login Kit, localhost with a port), `TIKTOK_USERNAME` (channel guard). Token in `data/tiktok_token.json` (refresh lasts 180 days and rotates).
+Limits from the docs: the API publishes at once (no scheduling) and takes no cover image (only a frame, `--cover-s`); an unaudited client can only post `SELF_ONLY` to a private account;
+about 15 posts a day per account. For a scheduled post with the PNG cover, use TikTok Studio below.
+
+### TikTok Studio (scheduling, custom cover)
 Videos are scheduled by hand in **TikTok Studio** (`https://www.tiktok.com/tiktokstudio/upload`), which the assistant drives with Claude in Chrome. Use the **<10 MB copy**
 (`output/tiktok_small/`, the upload tool caps one call at 10 MB) and the cover PNG.
 

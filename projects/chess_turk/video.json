@@ -1,0 +1,568 @@
+{
+ "name": "chess_turk",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.25
+ },
+ "caption_fix": "Kimplin=Kempelen,Impress=Empress,Teresa=Theresa",
+ "music": [
+  {
+   "track": "music_classical_jazz/classical_jazz.mp3",
+   "from": 0,
+   "to": 1278
+  },
+  {
+   "track": "music_dark_shadows/dark_shadows.mp3",
+   "from": 1278,
+   "to": 1812
+  },
+  {
+   "track": "music_classical_jazz/classical_jazz.mp3",
+   "from": 1812,
+   "to": 2074,
+   "offset_s": 50
+  },
+  {
+   "track": "music_dark_shadows/dark_shadows.mp3",
+   "from": 2074,
+   "to": 2210,
+   "offset_s": 30
+  },
+  {
+   "track": "music_classical_jazz/classical_jazz.mp3",
+   "from": 2210,
+   "offset_s": 80
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "crowd_talk",
+   "from": 0,
+   "to": 1278,
+   "db": -32
+  },
+  {
+   "sfx": "old_clock_pendulum_ticking",
+   "from": 1278,
+   "to": 1812,
+   "db": -30
+  },
+  {
+   "sfx": "crowd_talk",
+   "from": 1812,
+   "to": 2074,
+   "db": -32
+  },
+  {
+   "sfx": "big_fire_flame_burning",
+   "from": 2077,
+   "to": 2215,
+   "db": -24
+  },
+  {
+   "sfx": "keyboard_typing",
+   "from": 2215,
+   "to": 2409,
+   "db": -30
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "fast_whoosh",
+   0
+  ],
+  [
+   34,
+   "air_woosh",
+   -2
+  ],
+  [
+   55,
+   "gear_metallic_lock_sound",
+   -2
+  ],
+  [
+   98,
+   "wood_hit",
+   0
+  ],
+  [
+   128,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   151,
+   "cartoon_gasp",
+   -2
+  ],
+  [
+   191,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   226,
+   "bubble_pop",
+   0
+  ],
+  [
+   241,
+   "air_woosh",
+   -2
+  ],
+  [
+   257,
+   "mechanical_technology_movements",
+   -4
+  ],
+  [
+   301,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   341,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   352,
+   "chime",
+   0
+  ],
+  [
+   401,
+   "air_woosh",
+   -2
+  ],
+  [
+   415,
+   "antique_wood_chime_bell_ring",
+   -4
+  ],
+  [
+   441,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   472,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   497,
+   "bubble",
+   0
+  ],
+  [
+   527,
+   "air_woosh",
+   -2
+  ],
+  [
+   551,
+   "gear_fast_lock_tap",
+   -2
+  ],
+  [
+   580,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   592,
+   "creaky_door_open",
+   -2
+  ],
+  [
+   608,
+   "creaking_door_open_and_close",
+   -4
+  ],
+  [
+   640,
+   "mechanical_technology_movements",
+   -4
+  ],
+  [
+   661,
+   "watch_clock_knob_spin",
+   -2
+  ],
+  [
+   683,
+   "bubble_pop",
+   0
+  ],
+  [
+   691,
+   "air_woosh",
+   -2
+  ],
+  [
+   721,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   734,
+   "gear_metallic_lock_sound",
+   0
+  ],
+  [
+   751,
+   "squeaky",
+   -4
+  ],
+  [
+   779,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   798,
+   "wood_hit",
+   0
+  ],
+  [
+   812,
+   "cartoon_gasp",
+   -2
+  ],
+  [
+   825,
+   "air_woosh",
+   -2
+  ],
+  [
+   860,
+   "pop_whoosh",
+   0
+  ],
+  [
+   871,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   896,
+   "bubble",
+   0
+  ],
+  [
+   917,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   934,
+   "chime",
+   0
+  ],
+  [
+   976,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   983,
+   "pop_whoosh",
+   0
+  ],
+  [
+   1019,
+   "air_woosh",
+   -2
+  ],
+  [
+   1041,
+   "bubble_pop",
+   0
+  ],
+  [
+   1063,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1078,
+   "wood_hit",
+   -2
+  ],
+  [
+   1104,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   1111,
+   "wood_plank_dominoes_fall",
+   0
+  ],
+  [
+   1132,
+   "small_wood_plank_pile_drop",
+   -2
+  ],
+  [
+   1161,
+   "male_gasp",
+   -2
+  ],
+  [
+   1199,
+   "air_woosh",
+   -2
+  ],
+  [
+   1222,
+   "boing",
+   -4
+  ],
+  [
+   1241,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1250,
+   "gear_fast_lock_tap",
+   -2
+  ],
+  [
+   1278,
+   "ghostly_whoosh_passing",
+   -4
+  ],
+  [
+   1337,
+   "bubble_pop",
+   -2
+  ],
+  [
+   1365,
+   "air_woosh",
+   -4
+  ],
+  [
+   1405,
+   "wooden_long_sliding_door",
+   -4
+  ],
+  [
+   1441,
+   "arrow_whoosh",
+   -4
+  ],
+  [
+   1450,
+   "creaky_door_open",
+   -2
+  ],
+  [
+   1490,
+   "wooden_long_sliding_door",
+   -2
+  ],
+  [
+   1532,
+   "bubble",
+   0
+  ],
+  [
+   1556,
+   "air_woosh",
+   -4
+  ],
+  [
+   1588,
+   "gear_metallic_lock_sound",
+   -4
+  ],
+  [
+   1616,
+   "fast_whoosh",
+   -4
+  ],
+  [
+   1625,
+   "squeaky",
+   -4
+  ],
+  [
+   1649,
+   "gear_fast_lock_tap",
+   -4
+  ],
+  [
+   1661,
+   "fire_match_lighting",
+   -2
+  ],
+  [
+   1714,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1745,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1778,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1812,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   1826,
+   "crowd_talk",
+   -6
+  ],
+  [
+   1848,
+   "air_woosh",
+   -2
+  ],
+  [
+   1851,
+   "writing_scribble_on_paper",
+   -2
+  ],
+  [
+   1887,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1926,
+   "big_paper_page_turn",
+   0
+  ],
+  [
+   1951,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1993,
+   "air_woosh",
+   -2
+  ],
+  [
+   2005,
+   "cartoon_failure_piano",
+   -6
+  ],
+  [
+   2029,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   2050,
+   "pop_whoosh",
+   0
+  ],
+  [
+   2074,
+   "fire_swoosh_burning",
+   0
+  ],
+  [
+   2084,
+   "fire_explosion",
+   -6
+  ],
+  [
+   2121,
+   "fire_woosh",
+   -2
+  ],
+  [
+   2166,
+   "ghost_fire_swoosh",
+   -2
+  ],
+  [
+   2210,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   2239,
+   "click",
+   0
+  ],
+  [
+   2261,
+   "air_woosh",
+   -2
+  ],
+  [
+   2285,
+   "typewriter_single_mechanical_hit",
+   -2
+  ],
+  [
+   2319,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   2350,
+   "bubble_pop",
+   0
+  ],
+  [
+   2369,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   2378,
+   "achievement_bell",
+   0
+  ]
+ ],
+ "cover": {
+  "bg": 96,
+  "theme": "#d4a017",
+  "top": "THIS ROBOT BEAT",
+  "big": "NAPOLEON",
+  "sub": "...BUT A MAN WAS INSIDE",
+  "badge": "1770",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "kaftan",
+     "top": "#3f6f4a",
+     "hat": "turban",
+     "moustache": "#1f1a1c",
+     "beard": "#1f1a1c",
+     "shoes": "#b5243a"
+    },
+    "opts": {
+     "expr": "smugsmile",
+     "R": "holdUp",
+     "propR": "pipe",
+     "L": "hip",
+     "look": 0.3
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "chess_turk_v2"
+ }
+}

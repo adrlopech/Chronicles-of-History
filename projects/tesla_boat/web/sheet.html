@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}</style></head><body>
+<canvas id="c" width="2400" height="1500"></canvas>
+<script type="module">
+import { rick } from './toon.js';
+const txt = await (await fetch('cast.txt')).text();
+const CAST = new Function('return ' + txt.split('export const CAST =')[1].trim().replace(/;\s*$/, ''))();
+const c = document.getElementById('c'), g = c.getContext('2d');
+g.fillStyle = '#f4efe6'; g.fillRect(0, 0, c.width, c.height);
+g.fillStyle = '#2e211d'; g.font = 'bold 54px sans-serif'; g.fillText('Tesla 1898: design sheet (new cast)', 60, 80);
+const draw = (o, x, y, s, opts, label) => { g.save(); g.translate(x, y); g.scale(s, s); rick(g, o, opts); g.restore();
+  g.fillStyle = '#2e211d'; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.fillText(label, x, y + 50); g.textAlign = 'left'; };
+// row 1: hero big + holding the box
+draw(CAST.tesla, 260, 760, 0.95, { expr: 'neutral' }, 'Tesla');
+draw(CAST.tesla, 700, 760, 0.95, { expr: 'smirk', R: 'hold', propR: 'radiobox' }, 'Tesla + transmitter');
+// expressions
+const ex = ['grin', 'sly', 'stern', 'smugsmile', 'beam'];
+ex.forEach((e, i) => draw(CAST.tesla, 1100 + i * 260, 560, 0.5, { expr: e, L: i === 0 ? 'wave' : 'hang', R: i === 3 ? 'chin' : 'hang' }, e));
+// row 2: crowd + examiner
+const others = [['bowler', 'Spectator', { expr: 'stern', R: 'point' }], ['lady', 'Spectator', { expr: 'grin' }], ['tophat', 'Gentleman', { expr: 'sly' }], ['newsboy', 'Newsboy', { expr: 'beam', L: 'wave' }], ['examiner', 'Patent examiner', { expr: 'stern', R: 'hold', propR: 'clipboard' }]];
+others.forEach(([k, n, op], i) => draw(CAST[k], 1100 + i * 260, 1360, 0.5, op, n));
+window.done = true;
+</script></body></html>

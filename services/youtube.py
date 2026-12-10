@@ -37,8 +37,8 @@ FORBIDDEN_CHANNELS = {"UCm0Xb9KY_Hu12j1CijF2KHQ"}  # Silicon Verdict (@SiliconVe
 
 def check_floor(video_path: Path) -> None:
     """The one-minute rule at the last door: no upload path (pipeline, batch, upload_existing, retries) can publish a video under FLOOR_SECONDS."""
-    from services.motion_generator import FLOOR_SECONDS
-    from services.voice import ffmpeg_duration
+    from services.media import ffmpeg_duration
+    FLOOR_SECONDS = settings.FLOOR_SECONDS
     seconds = ffmpeg_duration(video_path)
     if seconds is None:
         logger.warning("Could not read the length of %s before uploading", video_path)

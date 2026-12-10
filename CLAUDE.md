@@ -1,35 +1,34 @@
-# Chronicle: assistant instructions
+# Chronicles V2: assistant instructions
 
-Automatic studio of vertical history videos (Motion Graphics, 62-90 s, English) for the channel **The Chronicles of History**: YouTube `@chroniclesofhistorytv` and TikTok `@chroniclesofhistorytv` (both handles were free on 2026-11-24; the channel still has to be created).
-Sibling of `Silicon Verdict` (`../Silicon Verdict`): same Remotion engine and pipeline, **its own brand, channels, tokens and data**. Never publish from here to the Silicon Verdict channels.
+Revamp of The Chronicles of History (YouTube and TikTok `@chroniclesofhistorytv`, channel id `UCgD3S0sVUW-HWYm9b8PiRRA`).
+The videos copy the **Ricks Clips look** (@RicksClips3000): 2D bean-head characters acting inside detailed, inked 3D sets,
+one continuous camera flight, narrated, with 1-2 word captions. The engine is the open-source Ricks Clips Style Kit by @caesarscales (MIT, see LICENSE and THIRD_PARTY_NOTICES.md).
+This folder replaces the Remotion engine of the old `Chronicle` project; nothing here publishes to Silicon Verdict.
 
-## Regla fija: paleta
+## Read first, every session
+1. **RULEBOOK.md**: mandatory on every video, with its pre-delivery checklist. Where it conflicts with another doc, it wins.
+2. docs/01_STYLE_BIBLE.md, docs/05_LESSONS_AND_FEEDBACK.md, docs/07_RICKS_DEEP_STUDY.md (the measured study), then docs/02 and docs/03 before writing a script.
+3. docs/04_PIPELINE.md for the steps, blender/README.md for the Blender sets.
 
-Todo el proyecto es **marrón y dorado, con aire histórico** (nada de azules, verdes ni morados: eso es de Silicon Verdict). La paleta oficial está en `guide/palette.md` y en `remotion_studio/src/chronicle/palette.ts`; `tests/test_palette.py` falla si algún color del código no es cálido. Un color nuevo se añade a la paleta y a la guía a la vez.
+## Channel rules (on top of the rulebook)
+- **Topic lane: true history stories** (a real person, a trick, a twist). Facts must be verifiable: no invented dates, names or quotes. Check the topic is not already saturated on YouTube.
+- **One-minute floor:** no video under 61 s (`FLOOR_SECONDS` in config/settings.py). Aim 62-80 s. `services/youtube.py` refuses anything shorter.
+- **Calendar:** 2 videos on Monday, Wednesday and Friday (6 a week), at 16:00 and 22:00 UTC. Schedule with `scripts/upload.py --publish-at`.
+- **Channel guard:** an upload with a token of another channel is refused (`YOUTUBE_CHANNEL_ID`); a Silicon Verdict token always is.
+- **ElevenLabs:** one take per video; say the credit cost and wait for the operator's OK before `--yes`.
+- `reference/` holds frames and data from Ricks Clips videos for study only: never publish or reuse it.
+- Secrets (`.env`, `client_secrets.json`, `token.json`, `data/token.json`) never go into Git or anywhere public.
 
-## Regla fija: minuto mínimo
+## Layout
+- `characters/` the locked character renderer (`rick.js`) and extra outfits/hats/props (`rick_ext.js`); add history costumes there.
+- `engine/web/` three.js world, ink, depth of field, grade; `main_template.js` is copied into each project.
+- `blender/` real 3D sets rendered with EEVEE on the GPU (`RENDER_BLENDER.bat`).
+- `tools/` voice (tts.py), tightening, word timing (Whisper), captions, project scaffold, renders, QA (`tools/study/qa_motion.py`).
+- `kit/example/soldier/` the worked example (a Roman soldier on a bridge): the pattern for story.js and the sound cue table.
+- `projects/<slug>/` one folder per video (`python tools/new_project.py <slug> --from tesla_boat`).
+- **`tools/make_video.py <slug> voice|audio|look|finish`** runs the mechanical pipeline (run from PowerShell). The engine is split into `engine/parts/` (shared) + each project's `src/world.js`, `src/state.js`, `web/story.js`, `video.json` (music, beds, SFX cues for `tools/mix.py`). Reusable audio lives in `assets/audio/` with `MUSIC_LOG.md`.
+- `config/`, `services/`, `scripts/` the channel layer kept from Chronicle: settings, YouTube upload with the two guards, analytics, the video history DB (`data/history.db`), OAuth (`scripts/authenticate_yt.py`), TikTok Studio helpers (`scripts/tiktok_studio.js`, steps in guide/publishing.md).
 
-Ningún vídeo dura menos de **1 minuto** (monetización; y es la norma del canal). Una sola constante, `FLOOR_SECONDS = 61` en `services/motion_generator.py`, la aplican el validador de guiones, el estirado de la voz (objetivo 62 s) y el QA final antes de subir. Si un vídeo sale por debajo, no se publica: se alarga el guion o se rehace. Los guiones hechos a mano (`data/scripts/*.json`) también pasan el validador: lo comprueba `tests/test_hand_scripts.py`.
-
-## Regla fija: calendario
-
-El canal publica **2 vídeos el lunes, el miércoles y el viernes: 6 a la semana**, a las 16:00 y 22:00 UTC (17:00 y 23:00 en Madrid en invierno). Se programa **la semana entera de una vez** con `genera` (`scripts/genera_batch.py`, por defecto la semana que viene). Los días y las horas son `PUBLISH_DAYS` y `DEFAULT_SLOTS_UTC` en ese script.
-
-## Status
-
-The visual style is new (an illustrated archive with eleven era looks (antiquity, manuscript, seachart, empire, industrial, wartime, prehistory, renaissance, orient, frontier, spaceage): `guide/motion-engine.md`). The eight history formats (`guide/formats.md`: mystery, dayinlife, turning, lies, whatif, duel, journey, portrait) and their generator, validators and prompts are new; the tech formats, games, prices and news are gone. The whole of `guide/` now describes this channel (`guide/README.md` is the index) and the brand assets are done (`guide/branding.md`, `node scripts/make_brand_assets.mjs`). Next steps, in order:
-
-1. ~~Brand assets~~ done: Chronicler mascot, avatar, YouTube banner and watermark in `assets/brand/` (`node scripts/make_brand_assets.mjs`, rules in `guide/branding.md`). Still to do by hand: upload them to the YouTube and TikTok profiles.
-2. Illustrations are animated vector art drawn in code (`remotion_studio/src/chronicle/art/`): grow the kit (more subjects, places, characters) by adding to `art/vocab.ts` AND `services/motion_generator.py`. No photographs and no AI images, by decision (there is no `image` scene).
-3. First test wave: bank 2-3 scripts per format (`scripts/refill_story_bank.py`), publish, and read the numbers with `scripts/report_retention.py` to set `FORMAT_WEIGHTS`.
-4. New YouTube OAuth for the new channel (`scripts/authenticate_yt.py`), new `tokens/`. Ask the operator each time.
-5. Pilot: 10 videos, 2-3 weeks, compare retention with Silicon Verdict (`scripts/report_retention.py`).
-
-## Setup notes
-
-- `.venv` and `remotion_studio/node_modules` are symlinks to the Silicon Verdict ones (saves about 2 GB). Updating dependencies there affects both projects. To make this repo standalone: delete the symlinks, then `python -m venv .venv && .venv/bin/pip install -r requirements.txt` and `cd remotion_studio && npm install`. Neither symlink is in Git, so a fresh clone (another PC) just runs those two installs.
-- Secrets (`.env`, `client_secrets.json`, `token.json`, `tokens/`) are gitignored and must be created for this project.
-- Facts in history scripts must be verifiable; no invented dates or quotes.
-- Commit and push straight to `main`, no branches.
-
-Commands: `.venv/bin/python main.py --motion-format <format>`, `scripts/genera_batch.py`, `scripts/refill_story_bank.py`, `scripts/render_silent_preview.py`; `python main.py help` lists them. Every upload passes two checks in `services/youtube.py`: the one-minute floor and the channel (`YOUTUBE_CHANNEL_ID`, the Chronicles channel; a Silicon Verdict token is always refused).
+## Machine
+Made to run on the operator's Windows PC (Ryzen 7 5800X3D, 32 GB, RTX 4060). On Windows use `python`, not `python3`.
+Requirements: Python 3.11+, Node.js LTS, ffmpeg (`winget install ffmpeg`), Blender 4.5 LTS, Microsoft Edge (the browser renderer uses it). Setup steps are in README.md.

@@ -1,0 +1,549 @@
+{
+ "name": "roulette_computer",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.24
+ },
+ "caption_fix": "Thorpe=Thorp,Thorpe's=Thorp's",
+ "music": [
+  {
+   "track": "music_jazz_2/jazz_2.mp3",
+   "from": 0,
+   "to": 263
+  },
+  {
+   "track": "music_lo_fi_02/lo_fi_02.mp3",
+   "from": 263,
+   "to": 934
+  },
+  {
+   "track": "music_jazz_2/jazz_2.mp3",
+   "from": 934,
+   "to": 1306,
+   "offset_s": 10
+  },
+  {
+   "track": "music_feedback_dreams/feedback_dreams.mp3",
+   "from": 1306,
+   "to": 1514
+  },
+  {
+   "track": "music_lo_fi_02/lo_fi_02.mp3",
+   "from": 1514,
+   "to": 1746,
+   "offset_s": 30
+  },
+  {
+   "track": "music_jazz_2/jazz_2.mp3",
+   "from": 1746,
+   "offset_s": 25
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "crowd_talk",
+   "from": 0,
+   "to": 263,
+   "db": -30
+  },
+  {
+   "sfx": "electricity_buzz",
+   "from": 263,
+   "to": 934,
+   "db": -36
+  },
+  {
+   "sfx": "crowd_talk",
+   "from": 934,
+   "to": 1514,
+   "db": -30
+  },
+  {
+   "sfx": "crowd_talk",
+   "from": 1746,
+   "to": 2180,
+   "db": -30
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "fast_whoosh",
+   0
+  ],
+  [
+   20,
+   "coins_sound",
+   -4
+  ],
+  [
+   35,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   59,
+   "cartoon_run",
+   -6
+  ],
+  [
+   83,
+   "air_woosh",
+   -2
+  ],
+  [
+   118,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   123,
+   "electric_pop",
+   -2
+  ],
+  [
+   146,
+   "bubble_pop",
+   0
+  ],
+  [
+   167,
+   "air_woosh",
+   -2
+  ],
+  [
+   173,
+   "switch_tap",
+   0
+  ],
+  [
+   195,
+   "click",
+   0
+  ],
+  [
+   220,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   229,
+   "winning_chimes",
+   -2
+  ],
+  [
+   263,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   301,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   340,
+   "big_paper_page_turn",
+   -2
+  ],
+  [
+   374,
+   "air_woosh",
+   -2
+  ],
+  [
+   398,
+   "boing",
+   -4
+  ],
+  [
+   415,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   421,
+   "writing_scribble_on_paper",
+   -4
+  ],
+  [
+   447,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   475,
+   "message_pop_alert",
+   -2
+  ],
+  [
+   491,
+   "air_woosh",
+   -2
+  ],
+  [
+   529,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   551,
+   "power_up",
+   -6
+  ],
+  [
+   582,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   605,
+   "bubble_pop",
+   0
+  ],
+  [
+   622,
+   "air_woosh",
+   -2
+  ],
+  [
+   663,
+   "bell_tick_tock_timer",
+   -6
+  ],
+  [
+   715,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   725,
+   "chime",
+   0
+  ],
+  [
+   754,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   762,
+   "electric_welding_and_sparkles",
+   -8
+  ],
+  [
+   800,
+   "metal_hammer_hit",
+   -8
+  ],
+  [
+   812,
+   "air_woosh",
+   -2
+  ],
+  [
+   840,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   855,
+   "click",
+   0
+  ],
+  [
+   888,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   899,
+   "bubble_pop",
+   0
+  ],
+  [
+   934,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   981,
+   "air_woosh",
+   -2
+  ],
+  [
+   1004,
+   "switch_tap",
+   0
+  ],
+  [
+   1013,
+   "switch_tap",
+   0
+  ],
+  [
+   1022,
+   "switch_tap",
+   0
+  ],
+  [
+   1031,
+   "switch_tap",
+   0
+  ],
+  [
+   1043,
+   "switch_tap",
+   0
+  ],
+  [
+   1068,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1088,
+   "bubble",
+   0
+  ],
+  [
+   1113,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1130,
+   "chime",
+   0
+  ],
+  [
+   1136,
+   "happy_bell_alert",
+   -4
+  ],
+  [
+   1161,
+   "air_woosh",
+   -2
+  ],
+  [
+   1220,
+   "cartoon_gasp",
+   -2
+  ],
+  [
+   1252,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1277,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1306,
+   "ghostly_whoosh_passing",
+   -6
+  ],
+  [
+   1363,
+   "electric_pop",
+   0
+  ],
+  [
+   1370,
+   "electric_buzz_glitch",
+   -6
+  ],
+  [
+   1400,
+   "air_woosh",
+   -4
+  ],
+  [
+   1417,
+   "paper_slide",
+   -4
+  ],
+  [
+   1451,
+   "arrow_whoosh",
+   -4
+  ],
+  [
+   1486,
+   "bubble_pop",
+   -2
+  ],
+  [
+   1514,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   1561,
+   "air_woosh",
+   -2
+  ],
+  [
+   1589,
+   "winning_chimes",
+   0
+  ],
+  [
+   1626,
+   "pop_whoosh",
+   0
+  ],
+  [
+   1640,
+   "crowd_laugh",
+   -8
+  ],
+  [
+   1683,
+   "air_woosh",
+   -2
+  ],
+  [
+   1717,
+   "funny_fail_low_tone",
+   -4
+  ],
+  [
+   1746,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   1791,
+   "coins_sound",
+   0
+  ],
+  [
+   1800,
+   "clinking_coins",
+   -2
+  ],
+  [
+   1831,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1838,
+   "electric_pop",
+   0
+  ],
+  [
+   1866,
+   "air_woosh",
+   -2
+  ],
+  [
+   1901,
+   "female_surprised_gasp",
+   -4
+  ],
+  [
+   1919,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1948,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1960,
+   "electricity_buzz",
+   -8
+  ],
+  [
+   1999,
+   "boing",
+   -4
+  ],
+  [
+   2020,
+   "male_gasp",
+   -4
+  ],
+  [
+   2055,
+   "cartoon_run",
+   -4
+  ],
+  [
+   2080,
+   "air_woosh",
+   -2
+  ],
+  [
+   2119,
+   "long_pop",
+   0
+  ],
+  [
+   2180,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   2212,
+   "magic_sparkle_whoosh",
+   -4
+  ],
+  [
+   2241,
+   "air_woosh",
+   -2
+  ],
+  [
+   2257,
+   "chime",
+   0
+  ],
+  [
+   2280,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   2292,
+   "achievement_bell",
+   0
+  ]
+ ],
+ "cover": {
+  "bg": 240,
+  "theme": "#e8443a",
+  "top": "A SECRET COMPUTER",
+  "big": "VS ROULETTE",
+  "sub": "2 PROFESSORS, LAS VEGAS",
+  "badge": "1961",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "suit",
+     "top": "#3a4a6a",
+     "tie": "#b5243a",
+     "hair": "#3a2418"
+    },
+    "opts": {
+     "expr": "nervous",
+     "R": "mouth",
+     "L": "hang",
+     "look": -0.3
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "roulette_computer"
+ }
+}

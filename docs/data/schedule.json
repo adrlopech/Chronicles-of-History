@@ -1,42 +1,50 @@
 [
  {
-  "id": "gXrZJmCpsv4",
-  "series": "What If History",
-  "number": 2,
-  "title": "What If the Driver Never Took the Wrong Turn? Sarajevo 1914",
-  "format": "whatif",
-  "look": "wartime",
-  "publish_at": "2026-12-09T16:00:00Z",
-  "cover": "assets/recent/gXrZJmCpsv4.jpg"
+  "id": "p2jIZhYD9JA",
+  "slug": "poyais",
+  "title": "The Man Who Sold a Country That Didn't Exist",
+  "publish_at": "2026-12-14T16:00:00Z",
+  "cover": "assets/week/poyais.jpg",
+  "cast": "assets/cast/poyais.webp"
  },
  {
-  "id": "71prWYW5Ps8",
-  "series": "History Duel",
-  "number": 2,
-  "title": "Edison vs Tesla: Who Really Won?",
-  "format": "duel",
-  "look": "industrial",
-  "publish_at": "2026-12-09T22:00:00Z",
-  "cover": "assets/recent/71prWYW5Ps8.jpg"
+  "id": "SuNAtUYxCEM",
+  "slug": "clever_hans",
+  "title": "The Horse That Fooled Berlin's Experts",
+  "publish_at": "2026-12-14T22:00:00Z",
+  "cover": "assets/week/clever_hans.jpg",
+  "cast": "assets/cast/clever_hans.webp"
  },
  {
-  "id": "gZEvKHZ6IZU",
-  "series": "A Day In",
-  "number": 4,
-  "title": "A Day as a Pyramid Builder in Ancient Egypt",
-  "format": "dayinlife",
-  "look": "antiquity",
-  "publish_at": "2026-12-11T16:00:00Z",
-  "cover": "assets/recent/gZEvKHZ6IZU.jpg"
+  "id": "rcDJCKbXPjE",
+  "slug": "chess_turk",
+  "title": "The Chess Robot With a Man Inside",
+  "publish_at": "2026-12-16T16:00:00Z",
+  "cover": "assets/week/chess_turk.jpg",
+  "cast": "assets/cast/chess_turk.webp"
  },
  {
-  "id": "GFGb3Io2d0o",
-  "series": "Unsolved",
-  "number": 4,
-  "title": "The Princes in the Tower: Two Boys Who Vanished",
-  "format": "mystery",
-  "look": "manuscript",
-  "publish_at": "2026-12-11T22:00:00Z",
-  "cover": "assets/recent/GFGb3Io2d0o.jpg"
+  "id": "uyC2GDii1MA",
+  "slug": "moon_hoax",
+  "title": "The Newspaper That Found Bat-Men on the Moon",
+  "publish_at": "2026-12-16T22:00:00Z",
+  "cover": "assets/week/moon_hoax.jpg",
+  "cast": "assets/cast/moon_hoax.webp"
+ },
+ {
+  "id": "zPz3HtQDNWQ",
+  "slug": "roulette_computer",
+  "title": "Two Professors Brought a Computer to Vegas in 1961",
+  "publish_at": "2026-12-18T16:00:00Z",
+  "cover": "assets/week/roulette_computer.jpg",
+  "cast": "assets/cast/roulette_computer.webp"
+ },
+ {
+  "id": "ipQM2yqXjlI",
+  "slug": "cottingley_fairies",
+  "title": "Two Girls Fooled Sherlock Holmes's Creator",
+  "publish_at": "2026-12-18T22:00:00Z",
+  "cover": "assets/week/cottingley_fairies.jpg",
+  "cast": "assets/cast/cottingley_fairies.webp"
  }
 ]

@@ -1,0 +1,13 @@
+[excited] In 1961, two professors walk into a Las Vegas casino... with a computer hidden in their clothes and a switch in one shoe.
+[beat] And it actually works.
+You see, Edward Thorp is a math professor who has already beaten blackjack. Claude Shannon is the genius behind information theory... the math inside every phone and computer today.
+Thorp has a wild idea. A roulette ball isn't luck. It's physics. Time how fast it spins, and you can guess where it lands.
+So they build a tiny computer in Shannon's basement. Twelve transistors, the size of a pack of cigarettes.
+At the table, Shannon taps a switch with his big toe every time the ball passes a mark. The computer does the math... and plays a musical note through a thin wire into an earpiece.
+Wait... a wire... in Las Vegas?
+[hushed] Yes. And the wires keep snapping. They paint them to match their skin and hair, and glue them on with spirit gum.
+[building] In the lab, the machine gives them an expected gain of forty-four percent. Forty-four. The casino's own edge is about five.
+In Vegas, the predictions match the lab.
+But the wires keep breaking, and one night a woman at the table stares at Thorp's ear... where the little speaker is poking out like a bug.
+They get nervous. They pack up. They tell no one... until 1966.
+[beat] Today, the first wearable computer in history sits in a museum... not a casino.

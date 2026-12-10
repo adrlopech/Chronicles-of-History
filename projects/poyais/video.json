@@ -1,0 +1,506 @@
+{
+ "name": "poyais",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.17
+ },
+ "caption_fix": "McGregor=MacGregor,Khazik=Cazique,Poié=Poyais,St=Saint",
+ "music": [
+  {
+   "track": "music_kidding_around/kidding_around.mp3",
+   "from": 0,
+   "to": 1266
+  },
+  {
+   "track": "music_forest_treasure/forest_treasure.mp3",
+   "from": 1266,
+   "to": 2037
+  },
+  {
+   "track": "music_kidding_around/kidding_around.mp3",
+   "from": 2037,
+   "offset_s": 40
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "crowd_talk",
+   "from": 0,
+   "to": 1266
+  },
+  {
+   "sfx": "sea_waves_ambience",
+   "from": 1266,
+   "to": 1629
+  },
+  {
+   "sfx": "heavy_storm_rain_loop",
+   "from": 1629,
+   "to": 1879
+  },
+  {
+   "sfx": "sea_waves_ambience",
+   "from": 1879,
+   "to": 2037
+  },
+  {
+   "sfx": "crowd_talk",
+   "from": 2037,
+   "to": 2177,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "fast_whoosh",
+   0
+  ],
+  [
+   55,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   101,
+   "pop_whoosh",
+   0
+  ],
+  [
+   112,
+   "bubble_pop",
+   0
+  ],
+  [
+   156,
+   "air_woosh",
+   -2
+  ],
+  [
+   181,
+   "clinking_coins",
+   0
+  ],
+  [
+   204,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   232,
+   "wood_hit",
+   0
+  ],
+  [
+   246,
+   "air_woosh",
+   -2
+  ],
+  [
+   259,
+   "cinematic_thunder_hit",
+   -8
+  ],
+  [
+   301,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   343,
+   "paper_slide",
+   0
+  ],
+  [
+   370,
+   "winning_chimes",
+   0
+  ],
+  [
+   396,
+   "crowd_laugh",
+   -4
+  ],
+  [
+   409,
+   "male_crowd_cheering_short",
+   -4
+  ],
+  [
+   431,
+   "air_woosh",
+   -2
+  ],
+  [
+   471,
+   "bubble",
+   0
+  ],
+  [
+   504,
+   "pop_whoosh",
+   0
+  ],
+  [
+   512,
+   "fairy_sparkle_whoosh",
+   -2
+  ],
+  [
+   540,
+   "stiff_paper_book_paging",
+   0
+  ],
+  [
+   568,
+   "bubble_pop",
+   0
+  ],
+  [
+   586,
+   "gold_coin_prize",
+   -2
+  ],
+  [
+   601,
+   "air_woosh",
+   -2
+  ],
+  [
+   618,
+   "long_pop",
+   0
+  ],
+  [
+   654,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   670,
+   "writing_scribble_on_paper",
+   0
+  ],
+  [
+   706,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   712,
+   "metal_hammer_hit",
+   -4
+  ],
+  [
+   730,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   748,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   766,
+   "paper_quick_movement",
+   0
+  ],
+  [
+   793,
+   "chime",
+   0
+  ],
+  [
+   834,
+   "cheering_crowd_loud_whistle",
+   -6
+  ],
+  [
+   860,
+   "crowd_laugh",
+   -4
+  ],
+  [
+   881,
+   "air_woosh",
+   -2
+  ],
+  [
+   900,
+   "coins_sound",
+   0
+  ],
+  [
+   919,
+   "bag_of_coins_touch",
+   0
+  ],
+  [
+   941,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   966,
+   "paper_slide",
+   0
+  ],
+  [
+   990,
+   "clinking_coins",
+   0
+  ],
+  [
+   1006,
+   "bubble_pop",
+   0
+  ],
+  [
+   1045,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1085,
+   "boing",
+   -2
+  ],
+  [
+   1101,
+   "air_woosh",
+   -2
+  ],
+  [
+   1117,
+   "happy_bells_notification",
+   0
+  ],
+  [
+   1156,
+   "cartoon_gasp",
+   0
+  ],
+  [
+   1182,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1205,
+   "bubble_pop",
+   0
+  ],
+  [
+   1211,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1242,
+   "slow_sad_trombone_fail",
+   -6
+  ],
+  [
+   1266,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   1300,
+   "sea_water_splash",
+   -4
+  ],
+  [
+   1322,
+   "wood_hit",
+   0
+  ],
+  [
+   1352,
+   "air_woosh",
+   -2
+  ],
+  [
+   1383,
+   "tropical_bird_squeak",
+   -4
+  ],
+  [
+   1413,
+   "sea_water_splash",
+   -6
+  ],
+  [
+   1439,
+   "cartoon_run",
+   -4
+  ],
+  [
+   1463,
+   "air_woosh",
+   -2
+  ],
+  [
+   1503,
+   "cartoon_failure_piano",
+   -4
+  ],
+  [
+   1536,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1569,
+   "bubble_pop",
+   0
+  ],
+  [
+   1609,
+   "birds_in_the_jungle",
+   -6
+  ],
+  [
+   1629,
+   "heavy_rain_drops",
+   -4
+  ],
+  [
+   1650,
+   "electricity_buzz",
+   -10
+  ],
+  [
+   1687,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1720,
+   "big_thunder_rumble",
+   -2
+  ],
+  [
+   1749,
+   "old_male_gasping_breath",
+   -6
+  ],
+  [
+   1785,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1808,
+   "sea_water_splash",
+   -4
+  ],
+  [
+   1834,
+   "female_shocked_gasp",
+   -4
+  ],
+  [
+   1885,
+   "deep_cinematic_wind_hum",
+   -8
+  ],
+  [
+   1948,
+   "ghostly_whoosh_passing",
+   -6
+  ],
+  [
+   1996,
+   "campfire_night_wind",
+   -8
+  ],
+  [
+   2037,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   2067,
+   "pop_whoosh",
+   0
+  ],
+  [
+   2105,
+   "clinking_coins",
+   0
+  ],
+  [
+   2121,
+   "wood_hit",
+   0
+  ],
+  [
+   2141,
+   "crowd_laugh",
+   -4
+  ],
+  [
+   2177,
+   "magic_sparkle_whoosh",
+   -2
+  ],
+  [
+   2193,
+   "air_woosh",
+   -2
+  ],
+  [
+   2212,
+   "coin_win_notification",
+   -2
+  ],
+  [
+   2227,
+   "bubble_pop",
+   0
+  ],
+  [
+   2262,
+   "fast_whoosh",
+   -4
+  ],
+  [
+   2307,
+   "achievement_bell",
+   0
+  ]
+ ],
+ "cover": {
+  "bg": 2109,
+  "theme": "#e8443a",
+  "top": "HE SOLD A",
+  "big": "FAKE COUNTRY",
+  "sub": "AND 250 PEOPLE SAILED THERE",
+  "badge": "1822",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "redcoat",
+     "pants": "#f3ead6",
+     "hat": "bicorne",
+     "hair": "#8a4a2a",
+     "shoes": "#1a1416"
+    },
+    "opts": {
+     "expr": "sly",
+     "R": "holdUp",
+     "propR": "cash",
+     "L": "point",
+     "look": 0.2
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "poyais_v2"
+ }
+}

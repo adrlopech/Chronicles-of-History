@@ -1,0 +1,569 @@
+{
+ "name": "moon_hoax",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.17
+ },
+ "caption_fix": "",
+ "music": [
+  {
+   "track": "music_keep_smiling/keep_smiling.mp3",
+   "from": 0,
+   "to": 506
+  },
+  {
+   "track": "music_magical_moment/magical_moment.mp3",
+   "from": 506,
+   "to": 1140
+  },
+  {
+   "track": "music_valley_sunset/valley_sunset.mp3",
+   "from": 1140,
+   "to": 1429
+  },
+  {
+   "track": "music_keep_smiling/keep_smiling.mp3",
+   "from": 1429,
+   "to": 1571,
+   "offset_s": 20
+  },
+  {
+   "track": "music_magical_moment/magical_moment.mp3",
+   "from": 1571,
+   "to": 1772,
+   "offset_s": 25
+  },
+  {
+   "track": "music_keep_smiling/keep_smiling.mp3",
+   "from": 1772,
+   "offset_s": 30
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "crowd_talk",
+   "from": 0,
+   "to": 506,
+   "db": -32
+  },
+  {
+   "sfx": "forest_birds_ambience",
+   "from": 550,
+   "to": 1140,
+   "db": -32
+  },
+  {
+   "sfx": "sea_waves_ambience",
+   "from": 1140,
+   "to": 1429,
+   "db": -30
+  },
+  {
+   "sfx": "crowd_talk",
+   "from": 1429,
+   "to": 1571,
+   "db": -32
+  },
+  {
+   "sfx": "forest_birds_ambience",
+   "from": 1638,
+   "to": 1772,
+   "db": -32
+  },
+  {
+   "sfx": "crowd_talk",
+   "from": 1772,
+   "to": 2176,
+   "db": -34
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "fast_whoosh",
+   0
+  ],
+  [
+   30,
+   "big_paper_page_turn",
+   -2
+  ],
+  [
+   54,
+   "air_woosh",
+   -2
+  ],
+  [
+   79,
+   "bubble_pop",
+   0
+  ],
+  [
+   105,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   130,
+   "magic_sparkle_whoosh",
+   -4
+  ],
+  [
+   152,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   159,
+   "fairy_sparkle_whoosh",
+   -4
+  ],
+  [
+   197,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   221,
+   "cartoon_gasp",
+   -2
+  ],
+  [
+   236,
+   "crowd_laugh",
+   -6
+  ],
+  [
+   259,
+   "air_woosh",
+   -2
+  ],
+  [
+   278,
+   "chime",
+   0
+  ],
+  [
+   302,
+   "clinking_coins",
+   -2
+  ],
+  [
+   322,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   337,
+   "bubble",
+   0
+  ],
+  [
+   356,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   364,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   380,
+   "paper_quick_movement",
+   -2
+  ],
+  [
+   395,
+   "air_woosh",
+   -2
+  ],
+  [
+   410,
+   "antique_wood_chime_bell_ring",
+   -6
+  ],
+  [
+   451,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   469,
+   "gear_metallic_lock_sound",
+   -4
+  ],
+  [
+   506,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   552,
+   "magic_sparkle_whoosh",
+   -2
+  ],
+  [
+   566,
+   "bubble_pop",
+   0
+  ],
+  [
+   593,
+   "air_woosh",
+   -2
+  ],
+  [
+   626,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   650,
+   "cartoon_run",
+   -4
+  ],
+  [
+   670,
+   "boing",
+   -4
+  ],
+  [
+   703,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   733,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   756,
+   "fairy_sparkle_whoosh",
+   -2
+  ],
+  [
+   796,
+   "air_woosh",
+   -2
+  ],
+  [
+   809,
+   "chime",
+   0
+  ],
+  [
+   833,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   859,
+   "pop_whoosh",
+   0
+  ],
+  [
+   908,
+   "cinematic_whoosh_deep_impact",
+   -4
+  ],
+  [
+   923,
+   "cartoon_gasp",
+   -2
+  ],
+  [
+   983,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   992,
+   "air_woosh",
+   0
+  ],
+  [
+   1000,
+   "fast_sword_whoosh",
+   -4
+  ],
+  [
+   1024,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1045,
+   "air_woosh",
+   -2
+  ],
+  [
+   1070,
+   "bubble_pop",
+   0
+  ],
+  [
+   1102,
+   "boing",
+   -4
+  ],
+  [
+   1140,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   1178,
+   "air_woosh",
+   -2
+  ],
+  [
+   1238,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   1273,
+   "paper_slide",
+   -2
+  ],
+  [
+   1291,
+   "sea_water_splash",
+   -6
+  ],
+  [
+   1338,
+   "funny_fail_low_tone",
+   -4
+  ],
+  [
+   1366,
+   "funny_fail_low_tone",
+   -6
+  ],
+  [
+   1391,
+   "air_woosh",
+   -2
+  ],
+  [
+   1429,
+   "cinematic_whoosh_fast_transition",
+   0
+  ],
+  [
+   1441,
+   "big_paper_page_turn",
+   0
+  ],
+  [
+   1464,
+   "paper_quick_movement",
+   -2
+  ],
+  [
+   1491,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1507,
+   "power_up",
+   -6
+  ],
+  [
+   1531,
+   "coins_sound",
+   0
+  ],
+  [
+   1547,
+   "cheering_crowd_loud_whistle",
+   -6
+  ],
+  [
+   1571,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1600,
+   "magic_sparkle_whoosh",
+   -4
+  ],
+  [
+   1638,
+   "fairy_sparkle_whoosh",
+   -2
+  ],
+  [
+   1664,
+   "cartoon_run",
+   -4
+  ],
+  [
+   1692,
+   "boing",
+   -4
+  ],
+  [
+   1715,
+   "air_woosh",
+   -2
+  ],
+  [
+   1739,
+   "glitter",
+   -2
+  ],
+  [
+   1772,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   1819,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   1839,
+   "bubble_pop",
+   0
+  ],
+  [
+   1864,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   1897,
+   "metal_hammer_hit",
+   -4
+  ],
+  [
+   1911,
+   "crowd_laugh",
+   -4
+  ],
+  [
+   1951,
+   "air_woosh",
+   -2
+  ],
+  [
+   1988,
+   "cartoon_failure_piano",
+   -4
+  ],
+  [
+   1991,
+   "pop_whoosh",
+   -2
+  ],
+  [
+   2021,
+   "arrow_whoosh",
+   -2
+  ],
+  [
+   2089,
+   "paper_slide",
+   0
+  ],
+  [
+   2131,
+   "air_woosh",
+   -2
+  ],
+  [
+   2150,
+   "slow_sad_trombone_fail",
+   -8
+  ],
+  [
+   2176,
+   "cinematic_whoosh_fast_transition",
+   -2
+  ],
+  [
+   2190,
+   "pop_whoosh",
+   0
+  ],
+  [
+   2236,
+   "air_woosh",
+   -4
+  ],
+  [
+   2250,
+   "message_pop_alert",
+   -2
+  ],
+  [
+   2270,
+   "message_pop_alert",
+   -4
+  ],
+  [
+   2291,
+   "fast_whoosh",
+   -2
+  ],
+  [
+   2314,
+   "boing",
+   -2
+  ],
+  [
+   2320,
+   "bubble_pop",
+   0
+  ]
+ ],
+ "cover": {
+  "bg": 766,
+  "theme": "#8a4ae0",
+  "top": "NEWSPAPER FOUND",
+  "big": "BAT-MEN",
+  "sub": "...ON THE MOON",
+  "badge": "1835",
+  "chars": [
+   {
+    "type": "batwings",
+    "flap": 0.6,
+    "s": 1.55,
+    "y": 0
+   },
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "batfur",
+     "top": "#8a5a3a",
+     "hair": "#5a3a24"
+    },
+    "opts": {
+     "expr": "beam",
+     "R": "up",
+     "L": "up"
+    },
+    "s": 1.55
+   }
+  ],
+  "video": "moon_hoax",
+  "crop": 0.62,
+  "hero_w": 1450,
+  "box": [
+   0,
+   0,
+   1,
+   0.6
+  ],
+  "hero_h": 1300
+ }
+}
