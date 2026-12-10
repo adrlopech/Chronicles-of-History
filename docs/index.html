@@ -3,105 +3,364 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Chronicles of History | true stories, drawn alive</title>
-<meta name="description" content="One-minute true history stories: real people, real tricks, real twists. Hand-drawn characters inside detailed 3D sets, narrated, new every Monday, Wednesday and Friday on YouTube and TikTok.">
-<meta name="theme-color" content="#1A1008">
+<title>The Chronicles of History | True stories, drawn alive</title>
+<meta name="description" content="One-minute true history stories: real people, real tricks, real twists. 2D bean-headed characters acting inside inked 3D sets, narrated in one continuous camera flight. New every Monday, Wednesday and Friday on YouTube and TikTok.">
+<meta name="theme-color" content="#140B04">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://adrlopech.github.io/Chronicles-of-History/">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Chronicles of History | true stories, drawn alive">
-<meta property="og:description" content="One-minute true history stories with hand-drawn characters in 3D sets. New every Monday, Wednesday and Friday.">
+<meta property="og:site_name" content="The Chronicles of History">
+<meta property="og:title" content="The Chronicles of History | True stories, drawn alive">
+<meta property="og:description" content="One-minute true history stories with 2D bean-headed characters inside inked 3D sets. New every Monday, Wednesday and Friday.">
 <meta property="og:url" content="https://adrlopech.github.io/Chronicles-of-History/">
 <meta property="og:image" content="https://adrlopech.github.io/Chronicles-of-History/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://adrlopech.github.io/Chronicles-of-History/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"The Chronicles of History","url":"https://adrlopech.github.io/Chronicles-of-History/","logo":"https://adrlopech.github.io/Chronicles-of-History/logo.png","description":"One-minute true history stories, drawn alive.","sameAs":["https://www.youtube.com/@chroniclesofhistorytv","https://www.tiktok.com/@chroniclesofhistorytv","https://github.com/adrlopech/Chronicles-of-History"]}</script>
 <link rel="preload" href="assets/fonts/LilitaOne.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="v2.css?v=3">
+<link rel="stylesheet" href="v2.css?v=4">
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
 <header class="top">
   <nav aria-label="Main">
-    <a href="#" class="brand"><img src="logo.png" alt="" width="40" height="40"><span>The Chronicles <b>of History</b></span></a>
+    <a href="#" class="brand">
+      <img src="logo.png" alt="" width="42" height="42">
+      <span>The Chronicles <b>of History</b></span>
+    </a>
     <ul id="menu">
       <li><a href="#week">This week</a></li>
+      <li><a href="#cast">The Cast</a></li>
       <li><a href="#made">How it's made</a></li>
-      <li><a href="#episodes">Episodes</a></li>
-      <li><a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">Source</a></li>
+      <li><a href="#episodes">Archive</a></li>
+      <li><a href="presskit.html">Press kit</a></li>
     </ul>
-    <a class="btn sm red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">Watch</a>
+    <div class="nav-actions">
+      <a class="btn sm red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">▶ Watch</a>
+      <button class="burger" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
   </nav>
 </header>
 
 <main id="main">
+  <!-- HERO: YouTube Banner Gilt Frame + Historical Skyline + V2 Cover Lockup & Sticker Parade -->
   <section class="hero">
     <div class="rays" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="kicker">Real people · real tricks · real twists</p>
-      <h1><span class="w">True history,</span> <span class="w hl">drawn alive.</span></h1>
-      <p class="lead">One-minute stories from the past that sound made up and aren't. Hand-drawn characters act inside detailed 3D sets, in one continuous camera flight, narrated, with every fact checked.</p>
-      <div class="ctas">
-        <a class="btn red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">▶ YouTube</a>
-        <a class="btn gold" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener">♪ TikTok</a>
+    <div class="hero-sun" aria-hidden="true"></div>
+    <div class="gilt-frame" aria-hidden="true"></div>
+    <span class="gilt-corner tl" aria-hidden="true"></span>
+    <span class="gilt-corner tr" aria-hidden="true"></span>
+    <span class="gilt-corner bl" aria-hidden="true"></span>
+    <span class="gilt-corner br" aria-hidden="true"></span>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <a class="next-pill" href="#week">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="next-pill-text"><b>6 new V2 stories</b> · Mon / Wed / Fri</span>
+        </a>
+
+        <div class="hero-brand-row">
+          <div class="medallion">
+            <img src="logo.png" alt="The Chronicler emblem" width="76" height="76">
+          </div>
+          <p class="kicker">Real people · <span>Real tricks</span> · Real twists</p>
+        </div>
+
+        <h1>
+          <span class="line-top">True history,</span>
+          <span class="cover-pill">Drawn alive.</span>
+        </h1>
+
+        <p class="scroll-note">
+          One-minute stories from the past that sound made up and aren't.
+          <strong>2D bean-headed characters</strong> act inside <strong>inked 3D sets</strong> in one continuous camera flight—narrated, bold-captioned, and fact-checked.
+        </p>
+
+        <div class="ctas">
+          <a class="btn red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+          <a class="btn gold" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener">♪ Follow on TikTok</a>
+          <a class="btn ghost" href="chronicles.ics">↓ Calendar (.ics)</a>
+        </div>
+
+        <p class="rhythm-line">
+          <span class="rhythm-badge">V2 SEASON</span>
+          Every Monday, Wednesday &amp; Friday · 16:00 &amp; 22:00 UTC · 6 stories a week
+        </p>
       </div>
-      <p class="when"><span class="badge">NEW</span> Every Monday, Wednesday and Friday · 16:00 and 22:00 UTC</p>
+
+      <div class="hero-deck">
+        <div class="deck-stage" id="deck" aria-label="Featured V2 episode covers"></div>
+      </div>
     </div>
-    <div class="parade" id="parade" aria-hidden="true"></div>
+
+    <div class="hero-stage-floor">
+      <!-- Inked historical skyline inspired by the @chroniclesofhistorytv YouTube banner -->
+      <div class="skyline" aria-hidden="true">
+        <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#140b04" stroke-width="2.5" stroke-linejoin="round">
+            <!-- Distant silhouette hills / ruins -->
+            <polygon points="110,232 195,120 280,232" fill="#7c562c" opacity=".55"/>
+            <polygon points="215,232 275,152 335,232" fill="#6b4822" opacity=".5"/>
+            <!-- Egyptian Obelisk -->
+            <polygon points="34,232 42,48 56,28 70,48 78,232" fill="#b48a52"/>
+            <polygon points="42,48 56,28 70,48" fill="#e6b856"/>
+            <!-- Greek Parthenon -->
+            <polygon points="190,118 335,72 480,118" fill="#d9b478"/>
+            <polygon points="212,114 335,81 458,114" fill="#a86d42"/>
+            <rect x="200" y="118" width="270" height="14" fill="#c79e60"/>
+            <rect x="210" y="132" width="24" height="90" fill="#dfc18a"/>
+            <rect x="255" y="132" width="24" height="90" fill="#dfc18a"/>
+            <rect x="300" y="132" width="24" height="90" fill="#dfc18a"/>
+            <rect x="345" y="132" width="24" height="90" fill="#dfc18a"/>
+            <rect x="390" y="132" width="24" height="90" fill="#dfc18a"/>
+            <rect x="435" y="132" width="24" height="90" fill="#dfc18a"/>
+            <rect x="192" y="222" width="286" height="12" fill="#9c733d"/>
+            <!-- Roman Colosseum -->
+            <rect x="520" y="146" width="270" height="86" rx="4" fill="#be955c"/>
+            <g fill="#2b180a">
+              <rect x="536" y="158" width="18" height="24" rx="9"/><rect x="568" y="158" width="18" height="24" rx="9"/>
+              <rect x="600" y="158" width="18" height="24" rx="9"/><rect x="632" y="158" width="18" height="24" rx="9"/>
+              <rect x="664" y="158" width="18" height="24" rx="9"/><rect x="696" y="158" width="18" height="24" rx="9"/>
+              <rect x="728" y="158" width="18" height="24" rx="9"/><rect x="760" y="158" width="18" height="24" rx="9"/>
+              <rect x="536" y="196" width="18" height="26" rx="9"/><rect x="568" y="196" width="18" height="26" rx="9"/>
+              <rect x="600" y="196" width="18" height="26" rx="9"/><rect x="632" y="196" width="18" height="26" rx="9"/>
+              <rect x="664" y="196" width="18" height="26" rx="9"/><rect x="696" y="196" width="18" height="26" rx="9"/>
+              <rect x="728" y="196" width="18" height="26" rx="9"/><rect x="760" y="196" width="18" height="26" rx="9"/>
+            </g>
+            <!-- Clock Tower -->
+            <rect x="752" y="102" width="52" height="130" fill="#a87c45"/>
+            <polygon points="746,102 778,64 810,102" fill="#8b4d24"/>
+            <circle cx="778" cy="128" r="16" fill="#f3e6c8"/>
+            <line x1="778" y1="128" x2="778" y2="117" stroke-width="2.5"/>
+            <line x1="778" y1="128" x2="786" y2="132" stroke-width="2.5"/>
+            <!-- Medieval Cathedral -->
+            <rect x="845" y="128" width="144" height="104" fill="#9c7344"/>
+            <polygon points="845,128 872,66 899,128" fill="#7c3f1c"/>
+            <polygon points="935,128 962,66 989,128" fill="#7c3f1c"/>
+            <polygon points="894,148 917,112 940,148" fill="#8b4d24"/>
+            <circle cx="917" cy="166" r="17" fill="#c7472f"/>
+            <path d="M902,232 L902,202 A15,15 0 0 1 932,202 L932,232 Z" fill="#2b180a"/>
+            <!-- Dutch Windmill with rotating sails -->
+            <polygon points="1032,232 1048,144 1084,144 1100,232" fill="#6b3e1d"/>
+            <g class="blades">
+              <rect x="1062" y="92" width="8" height="104" rx="2" fill="#ead8b0"/>
+              <rect x="1014" y="140" width="104" height="8" rx="2" fill="#ead8b0"/>
+              <circle cx="1066" cy="144" r="7" fill="#d9a441"/>
+            </g>
+            <!-- Striped Lighthouse -->
+            <polygon points="1164,232 1174,116 1196,116 1206,232" fill="#ead8b0"/>
+            <polygon points="1171,148 1199,148 1201,172 1169,172" fill="#c7472f"/>
+            <polygon points="1167,194 1203,194 1205,214 1165,214" fill="#c7472f"/>
+            <polygon points="1168,116 1185,84 1202,116" fill="#2b180a"/>
+            <!-- Japanese Pagoda -->
+            <rect x="1286" y="106" width="76" height="126" fill="#6b351b"/>
+            <polygon points="1248,200 1324,180 1400,200" fill="#8d4123"/>
+            <polygon points="1256,166 1324,148 1392,166" fill="#8d4123"/>
+            <polygon points="1264,134 1324,116 1384,134" fill="#8d4123"/>
+            <polygon points="1274,102 1324,78 1374,102" fill="#8d4123"/>
+            <line x1="1324" y1="78" x2="1324" y2="48" stroke="#e6b856" stroke-width="3.5"/>
+            <!-- Ground rule -->
+            <rect x="0" y="228" width="1440" height="14" fill="#140b04"/>
+          </g>
+        </svg>
+      </div>
+      <div class="parade" id="parade" aria-label="V2 episode characters — click any character to inspect"></div>
+    </div>
   </section>
 
-  <section id="week" class="band">
+  <!-- COMIC MARQUEE RIBBON -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>
+        <b>★</b> 1822 POYAIS · HE SOLD A FAKE COUNTRY
+        <b>★</b> 1904 CLEVER HANS · THE GENIUS HORSE?
+        <b>★</b> 1770 THE TURK · ROBOT VS NAPOLEON
+        <b>★</b> 1835 NEW YORK SUN · BAT-MEN ON THE MOON
+        <b>★</b> 1961 LAS VEGAS · SECRET COMPUTER VS ROULETTE
+        <b>★</b> 1917 COTTINGLEY · FAIRIES THAT FOOLED DOYLE
+      </span>
+      <span>
+        <b>★</b> 1822 POYAIS · HE SOLD A FAKE COUNTRY
+        <b>★</b> 1904 CLEVER HANS · THE GENIUS HORSE?
+        <b>★</b> 1770 THE TURK · ROBOT VS NAPOLEON
+        <b>★</b> 1835 NEW YORK SUN · BAT-MEN ON THE MOON
+        <b>★</b> 1961 LAS VEGAS · SECRET COMPUTER VS ROULETTE
+        <b>★</b> 1917 COTTINGLEY · FAIRIES THAT FOOLED DOYLE
+      </span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: THIS WEEK -->
+  <section id="week" class="band parchment">
     <div class="wrap">
-      <h2 class="tag blue">This week</h2>
-      <p class="sub">Six new stories. Times are shown in your own time zone.</p>
-      <div class="covers" id="covers"></div>
+      <div class="week-top rv">
+        <div>
+          <div class="tag-row">
+            <span class="eyebrow">Release calendar</span>
+            <h2 class="tag blue">This week</h2>
+          </div>
+          <p class="sub" style="margin-bottom:0">Six new V2 stories with comic-sticker covers and continuous 3D camera flights. Every release time converts automatically to your time zone.</p>
+        </div>
+
+        <div class="drop-card" aria-live="polite">
+          <div class="drop-head">
+            <span>Next episode countdown</span>
+            <span class="drop-tz" id="drop-tz">Local time</span>
+          </div>
+          <div class="cd-grid">
+            <div class="cd-box"><b id="cd-d">00</b><span>Days</span></div>
+            <div class="cd-box"><b id="cd-h">00</b><span>Hours</span></div>
+            <div class="cd-box"><b id="cd-m">00</b><span>Mins</span></div>
+            <div class="cd-box"><b id="cd-s">00</b><span>Secs</span></div>
+          </div>
+          <p class="cd-next" id="cd-next">Loading schedule…</p>
+        </div>
+      </div>
+
+      <div class="week-strip rv" id="week-strip" aria-label="Weekly release rhythm"></div>
+      <div class="covers rv" id="covers"></div>
     </div>
   </section>
 
-  <section id="made" class="band dark">
+  <!-- SECTION 2: INTERACTIVE V2 CAST STAGE -->
+  <section id="cast" class="band dark">
     <div class="wrap">
-      <h2 class="tag yellow">How it's made</h2>
-      <p class="sub">Every episode goes through the same four steps, on one home PC.</p>
-      <ol class="steps">
-        <li><b>1</b><h3>A true story</h3><p>A real person, a trick and a twist. Every date, name and number is checked against sources before a word is written. No invented quotes.</p></li>
-        <li><b>2</b><h3>One narrated take</h3><p>The script is voiced once, tightened, and timed word by word, so every caption and every camera move lands on its word.</p></li>
-        <li><b>3</b><h3>2D cast, 3D world</h3><p>Bean-headed characters drawn in code act inside inked 3D sets built for that story. The camera flies through doorways and lenses instead of cutting.</p></li>
-        <li><b>4</b><h3>Checked, mixed, shipped</h3><p>A motion check flags any still moment, music and sound effects are mixed to broadcast loudness, and big 1–2 word captions go on top.</p></li>
+      <div class="tag-row center rv">
+        <span class="eyebrow">New V2 cast &amp; cover look</span>
+        <h2 class="tag purple">Meet the cast</h2>
+      </div>
+      <p class="sub center rv">Click any character below to preview their comic sunburst palette, die-cut sticker hero, year stamp, and cover art.</p>
+
+      <div class="cast-stage rv" id="cast-stage">
+        <div class="cast-rays" aria-hidden="true"></div>
+        <div class="cast-glow" aria-hidden="true"></div>
+
+        <div class="cast-inner">
+          <div class="cast-hero-box" id="cast-hero-box">
+            <img id="cast-char-img" src="assets/cast/poyais.webp" alt="Gregor MacGregor">
+            <div class="stage-star" id="cast-star"></div>
+          </div>
+
+          <div class="cast-info">
+            <p class="cast-top" id="cast-top">HE SOLD A</p>
+            <h3 class="cast-banner" id="cast-banner">FAKE COUNTRY</h3>
+            <p class="cast-sub" id="cast-sub">AND 250 PEOPLE SAILED THERE</p>
+            <p class="cast-desc" id="cast-desc">A Scottish adventurer invented the imaginary kingdom of Poyais, sold its government bonds in London, and sent 250 settlers sailing toward a paradise that did not exist.</p>
+            <div class="cast-meta">
+              <a class="btn gold" id="cast-watch" href="https://youtu.be/p2jIZhYD9JA" target="_blank" rel="noopener">▶ Watch Episode</a>
+              <span class="rhythm-line" id="cast-when" style="margin:0">Scheduled this week</span>
+            </div>
+          </div>
+
+          <a class="cast-cover-thumb" id="cast-thumb" href="https://youtu.be/p2jIZhYD9JA" target="_blank" rel="noopener" aria-label="Open episode cover on YouTube">
+            <img id="cast-thumb-img" src="assets/week/poyais.jpg" alt="Poyais cover" width="540" height="960">
+          </a>
+        </div>
+
+        <div class="cast-tabs" id="cast-tabs" role="tablist" aria-label="Select a character"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: HOW V2 IS MADE -->
+  <section id="made" class="band parchment">
+    <div class="wrap">
+      <div class="tag-row rv">
+        <span class="eyebrow">The V2 video engine</span>
+        <h2 class="tag red">How it's made</h2>
+      </div>
+      <p class="sub rv">Every V2 episode runs through one open-source pipeline on a single home PC—combining hand-coded 2D cartoon acting with inked 3D camera worlds.</p>
+
+      <ol class="steps rv">
+        <li>
+          <span class="step-num" style="--s-bg:var(--pop-red);--s-fg:#fff">1</span>
+          <h3>A checked true story</h3>
+          <p>Real people, real tricks, real twists. Every date, name, and claim is verified against sources before a single line is written. Zero invented quotes.</p>
+          <span class="step-pill">Facts first · 62–80 s script</span>
+        </li>
+        <li>
+          <span class="step-num" style="--s-bg:var(--pop-blue);--s-fg:#fff">2</span>
+          <h3>One voice, word-timed</h3>
+          <p>Recorded in a single narrated take, tightened for pace, and aligned word-by-word with Whisper so every gag, caption, and camera beat lands on the exact word.</p>
+          <span class="step-pill">ElevenLabs + Whisper sync</span>
+        </li>
+        <li>
+          <span class="step-num" style="--s-bg:var(--pop-yellow);--s-fg:var(--ink)">3</span>
+          <h3>2D cast in inked 3D sets</h3>
+          <p>Bean-headed 2D characters in period costumes act inside inked three.js &amp; Blender EEVEE sets. The camera glides through doors and lenses instead of cutting.</p>
+          <span class="step-pill">≤ 2 hard cuts · continuous flight</span>
+        </li>
+        <li>
+          <span class="step-num" style="--s-bg:var(--pop-green);--s-fg:var(--ink)">4</span>
+          <h3>QA, mix &amp; comic cover</h3>
+          <p>Automated motion checks catch frozen beats, audio mixes to −14 LUFS with big 1–2 word captions, and the cover engine stamps the sunburst, sticker hero, and year badge.</p>
+          <span class="step-pill">−14 LUFS · 1080×1920 30 fps</span>
+        </li>
       </ol>
-      <ul class="stats">
-        <li><b>62–80 s</b><span>per story</span></li>
-        <li><b>≤ 2</b><span>hard cuts</span></li>
-        <li><b>30 fps</b><span>1080 × 1920</span></li>
-        <li><b>−14 LUFS</b><span>loudness</span></li>
+
+      <ul class="stats rv" aria-label="V2 episode specifications">
+        <li><b>62–80 s</b><span>Episode length</span></li>
+        <li><b>≤ 2</b><span>Hard cuts max</span></li>
+        <li><b>30 fps</b><span>1080 × 1920 vertical</span></li>
+        <li><b>−14 LUFS</b><span>Broadcast loudness</span></li>
+        <li><b>6 / wk</b><span>Mon · Wed · Fri</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="episodes" class="band">
+  <!-- SECTION 4: EARLIER EPISODES (SEASON 1 ARCHIVE) -->
+  <section id="episodes" class="band dark">
     <div class="wrap">
-      <h2 class="tag green">Earlier episodes</h2>
-      <p class="sub">From the first season of the channel.</p>
-      <div class="grid" id="grid"></div>
-      <p class="more"><a class="btn ink" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener">See them all on YouTube</a></p>
+      <div class="tag-row rv">
+        <span class="eyebrow">Season 1 archive</span>
+        <h2 class="tag green">Earlier episodes</h2>
+      </div>
+      <p class="sub rv">Browse our illustrated first-season shorts by series—from ancient legions and forgotten sea voyages to the Apollo 11 moon landing.</p>
+
+      <div class="filters rv" id="ep-filters" aria-label="Filter episodes by series"></div>
+      <div class="grid rv" id="grid"></div>
+
+      <p class="more rv">
+        <a class="btn gold" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener">▶ See all Shorts on YouTube</a>
+      </p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <a href="#" class="brand"><img src="logo.png" alt="" width="34" height="34"><span>The Chronicles <b>of History</b></span></a>
-    <ul>
-      <li><a href="presskit.html">Press kit</a></li>
-      <li><a href="terms.html">Terms of Service</a></li>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-      <li><a href="chronicles.ics">Calendar</a></li>
-      <li><a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <p class="small">Engine built on the open-source Ricks Clips Style Kit by @caesarscales (MIT). No cookies, no trackers: every file on this site is served from here.</p>
+    <div class="foot-top">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="" width="38" height="38">
+        <span>The Chronicles <b>of History</b></span>
+      </a>
+      <ul>
+        <li><a href="#week">This week</a></li>
+        <li><a href="#cast">The Cast</a></li>
+        <li><a href="#made">How it's made</a></li>
+        <li><a href="presskit.html">Press kit</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="chronicles.ics">Calendar</a></li>
+        <li><a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 The Chronicles of History. True stories, drawn alive.</span>
+      <span>Engine built on the open-source Ricks Clips Style Kit by @caesarscales (MIT). No cookies, no trackers—100% self-hosted.</span>
+    </div>
   </div>
 </footer>
-<script src="v2.js?v=2"></script>
+
+<button class="backtop" type="button" aria-label="Back to top">↑</button>
+<script src="v2.js?v=4"></script>
 </body>
 </html>
