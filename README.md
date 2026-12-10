@@ -17,17 +17,6 @@ This is **V2** of the channel: bean-headed 2D characters acting inside inked 3D 
 in one continuous camera flight, narrated, with big 1-2 word captions. Everything renders on one home PC.
 The engine is built on the [Ricks Clips Style Kit](THIRD_PARTY_NOTICES.md) by @caesarscales (MIT) and replaces the Remotion engine of V1.
 
-## This week (14-18 Dec 2026)
-
-| | Story | Out (UTC) |
-|---|---|---|
-| <img src="docs/assets/week/poyais.jpg" width="70"> | The man who sold a country that didn't exist (Poyais, 1822) | Mon 14, 16:00 |
-| <img src="docs/assets/week/clever_hans.jpg" width="70"> | The horse that fooled Berlin's experts (Clever Hans) | Mon 14, 22:00 |
-| <img src="docs/assets/week/chess_turk.jpg" width="70"> | The chess robot with a man inside (The Turk) | Wed 16, 16:00 |
-| <img src="docs/assets/week/moon_hoax.jpg" width="70"> | The newspaper that found bat-men on the Moon (1835) | Wed 16, 22:00 |
-| <img src="docs/assets/week/roulette_computer.jpg" width="70"> | Two professors took a computer to Las Vegas (1961) | Fri 18, 16:00 |
-| <img src="docs/assets/week/cottingley_fairies.jpg" width="70"> | Two girls fooled the creator of Sherlock Holmes (1917) | Fri 18, 22:00 |
-
 ## How a video is made
 
 ```
