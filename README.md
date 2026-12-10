@@ -5,77 +5,77 @@
 <h1 align="center">The Chronicles of History</h1>
 
 <p align="center">
-  <b>Historia real, dibujada con vida.</b> Historias de un minuto sobre gente real, trucos reales y giros reales.<br>
+  <b>True history, drawn alive.</b> One-minute stories about real people, real tricks and real twists.<br>
   <a href="https://www.youtube.com/@chroniclesofhistorytv">YouTube</a> ·
   <a href="https://www.tiktok.com/@chroniclesofhistorytv">TikTok</a> ·
-  <a href="https://adrlopech.github.io/Chronicles-of-History/">Web</a>
+  <a href="https://adrlopech.github.io/Chronicles-of-History/">Website</a>
 </p>
 
 ---
 
-Esta es la **V2** del canal: personajes 2D de cabeza redonda que actúan dentro de escenarios 3D entintados,
-con un solo vuelo de cámara continuo, narración y subtítulos grandes de 1-2 palabras. Todo se renderiza en un PC de casa.
-El motor parte del [Ricks Clips Style Kit](THIRD_PARTY_NOTICES.md) de @caesarscales (MIT) y sustituye al motor de Remotion de la V1.
+This is **V2** of the channel: bean-headed 2D characters acting inside inked 3D sets,
+in one continuous camera flight, narrated, with big 1-2 word captions. Everything renders on one home PC.
+The engine is built on the [Ricks Clips Style Kit](THIRD_PARTY_NOTICES.md) by @caesarscales (MIT) and replaces the Remotion engine of V1.
 
-## Esta semana (14-18 dic 2026)
+## This week (14-18 Dec 2026)
 
-| | Historia | Sale (UTC) |
+| | Story | Out (UTC) |
 |---|---|---|
-| <img src="docs/assets/week/poyais.jpg" width="70"> | El hombre que vendió un país que no existía (Poyais, 1822) | lun 14, 16:00 |
-| <img src="docs/assets/week/clever_hans.jpg" width="70"> | El caballo que engañó a los expertos de Berlín (Clever Hans) | lun 14, 22:00 |
-| <img src="docs/assets/week/chess_turk.jpg" width="70"> | El robot de ajedrez con un hombre dentro (El Turco) | mié 16, 16:00 |
-| <img src="docs/assets/week/moon_hoax.jpg" width="70"> | El periódico que encontró hombres-murciélago en la Luna (1835) | mié 16, 22:00 |
-| <img src="docs/assets/week/roulette_computer.jpg" width="70"> | Dos profesores llevaron un ordenador a Las Vegas (1961) | vie 18, 16:00 |
-| <img src="docs/assets/week/cottingley_fairies.jpg" width="70"> | Dos niñas engañaron al creador de Sherlock Holmes (1917) | vie 18, 22:00 |
+| <img src="docs/assets/week/poyais.jpg" width="70"> | The man who sold a country that didn't exist (Poyais, 1822) | Mon 14, 16:00 |
+| <img src="docs/assets/week/clever_hans.jpg" width="70"> | The horse that fooled Berlin's experts (Clever Hans) | Mon 14, 22:00 |
+| <img src="docs/assets/week/chess_turk.jpg" width="70"> | The chess robot with a man inside (The Turk) | Wed 16, 16:00 |
+| <img src="docs/assets/week/moon_hoax.jpg" width="70"> | The newspaper that found bat-men on the Moon (1835) | Wed 16, 22:00 |
+| <img src="docs/assets/week/roulette_computer.jpg" width="70"> | Two professors took a computer to Las Vegas (1961) | Fri 18, 16:00 |
+| <img src="docs/assets/week/cottingley_fairies.jpg" width="70"> | Two girls fooled the creator of Sherlock Holmes (1917) | Fri 18, 22:00 |
 
-## Cómo se hace un vídeo
+## How a video is made
 
 ```
-historia real verificada → guion → una toma de voz (ElevenLabs) → tiempos palabra a palabra (Whisper)
-→ reparto y escenarios 3D → render (Edge + three.js, o Blender EEVEE) → control de movimiento
-→ mezcla a −14 LUFS → portada → subida programada a YouTube y TikTok
+checked true story → script → one voice take (ElevenLabs) → word-by-word timing (Whisper)
+→ cast and 3D sets → render (Edge + three.js, or Blender EEVEE) → motion check
+→ mix to −14 LUFS → cover → scheduled upload to YouTube and TikTok
 ```
 
-| Regla | Valor |
+| Rule | Value |
 |---|---|
-| Duración | 62-80 s (nunca menos de 61 s) |
-| Cortes duros | 2 como máximo; el resto, transiciones por puertas, lentes o vuelos |
-| Formato | 1080×1920, 30 fps |
-| Sonido | −14 LUFS, pico real ≤ −1 dBTP |
-| Calendario | lunes, miércoles y viernes, 16:00 y 22:00 UTC |
+| Length | 62-80 s (never under 61 s) |
+| Hard cuts | 2 at most; everything else is a flight through doors, lenses or windows |
+| Format | 1080×1920, 30 fps |
+| Sound | −14 LUFS, true peak ≤ −2 dBTP |
+| Calendar | Monday, Wednesday and Friday, 16:00 and 22:00 UTC |
 
-Las reglas completas están en [RULEBOOK.md](RULEBOOK.md), con la lista de comprobación antes de entregar.
+The full rules, with the pre-delivery checklist, are in [RULEBOOK.md](RULEBOOK.md).
 
-## Estructura
+## Layout
 
-| Carpeta | Qué hay |
+| Folder | What's inside |
 |---|---|
-| `characters/` | El dibujante de personajes (`rick.js`) y trajes, sombreros y accesorios de época (`rick_ext.js`) |
-| `engine/` | Mundo three.js, tinta, desenfoque, etalonaje; `engine/parts/` se comparte entre vídeos |
-| `blender/` | Escenarios 3D reales renderizados con EEVEE en la GPU |
-| `tools/` | Voz, tiempos, subtítulos, mezcla, QA, portadas (`cover.py`) y el pipeline (`make_video.py`) |
-| `projects/<slug>/` | Un vídeo: `src/world.js`, `src/state.js`, `web/story.js`, `video.json`, `meta.json` |
-| `config/`, `services/`, `scripts/` | Canal: ajustes, subida a YouTube y TikTok con sus guardas, analíticas |
-| `docs/` | Guías de estilo y estudio, y la web pública (GitHub Pages) |
+| `characters/` | The character renderer (`rick.js`) and period outfits, hats and props (`rick_ext.js`) |
+| `engine/` | three.js world, ink, depth of field, grade; `engine/parts/` is shared by every video |
+| `blender/` | Real 3D sets rendered with EEVEE on the GPU |
+| `tools/` | Voice, timing, captions, mix, QA, covers (`cover.py`) and the pipeline (`make_video.py`) |
+| `projects/<slug>/` | One video: `src/world.js`, `src/state.js`, `web/story.js`, `video.json`, `meta.json` |
+| `config/`, `services/`, `scripts/` | Channel layer: settings, YouTube and TikTok upload with their guards, analytics |
+| `docs/` | Style guides and studies, and the public website (GitHub Pages) |
 
-## Puesta en marcha (Windows)
+## Setup (Windows)
 
-1. Instala **Python 3.11+**, **Node.js LTS**, **Git**, **Blender 4.5 LTS** y ffmpeg (`winget install ffmpeg`). Edge ya viene con Windows.
-2. En esta carpeta:
+1. Install **Python 3.11+**, **Node.js LTS**, **Git**, **Blender 4.5 LTS** and ffmpeg (`winget install ffmpeg`). Edge ships with Windows.
+2. In this folder:
    ```powershell
    python -m venv .venv
    .venv\Scripts\pip install -r requirements.txt
    npm install
    ```
-3. Copia tus claves en `.env` y autoriza los canales:
+3. Put your keys in `.env` and authorize the channels:
    ```powershell
    .venv\Scripts\python scripts\authenticate_yt.py
    .venv\Scripts\python scripts\authenticate_tt.py
    ```
 
-## Uso
+## Usage
 
-Proyecto nuevo y pipeline (desde PowerShell):
+New project and pipeline (from PowerShell):
 ```powershell
 python tools\new_project.py <slug> --from tesla_boat
 python tools\make_video.py <slug> voice
@@ -83,24 +83,24 @@ python tools\make_video.py <slug> look
 python tools\make_video.py <slug> finish
 ```
 
-Portada (1080×1920, junto al mp4 final):
+Cover (1080×1920, saved next to the final mp4):
 ```powershell
 node tools\cover_chars.mjs <slug>
 python tools\cover.py <slug>
 ```
 
-Subida programada a YouTube (pone la portada como miniatura):
+Scheduled YouTube upload (sets the cover as the thumbnail):
 ```powershell
-.venv\Scripts\python scripts\upload.py projects\<slug>\Rendered\<nombre>.mp4 projects\<slug>\meta.json --publish-at 2026-12-14T16:00:00Z
+.venv\Scripts\python scripts\upload.py projects\<slug>\Rendered\<name>.mp4 projects\<slug>\meta.json --publish-at 2026-12-14T16:00:00Z
 ```
-Se niega a subir un vídeo de menos de 61 s o con el token de otro canal. Para poner portadas a vídeos ya subidos: `scripts\set_thumbnails.py`.
-TikTok se programa desde TikTok Studio (pasos en [guide/publishing.md](guide/publishing.md)); `scripts\upload_tiktok.py` usa la API oficial.
+It refuses a video under 61 s or a token from another channel. To set covers on videos already uploaded: `scripts\set_thumbnails.py`.
+TikTok is scheduled from TikTok Studio (steps in [guide/publishing.md](guide/publishing.md)); `scripts\upload_tiktok.py` uses the official API.
 
-## Secretos
+## Secrets
 
-`.env`, `client_secrets.json`, `token.json`, `data/token.json` y `data/tiktok_token.json` están en `.gitignore` y no se suben nunca.
-La carpeta `reference/` (fotogramas de otros canales, solo para estudio) tampoco se publica.
+`.env`, `client_secrets.json`, `token.json`, `data/token.json` and `data/tiktok_token.json` are in `.gitignore` and are never pushed.
+The `reference/` folder (frames from other channels, for study only) is never published either.
 
-## Licencia
+## License
 
-MIT. Ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
