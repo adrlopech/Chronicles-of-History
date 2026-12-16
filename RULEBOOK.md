@@ -35,7 +35,7 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 13. Tighten with silence-only trimming (tools/tighten_voice.py). **Never clip a word.** The video may run longer instead.
 14. Compress the voice (~3:1, 5–6 dB loudness range) so every word is equally present.
 15. Music: a real downloaded track (new one every video), light/playful, continuous, mood shift at the twist, **~20 dB under the voice**.
-16. SFX: real files only, **~8 hits per 10 s, ~12 dB under the voice**. Whooshes on camera moves, chimes/glock on reveals, cartoon foley locked to actions (squeaks, bloops, scrapes, thuds, register dings). About 1 in 3 scene changes gets a hit.
+16. SFX: real files only, **~8 hits per 10 s, ~12 dB under the voice**. Whooshes on camera moves, chimes/glock on reveals, cartoon foley locked to actions (squeaks, bloops, scrapes, thuds, register dings). About 1 in 3 scene changes gets a hit. Whooshes on camera moves come from the auto layer (`"auto": {"whoosh": true}` in video.json, rule 54); hand cues are for foley, reveals and special whooshes.
 17. Master to -14 LUFS, true peak -2 dBTP. End about 0.3 s after the last word.
 
 ## D. CHARACTERS AND CAST
@@ -147,3 +147,90 @@ Never reuse a music track from a previous video. Keep a music log (video → tra
 ## 51. Every camera key stays inside the set
 A camera fitted to "include everyone" can fly backwards through a wall or above a ceiling. Clamp every camera key inside the set's
 walls and ceiling, and scan every frame for it before rendering.
+
+## 52. Motion blur is automatic
+The engine averages sub-frames across a half-frame shutter whenever the camera moves faster than ~20 px per frame
+(`engine/parts/50_tail.js`), never across a hard cut. Actors and the world stay at frame f; only the camera moves inside the shutter.
+Leave it on. A story can tune it with `export const MOTION_BLUR = { px: 10, max: 12, shutter: 0.5 }` or turn it off with `false`.
+
+## 53. Every set has air
+Each light preset declares its atmosphere: `atmo: 'dust' | 'embers' | 'snow' | 'rain' | 'haze'` with `atmoAmt` (0–1), optional
+`atmoCol`/`atmoSize`, and, outdoors or in big halls, ground fog: `hfog` (density, ~0.1–0.3), `hfogTop` (m), `hfogCol`, `hfogStart` (m).
+Interiors default to dust, fires and forges to embers, candle rooms and casinos to haze. Sets without air set `atmoAmt: 0` so the
+blend between sets fades it. Particles and fog never touch the cards (faces stay pure white, rule 20).
+
+## 54. The auto sound layer
+`video.json` gets `"auto": {"whoosh": true, "twist": <frame of the reveal word>, "sidechain": true}`. The mixer then reads the camera
+(`tools/camera_events.mjs`), drops a whoosh on each fast move (sized by speed, panned with the move, never within 12 frames of a hand cue),
+dips the music for the second before the twist and hits a stinger on it, and ducks the music smoothly under the voice.
+Hand cues may pan: `[frame, "sfx", dB, -0.6]` or `[frame, "sfx", dB, {"at": [x, y, z]}]` to follow a point in the set.
+
+## 55. Nobody freezes: the idle layer
+Create the card factory with the frame: `K.cardMaker(T, CAST, out, 1.15, f)`. Every actor then blinks, lets its eyes drift and
+breathes (±1.1% squash about the feet, its own rhythm seeded by name) unless the call sets `blink`, `look` or `breath: false` itself.
+This is life between actions, not acting: rule 26 still holds, every beat still needs a story action.
+
+## 56. Mouths follow the voice
+`make_video.py build` writes `web/mouth.js` from the existing take (`tools/mouth.py`, no voice is generated). In story.js:
+`import { MOUTH } from './mouth.js'` and give the speaker on screen `talk: K.talkAt(MOUTH, f, from, to)` for the frames of their
+quoted line. Five mouth steps: closed (the expression's mouth), small, mid, o, wide. Everyone else keeps the closed mouth.
+`talk: true/false` still works for crowd chatter.
+
+## 57. Characters sit in the set
+Cards get a contact shadow that is dark and tight on the floor and fades as the actor lifts (`ground` sets the floor height), plus
+a light wrap: 5 px of the set's colour bleed into the silhouette edge (`wrap` in the light preset, default 0.3, 0 turns it off).
+The wrap touches the outline only; faces stay pure white (rule 20).
+
+## 58. Geography goes on a map, never in a caption
+When the story moves between places, show it on the map kit (`engine/parts/36_map.js`): `mapBoard(G, {title, land, labels})`
+puts a parchment chart on a board, `MAP.route()` draws a dashed route with a ship, coach or pawn riding its tip, `MAP.pin()`
+drops a labelled pin, `MAP.stamp()` slams a year seal. Drive them in worldAt with `W.maps = { name: { routes, pins, stamps } }`
+(0..1 each). Coasts are simplified shapes (`blobLand` for invented places like Poyais); real places keep their real relative
+positions. Pair each stamp with a camera kick and a hit cue.
+
+## 59. Light glows, sun rays only toward the sun
+`bloom` (0..1, `bloomThr` default 0.97) in a light preset makes lamps, bulbs, glints and the sun glow; `shafts` (0..1) adds rays
+from the sun when it is in front of the camera (set `az`/`el` so it is). Cards never bloom and never get glow on them (rule 20).
+Use bloom 0.4-0.8 on lamp-lit and sunny sets, shafts 0.5-0.8 on outdoor shots facing the sun, 0 indoors.
+
+## 60. Nothing passes through anything: run the scene check
+`make_video.py <slug> check` (part of `look` and `finish`) walks the whole video and lists, with output frame ranges:
+props passing through props (a moving object, or a small prop whose centre sits inside something big), solids cutting through
+an actor's head, heads more than 35% hidden behind a solid, and the camera's subject blocked by a wall or prop. Fix every line
+before the render: move the prop or the actor, raise the camera, or shift the path. Opt outs, only when it is meant: actor extra
+`{check: false}` (a deliberate peek), `mesh.userData.noCheck = true` (effects), `export const CHECK_OK = ['shot id']` in story.js
+(a wipe past a door frame). Ships: passengers stand at `deck()` spots between the masts; sails hang above head height.
+
+## 61. Words stay sharp in motion blur
+Motion blur moves the world and the actors with the shutter, so whatever the camera tracks stays sharp and only the rest
+smears. Any readable text on screen (everything made with `sign()`, and meshes registered with `text(mesh)`) is never allowed
+to smear more than 4 px: the shutter closes down for that frame.
+
+## 62. Pace: tempo
+`"tempo": 0.75` in video.json plays the whole story 25% slower without touching story.js: the engine renders in-between frames,
+the existing take is stretched with ffmpeg atempo (pitch kept, no new voice), captions and every cue follow. story.js and
+video.json keep story frames; `--frames` for stills also takes story frames. Default 1. Check the result stays under ~90 s.
+
+## 63. Not everything in one room: use the ready-made scenes
+Twelve whole sets are ready (docs/10_SCENES.md): street, ship at sea, courtroom, throne room, army camp, desert dig, castle,
+railway station, market square, prison, snowy mountain, press room. A video moves through at least two different places when
+the story does; build them with `setX(x, z, opts)` in world.js and place them with `K.place(name, x, z, opts)` in story.js
+(spots for actors, named cameras, the matching light preset). Change the options (seed, colours, names) so two videos never
+look the same, add the story's own props on top, and run the scene check.
+
+## 64. Sets look used, lit and alive (the look layer)
+Every toon material is weathered (tone per piece, organic stains, run-off streaks on walls, damp and moss at the base, worn floors,
+ruts, puddles with a damp rim) and takes light by its kind (varnish, oiled or rusty metal, gold, glass reflect the sky; puddles catch
+lamp glints). Light preset keys: wear, moss, wet, gloss, clouds, wind, windDir, waves, atmo (dust, motes, leaves, sand, snow, blizzard,
+rain, embers, haze). Set builders add the life: cloth() for flags, sails, banners, pages and flaps; rope() for rigging, chains and
+lines; flame() lights, flickers, sparks and smokes; emitter() for steam, spray and fountains; lightShaft() and halo() for visible
+light; lkWear()/lkRuts() where people walk and carts roll. Sails only belly away from the mast, their corners stay tied, rigging
+stays clear of the canvas: the scene check tests cloth and ropes every frame. Keep the ink: realism comes from wear, light and motion,
+never from dropping the outlines.
+Light and depth keys (per scene, each one can be switched off if a shot gets slow): reflect (y of the water or puddle plane: a real
+half-resolution mirror pass; null = sky tint only), envMaps (cube map per set for glass and polished metal, captured once), fireShadow
+(the nearest fire casts soft, moving shadows), relief (parallax depth of bricks, cobbles, boards; 0 = flat), bounce (warm-cool fill in
+shade), rim (edge light against the sun), cloudShadow (clouds drifting over the ground), godRays (sun beams that follow the sun:
+sunShaft() through windows and between roofs). Big stone work is real geometry (mergeBoxes: pyramid courses, obelisk blocks, castle
+stones); stones that only stand out of a wall use flatNd so they catch light without filling the wall with ink.
+

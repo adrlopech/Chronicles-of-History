@@ -1,4 +1,4 @@
-// Shared story helpers (our own, built from tesla_boat). Import in web/story.js:  import * as K from './storykit.js';
+﻿// Shared story helpers (our own, built from tesla_boat). Import in web/story.js:  import * as K from './storykit.js';
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -17,11 +17,22 @@ export const cyc = (f, seed, list, per = 16) => list[Math.floor((f + seed * 7) /
 export const arm = (a, b, t) => (t <= 0 ? a : t >= 1 ? b : { a, b, t: q2(t) });
 export const walkPh = (f, speed = 0.09, off = 0) => q2((f * speed + off) % 1);
 export const bob = (f, seed = 0, h = 0.05) => q(Math.abs(Math.sin((f + seed * 5) * 0.32)) * h, 3);
-/** card factory: P(who, opts, [x,y,z], extra) -> actor. Faces are never tinted (engine rule). */
-export const cardMaker = (T, CAST, out, scale = 1.15) => (who, o, pos, extra = {}) => {
-  const opts = { blink: false, ...o };
-  out.push({ key: who + JSON.stringify(opts), draw: (p) => { const g = p.g; g.save(); g.translate(300, 975); g.scale(scale, scale); T.rick(g, CAST[who], opts); g.restore(); }, x: pos[0], y: pos[1], z: pos[2], ...extra });
+/** card factory: P(who, opts, [x,y,z], extra) -> actor. Faces are never tinted (engine rule).
+ *  Pass the frame (cardMaker(T, CAST, out, 1.15, f)) to switch on the idle layer: every actor blinks, lets its eyes drift and breathes
+ *  on its own rhythm (seeded by name) unless the call sets blink / look / breath itself. breath: false turns breathing off for one actor. */
+const NO_BLINK = ['laugh', 'beam', 'smugsmile', 'sleepy', 'bored', 'wink'];
+const seedOf = (name) => { let h = 7; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h % 97; };
+export const cardMaker = (T, CAST, out, scale = 1.15, f = null) => (who, o, pos, extra = {}) => {
+  const idle = f != null, sd = seedOf(who + (extra.seed ?? ''));
+  const opts = { blink: false, ...(idle ? { blink: blinkAt(f, sd) && !NO_BLINK.includes(o.expr) && o.walk == null, look: look(f, sd, 0.3) } : {}), ...o };
+  if (typeof opts.talk === 'number') opts.talk = Math.round(opts.talk * 4) / 4;     // 5 mouth steps keep the card cache small
+  const breath = idle && o.breath !== false && o.walk == null && !o.squash ? 0.011 * Math.sin(f * 2 * Math.PI / (78 + sd % 23) + sd) : 0;
+  delete opts.breath;
+  out.push({ key: who + JSON.stringify(opts), draw: (p) => { const g = p.g; g.save(); g.translate(300, 975); g.scale(scale, scale); T.rick(g, CAST[who], opts); g.restore(); },
+    x: pos[0], y: pos[1], z: pos[2], breath, ...extra });
 };
+/** voice-driven mouth: MOUTH is web/mouth.js (built from Raw/voice_tight.wav); returns 0..1 for frame f, 0 outside [from, to] */
+export const talkAt = (MOUTH, f, from = 0, to = Infinity) => (f < from || f > to ? 0 : MOUTH[Math.max(0, Math.min(MOUTH.length - 1, Math.round(f)))] || 0);
 /** a small talking/reacting crowd: list of [who, x, z, seed]; mood(i) -> {expr, L, R} */
 export const crowd = (P, f, list, mood, extra = {}) => list.forEach(([who, x, z, seed = 0], i) => {
   const m = mood(i, seed); P(who, { look: look(f, seed + i, 0.45), blink: blinkAt(f, seed + i + 3) && !['laugh', 'beam'].includes(m.expr), ...m }, [x, m.y || 0, z], extra);
@@ -39,26 +50,41 @@ export const orbit = (c, r0, r1, a0, a1, h0, h1, fov = 42, roll = 0, lookUp = 0)
 export const follow = (target, off0, off1, fov = 44, roll = 0, lookOff = [0, 0, 0]) => (f, u) => {
   const t = target(f); return { pos: add3(t, lerp3(off0, off1, u)), look: add3(t, lookOff), fov: Array.isArray(fov) ? lerp(fov[0], fov[1], u) : fov, roll: Array.isArray(roll) ? lerp(roll[0], roll[1], u) : roll }; };
 /** SEG: [{id, a, b, set, cam: move(...)|orbit(...)|follow(...)|(f,u)=>{}, cut?, tr?, ease?}]  (cut: true = hard cut at a, max 2 per video) */
+/** segment index at story frame f; a fractional f between b and the next a (tempo < 1) belongs to the next shot */
+export const segAt = (SEG, f) => { const i = SEG.findIndex((s) => f <= s.b); return i < 0 ? SEG.length - 1 : i; };
 export const buildCamera = (SEG, KICKS = []) => (f) => {
-  const i = Math.max(0, SEG.findIndex((s) => f >= s.a && f <= s.b)), s = SEG[i];
+  const i = segAt(SEG, f), s = SEG[i];
   const uOf = (S, g) => (S.ease === 'linear' ? ramp(g, S.a, S.b) : smooth(ramp(g, S.a, S.b)));
   let c = s.cam(f, uOf(s, f)); const tr = s.tr ?? 10;
   if (i > 0 && !s.cut && tr && f < s.a + tr) { const S0 = SEG[i - 1], p = S0.cam(S0.b, 1), t = smooth((f - s.a + 1) / tr);
     c = { pos: lerp3(p.pos, c.pos, t), look: lerp3(p.look, c.look, t), fov: lerp(p.fov, c.fov, t), roll: lerp(p.roll || 0, c.roll || 0, t) }; }
   const hh = 0.006 * dist(c.pos, c.look) ** 0.5;
   c.look = [c.look[0] + hh * Math.sin(f * 0.13), c.look[1] + hh * Math.sin(f * 0.171 + 1), c.look[2] + hh * Math.sin(f * 0.11 + 2)];
-  for (const k of KICKS) { const d = f - k.f; if (d >= 0 && d < 8) { const sh = (d % 2 ? -1 : 1) * (k.a || 0.035) * (1 - d / 8); c.look = [c.look[0] + sh, c.look[1] + sh * 1.5, c.look[2]]; c.roll = (c.roll || 0) + sh * 30; } }
+  for (const k of KICKS) { const d = f - k.f; if (d >= 0 && d < 8) { const sh = (Math.floor(d) % 2 ? -1 : 1) * (k.a || 0.035) * (1 - d / 8); c.look = [c.look[0] + sh, c.look[1] + sh * 1.5, c.look[2]]; c.roll = (c.roll || 0) + sh * 30; } }
   c.flash = 0; return c;
 };
 export const shotsOf = (SEG) => SEG.map((s) => ({ id: s.id, a: s.a, b: s.b, light: s.set }));
-export const shotFinder = (SHOTS) => (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const shotFinder = (SHOTS) => (f) => SHOTS[segAt(SHOTS, f)];
 /** depth of field: focus on SEG.focus(f) if given, else on the look point */
-export const buildDof = (SEG, camAt) => (f) => { const s = SEG.find((x) => f >= x.a && f <= x.b) || SEG[SEG.length - 1], C = camAt(f);
+export const buildDof = (SEG, camAt) => (f) => { const s = SEG[segAt(SEG, f)], C = camAt(f);
   const p = s.focus ? s.focus(f) : C.look; return { focus: dist(C.pos, p), cinf: s.cinf ?? 8 }; };
 
 // ---------- light presets (copy and tweak per set) ----------
 const W = { skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' };
 export const LIGHT = {
+  camp: { az: 230, el: 32, sky: '#e8dcc8', ground: '#8a8060', hemi: 1.2, sun: '#ffe0b0', sunI: 1.45, fog: '#d8ccb4', fogNear: 25, fogFar: 140, sat: 1.08, vig: 0.26, shadowExt: 16, atmo: 'haze', atmoAmt: 0.35, hfog: 0.12, hfogCol: '#d8ccb4', bloom: 0.5, skyTop: '#8fa8c8', skyHor: '#ecdcc0', waterDeep: '#2f6f8f', waterShal: '#5fa8bf', glint: '#f0fbff' , wet: 0.35, clouds: 0.6, wind: 1.2 , fireShadow: true },
+  desert: { az: 160, el: 62, sky: '#fff4dc', ground: '#e8c88a', hemi: 1.3, sun: '#fff0cc', sunI: 1.9, fog: '#f4e4c4', fogNear: 40, fogFar: 200, sat: 1.18, vig: 0.18, shadowExt: 20, atmo: 'dust', atmoAmt: 0.5, bloom: 0.6, shafts: 0.5, skyTop: '#6fa8e0', skyHor: '#f4e8d0', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , atmo: 'sand', atmoAmt: 0.7, clouds: 0.25, wind: 1.3, wear: 1.3 , sat: 1.04, clouds: 0.3, cloudCol: '#fffaf0' },
+  castle: { az: 140, el: 45, sky: '#e4eef8', ground: '#8fae6a', hemi: 1.25, sun: '#fff2dc', sunI: 1.6, fog: '#dce6ee', fogNear: 30, fogFar: 160, sat: 1.12, vig: 0.22, shadowExt: 20, atmo: 'haze', atmoAmt: 0.4, bloom: 0.4, skyTop: '#6f9fd8', skyHor: '#e0ecf4', waterDeep: '#2f5f6a', waterShal: '#4f8a8a', glint: '#e8f4f8' , moss: 0.55, clouds: 0.6, wind: 1.1, waves: 0.3 , reflect: -0.15 , reflect: -0.45 , sat: 1.0 },
+  station: { az: 120, el: 50, sky: '#eef0f2', ground: '#9a9088', hemi: 1.25, sun: '#fff0dc', sunI: 1.45, fog: '#e0dcd8', fogNear: 25, fogFar: 120, sat: 1.06, vig: 0.24, shadowExt: 18, atmo: 'haze', atmoAmt: 0.5, bloom: 0.4, skyTop: '#8fa8c0', skyHor: '#e8eaec', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , atmo: 'motes', atmoAmt: 0.5, clouds: 0.55, wind: 0.8 },
+  market: { az: 130, el: 55, sky: '#f0f4f8', ground: '#c0a888', hemi: 1.3, sun: '#fff2d8', sunI: 1.6, fog: '#e8e4dc', fogNear: 25, fogFar: 120, sat: 1.18, vig: 0.2, shadowExt: 14, atmo: 'dust', atmoAmt: 0.4, bloom: 0.4, skyTop: '#6fa8e0', skyHor: '#e4eef4', waterDeep: '#3f8fb0', waterShal: '#7fd0e0', glint: '#f4fcff' , wet: 0.2, clouds: 0.5, wind: 0.9, atmo: 'leaves', atmoAmt: 0.3 , reflect: 0 },
+  prison: { az: 150, el: 55, sky: '#b8c4d8', ground: '#5a5a62', hemi: 1.0, sun: '#d8e4ff', sunI: 1.15, fog: '#2a2e3a', fogNear: 12, fogFar: 50, sat: 0.95, vig: 0.4, shadowExt: 10, atmo: 'dust', atmoAmt: 0.6, hfog: 0.3, hfogCol: '#3a4050', bloom: 0.7, skyTop: '#7f98b8', skyHor: '#c8d4e0', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , moss: 0.45, wear: 1.4, atmo: 'motes', atmoAmt: 0.8, wind: 0.2 , az: 260, fireShadow: true },
+  snow: { az: 200, el: 30, sky: '#eef4fc', ground: '#e8eef8', hemi: 1.35, sun: '#fff8f0', sunI: 1.5, fog: '#e4ecf6', fogNear: 25, fogFar: 160, sat: 1.05, vig: 0.22, shadowExt: 20, atmo: 'snow', atmoAmt: 0.6, bloom: 0.5, skyTop: '#7fa8d8', skyHor: '#eaf0f8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , atmo: 'blizzard', atmoAmt: 0.7, clouds: 0.8, cloudShade: '#8a98b0', wind: 1.6 },
+  press: { az: 100, el: 55, sky: '#fff2e0', ground: '#a88a6a', hemi: 1.25, sun: '#fff0d8', sunI: 1.35, fog: '#e4d8c8', fogNear: 18, fogFar: 70, sat: 1.06, vig: 0.26, shadowExt: 10, atmo: 'dust', atmoAmt: 0.7, bloom: 0.4, skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , atmo: 'motes', atmoAmt: 0.8, wind: 0.3 , az: 260 , atmoAmt: 0.4 },
+  street: { wet: 0.45, moss: 0.3, clouds: 0.62, wind: 1, az: 135, el: 48, sky: '#eaf2fa', ground: '#b0a490', hemi: 1.3, sun: '#fff2dc', sunI: 1.55, fog: '#dfe6ea', fogNear: 25, fogFar: 120, sat: 1.12, vig: 0.2, shadowExt: 16, atmo: 'leaves', atmoAmt: 0.6, bloom: 0.4, skyTop: '#7fb0e0', skyHor: '#e8eef2', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , reflect: 0 },
+  streetNight: { wet: 0.7, moss: 0.3, clouds: 0.35, cloudCol: '#4a5078', cloudShade: '#1c2038', sunGlow: 0.08, wind: 0.7, atmo: 'dust', atmoAmt: 0.4, az: 160, el: 50, sky: '#8f9fd0', ground: '#3a3a52', hemi: 0.95, sun: '#b8c8ff', sunI: 0.9, fog: '#1f2440', fogNear: 18, fogFar: 110, sat: 1.1, vig: 0.32, shadowExt: 16, hfog: 0.18, hfogCol: '#3a4068', bloom: 0.9, bloomThr: 0.85, skyTop: '#0f1430', skyHor: '#2a3058', waterDeep: '#1a3048', waterShal: '#2a4a68', glint: '#c8d8ff' , reflect: 0, fireShadow: true , stars: 0.9, sunDisc: '#f4f0e0', sunSize: 0.008, sunGlow: 0.18, skyHor: '#3a4470' },
+  atSea: { waves: 1.1, wet: 0.3, clouds: 0.55, wind: 1.3, az: 200, el: 30, sky: '#dcefff', ground: '#6f8fa0', hemi: 1.25, sun: '#fff0d0', sunI: 1.7, fog: '#cfe2ee', fogNear: 40, fogFar: 220, sat: 1.15, vig: 0.2, shadowExt: 18, atmo: 'haze', atmoAmt: 0.4, bloom: 0.5, shafts: 0.6, skyTop: '#5f9fdc', skyHor: '#dceef8', waterDeep: '#1f5f88', waterShal: '#3f98b8', glint: '#f4fbff' , reflect: -0.85 },
+  court: { az: 110, el: 55, sky: '#fff4e0', ground: '#b08a60', hemi: 1.3, sun: '#fff0d8', sunI: 1.35, fog: '#e8dcc8', fogNear: 20, fogFar: 80, sat: 1.08, vig: 0.24, shadowExt: 12, atmo: 'dust', atmoAmt: 0.7, bloom: 0.3, skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , atmo: 'motes', atmoAmt: 0.7, wind: 0.15 , az: 180 , atmoAmt: 0.4 },
+  throne: { az: 120, el: 60, sky: '#fff0d8', ground: '#c8a878', hemi: 1.25, sun: '#ffe8c8', sunI: 1.5, fog: '#efe0c8', fogNear: 25, fogFar: 100, sat: 1.15, vig: 0.26, shadowExt: 16, atmo: 'dust', atmoAmt: 0.5, bloom: 0.6, skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , atmo: 'motes', atmoAmt: 0.6, wind: 0.2 , az: 170, fireShadow: true , atmoAmt: 0.4 },
   warmHall: { az: 120, el: 62, sky: '#fff4e0', ground: '#c8a880', hemi: 1.3, sun: '#fff1dc', sunI: 1.5, fog: '#f3e6d0', fogNear: 30, fogFar: 160, sat: 1.12, vig: 0.2, shadowExt: 14, ...W },
   workshop: { az: 200, el: 58, sky: '#eef2ff', ground: '#a8846a', hemi: 1.35, sun: '#fff0dc', sunI: 1.35, fog: '#e0d8cc', fogNear: 18, fogFar: 90, sat: 1.14, vig: 0.24, shadowExt: 9, ...W },
   parlour: { az: 60, el: 60, sky: '#ffffff', ground: '#e0ccb0', hemi: 1.4, sun: '#fff6e8', sunI: 1.3, fog: '#f4f0ea', fogNear: 18, fogFar: 70, sat: 1.1, vig: 0.18, shadowExt: 7, ...W },
@@ -99,3 +125,53 @@ export const blendLight = (A, B, t) => { if (t <= 0) return A; if (t >= 1) retur
 export const buildLightFor = (SEG, LIGHTS, fade = 24) => (S, f) => { const i = SEG.findIndex((s) => f >= s.a && f <= s.b), s = SEG[Math.max(0, i)];
   const L = LIGHTS[s.set]; if (i <= 0 || s.cut) return L; let j = i; while (j > 0 && SEG[j - 1].set === s.set && !SEG[j].cut) j--;
   if (j === 0 || SEG[j].cut) return L; const prev = LIGHTS[SEG[j - 1].set]; return blendLight(prev, L, ramp(f, SEG[j].a, SEG[j].a + fade)); };
+
+// ---------- ready-made scenes (built in world.js by setStreet / setShipDeck / setCourt / setThrone ...; see docs/10_SCENES.md) ----------
+// Local coordinates: +z faces the camera side, y is the floor height at that spot. Cameras are [pos, look] pairs.
+export const SCENE_LAYOUT = {
+  street: (o = {}) => { const L = o.length || 26; return { light: o.night ? 'streetNight' : 'street',
+    spots: { centre: [0, 0, 1.5], road: [0, 0, 2.4], cart: [5.4, 0, -0.4], pavementL: [-6, 0.15, -2.6], pavementC: [0, 0.15, -2.6], pavementR: [8, 0.15, -2.6], doorway: [0, 0.15, -3.5] },
+    cams: { wide: [[0, 1.7, 9], [0, 2.4, -3.5]], low: [[-7, 0.7, 2.2], [4, 1.6, -2.6]], high: [[2, 6.5, 10], [0, 0.5, -1.5]], pavement: [[-7, 1.6, 1.4], [1, 1.5, -2.6]], close: [[1.2, 1.6, 1.2], [0, 1.6, -2.6]] } }; },
+  ship: () => ({ light: 'atSea',
+    spots: { helm: [8.0, 1.22, 0.4], quarterdeck: [6.4, 1.22, 1.2], mainmast: [0.2, 0, -1.4], bow: [-7.8, 0, 0.6], railL: [-5.5, 0, 1.9], railC: [-0.6, 0, 2.0], railR: [3.5, 0, 1.3], hatch: [-1.3, 0, 0.2], cannon: [-1.5, 0, 1.3] },
+    cams: { wide: [[-2, 3.2, 11], [0, 2.6, 0]], helm: [[3.2, 3.0, 2.1], [8.0, 2.3, 0.2]], low: [[-12, 1.4, 4.2], [-5, 2.0, 0.6]], mast: [[0.5, 8, 6], [0, 0.5, 0]], rail: [[-3, 1.7, 4.5], [-1, 1.6, 1.9]] } }),
+  court: () => { const D = 12, jx = 13 / 2 - 1.9, s = { judge: [0, 0.5, -D / 2 + 1.35], witness: [-3.6, 0.35, -D / 2 + 2.5], defendant: [-1.8, 0, 1.6], counsel: [1.6, 0, 1.7], clerk: [-1.9, 0.5, -D / 2 + 2.0], door: [-13 / 2 + 0.9, 0, 4.2], aisle: [0, 0, 3.2] };
+    for (let k = 0; k < 6; k++) s['jury' + k] = [jx + 0.25 + (k % 2) * 0.7, 0.3 + (k % 2) * 0.35, -2.2 + Math.floor(k / 2) * 1.4];
+    for (let k = 0; k < 6; k++) s['public' + k] = [(k % 2 ? 1 : -1) * (2.0 + Math.floor(k / 2) * 0.9), 0, 3.6 + (k % 3 === 2 ? 1.2 : 0)];
+    return { light: 'court', spots: s,
+      cams: { wide: [[0, 2.4, 9.5], [0, 1.8, -3]], judge: [[0.4, 1.9, -1.2], [0, 2.1, -D / 2 + 1.4]], witness: [[-1.4, 1.8, -0.4], [-3.6, 1.9, -D / 2 + 2.5]], jury: [[1.4, 1.8, 0.8], [jx, 1.5, -0.6]], high: [[-4, 5.4, 4], [0, 0.6, -2]], table: [[0, 1.5, 4.4], [-1.8, 1.4, 1.2]] } }; },
+  throne: () => { const D = 20, s = { throne: [0, 1.46, -D / 2 + 1.75], dais: [1.6, 0.9, -D / 2 + 2.6], guardL: [-2.6, 0.3, -D / 2 + 3.6], guardR: [2.6, 0.3, -D / 2 + 3.6], door: [0, 0, D / 2 - 1.5] };
+    for (let k = 0; k < 8; k++) s['carpet' + k] = [0, 0, -D / 2 + 4.6 + k * 1.9];
+    for (let k = 0; k < 4; k++) { s['courtL' + k] = [-2.4, 0, -D / 2 + 6 + k * 2.6]; s['courtR' + k] = [2.4, 0, -D / 2 + 6 + k * 2.6]; }
+    return { light: 'throne', spots: s,
+      cams: { wide: [[0, 2.6, D / 2 - 2], [0, 2.2, -D / 2 + 2]], throne: [[0.6, 2.4, -D / 2 + 6], [0, 2.6, -D / 2 + 1.7]], side: [[-3.2, 1.8, -1], [0, 1.8, -D / 2 + 3]], high: [[3.6, 7.5, 6], [0, 0.5, -4]], approach: [[0, 1.6, 2], [0, 2.0, -D / 2 + 1.8]] } }; },
+  camp: () => ({ light: 'camp',
+    spots: { fire: [2.4, 0, 1.9], fireL: [-1.7, 0, 2.0], fireR: [3.4, 0, 0.9], cannon: [-4.6, 0, 3.0], tent: [-2.8, 0, -3.2], flag: [2.0, 0, -5.4], centre: [0, 0, 3.4], gate: [0, 0, -6.4] },
+    cams: { wide: [[0, 2.2, 11], [0, 1.6, -3]], fire: [[2.4, 1.3, 4.6], [0.6, 1.0, 0.6]], cannon: [[-3.0, 1.2, 5.2], [-5.6, 0.9, 0.8]], high: [[4, 8, 10], [0, 0, -2]], tents: [[-8, 1.8, 4], [-2.8, 1.4, -4.6]] } }),
+  desert: () => ({ light: 'desert',
+    spots: { tent: [-3.8, 0, -0.6], table: [-2.0, 0, 0.6], dig: [2.0, 0, -1.6], digDoor: [3.2, 0, -3.3], obelisk: [5.4, 0, -7.6], centre: [0, 0, 2], palm: [9.0, 0, -2.6] },
+    cams: { wide: [[0, 2.0, 10], [0, 3.0, -10]], pyramid: [[1, 1.2, 6], [-6, 6, -38]], dig: [[0.6, 1.8, 2.4], [3.2, 0.9, -3.6]], tent: [[-1.2, 1.6, 3.4], [-3.8, 1.3, -1.6]], high: [[6, 9, 12], [0, 0, -4]] } }),
+  castle: () => ({ light: 'castle',
+    spots: { bridge: [0, 0.1, -4.6], gate: [0, 0.1, -7.4], bank: [0, 0, -1.4], bankL: [-2.4, 0, -1.2], bankR: [2.4, 0, -1.3], field: [0, 0, 2.5], wallTop: [-5, 7.0, -9.4] },
+    cams: { wide: [[0, 2.0, 14], [0, 4.5, -9]], gate: [[1.4, 1.6, -1.2], [0, 2.2, -7.8]], tower: [[-7, 1.4, 6], [-14, 9, -10]], high: [[-6, 9, 8], [0, 2, -8]], bridge: [[3.6, 1.6, -0.8], [0, 1.0, -5]] } }),
+  station: () => ({ light: 'station',
+    spots: { platformL: [-6, 0.9, 1.6], platformC: [0, 0.9, 1.4], platformR: [5, 0.9, 1.2], clock: [0, 0.9, 1.8], bench: [9, 0.9, 2.4], edge: [-3.6, 0.9, 0.1], track: [-14, 0, -2.6] },
+    cams: { wide: [[2, 2.4, 12], [0, 2.2, -1]], platform: [[-10, 2.2, 2.6], [2, 2.0, 0.8]], loco: [[-13, 1.9, 1.4], [-7, 1.6, -2.6]], clock: [[1.2, 2.3, 4.6], [0, 4.0, 1.2]], low: [[-4, 1.3, 5.6], [0, 2.4, -1]] } }),
+  market: () => ({ light: 'market',
+    spots: { fountain: [0, 0, -0.9], stallL: [-4.8, 0, -4.4], stallR: [4.8, 0, -4.4], stallW: [-5.4, 0, -0.4], crates: [3.6, 0, -2.2], centre: [0, 0, 1.8], cart: [6.0, 0, 1.6], left: [-2.4, 0, 0.8], right: [2.4, 0, 0.8] },
+    cams: { wide: [[0, 2.2, 10], [0, 1.6, -4]], fountain: [[1.6, 1.4, 2.8], [0, 1.4, -2.6]], stall: [[-2.6, 1.6, -1.0], [-5.2, 1.3, -5.4]], high: [[3, 8, 9], [0, 0, -3]], low: [[6, 0.7, 4], [-1, 1.8, -4]] } }),
+  prison: () => ({ light: 'prison',
+    spots: { cell0: [-3.6, 0, -2.6], cell1: [0.4, 0, -2.6], cell2: [4.4, 0, -2.6], corridor: [0, 0, 0.4], guard: [3.6, 0, 3.2], bars: [0, 0, -0.9], door: [-5, 0, 2.2] },
+    cams: { wide: [[0, 2.0, 8], [0, 1.6, -2]], cell: [[0.9, 1.6, 0.6], [0.4, 1.5, -2.8]], corridor: [[-5.2, 1.7, 2.6], [3, 1.5, -1.4]], guard: [[1.8, 1.6, 4.6], [3.6, 1.3, 2.4]], high: [[3, 3.9, 3.4], [0, 0.5, -2]] } }),
+  mountain: () => ({ light: 'snow',
+    spots: { camp: [-2.2, 0, -0.6], tentL: [-3.6, 0, -1.0], tentR: [-1.0, 0, -2.2], rope: [1.4, 0, -0.6], centre: [0, 0, 2], rocks: [5, 0, -3], summit: [4.3, 10.6, -17.4] },
+    cams: { wide: [[0, 2.0, 11], [0, 4, -14]], summit: [[8, 9, -8], [4, 11.5, -18]], camp: [[0.4, 1.5, 3.2], [-2.4, 1.0, -1.8]], low: [[-6, 0.6, 4], [3, 5, -16]], high: [[6, 7, 10], [0, 0, -4]] } }),
+  press: () => ({ light: 'press',
+    spots: { press: [-3.2, 0, -0.9], desk: [3.4, 0, 2.6], stacks: [1.6, 0, -0.6], typecase: [5.2, 0, -3.6], centre: [0, 0, 2.4], lines: [-1, 0, 0.4], door: [-6, 0, 3] },
+    cams: { wide: [[0, 2.0, 9], [0, 2.0, -2]], press: [[-0.6, 1.7, 1.4], [-3.2, 1.4, -2.4]], desk: [[2.2, 1.4, 4.2], [3.4, 1.0, 1.6]], lines: [[-5, 2.4, 3], [2, 3.1, 0]], high: [[3, 4.6, 4], [-1, 0.3, -2]] } }),
+};
+/** a scene placed at world (x, z): at(spot) -> [x,y,z]; cam(name) -> [pos, look]; shot(a, b, fov, roll) -> camera move from cam a to cam b */
+export const place = (name, x, z, o = {}) => { const LY = SCENE_LAYOUT[name](o), w = (p) => [x + p[0], p[1], z + p[2]];
+  const cam = (k) => LY.cams[k].map(w);
+  return { ...LY, x, z, at: (k, dx = 0, dz = 0) => { const p = w(Array.isArray(k) ? k : LY.spots[k]); return [p[0] + dx, p[1], p[2] + dz]; }, cam,
+    shot: (a, b = a, fov = 40, roll = 0) => { const A = cam(a), B = cam(b); return move(A[0], B[0], A[1], B[1], fov, roll); } }; };

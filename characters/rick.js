@@ -73,6 +73,8 @@ const RMOUTH = {
   frown: (g, x, y) => line(g, qc([x - 30, y + 18], [x, y - 12], [x + 30, y + 18]), 7.5, FC),
   tinyfrown: (g, x, y) => { P(g, [...qc([x - 12, y + 8], [x, y - 2], [x + 12, y + 8]), ...qc([x + 12, y + 8], [x, y + 4], [x - 12, y + 8])]); fillLine(g, FC, 5, FC); },
   o: (g, x, y) => ell(g, x, y + 8, 11, 13, FC, 0),
+  mid: (g, x, y) => ell(g, x, y + 6, 10, 7, FC, 0),
+  wide: (g, x, y) => ell(g, x, y + 10, 15, 18, FC, 0),
   squiggle: (g, x, y) => { const p = []; for (let i = 0; i <= 10; i++) p.push([x - 10 + i * 2, y + 6 + 2.6 * Math.sin(i * 1.6)]); line(g, p, 4.5, FC); },
   grin: (g, x, y) => { const top = qc([x - 50, y - 8], [x, y + 4], [x + 50, y - 8], 18), bot = qc([x + 50, y - 8], [x, y + 60], [x - 50, y - 8], 18);
     P(g, [...top, ...bot]); fillLine(g, FC, 0);
@@ -92,7 +94,10 @@ const face = (g, cx, cy, expr, look = 0, o = {}) => {
   if (F.sweat) { P(g, [[cx + 62, cy - 52], [cx + 54, cy - 36], [cx + 62, cy - 28], [cx + 70, cy - 36]]); fillLine(g, "#8fd0f5", 3.5, FC); }
   const mx = cx + lx * 0.6, my = cy + 28;
   if (o.moustache) { for (const s of [-1, 1]) { P(g, [...qc([mx + s * 2, my - 12], [mx + s * 22, my - 18], [mx + s * 34, my - 2]), ...qc([mx + s * 34, my - 2], [mx + s * 38, my - 14], [mx + s * 30, my - 16]), [mx + s * 36, my - 12], ...qc([mx + s * 30, my - 6], [mx + s * 16, my - 4], [mx + s * 2, my - 4])]); fillLine(g, o.moustache, 3, FC); } }
-  RMOUTH[o.talk ? (o.talk > 0.5 ? 'o' : 'small') : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
+  // talk: true/false flaps (older stories); a number 0..1 is the voice-driven mouth (storykit talkAt): closed, small, mid, o, wide
+  const mk = typeof o.talk === 'number' ? (o.talk < 0.15 ? F.mouth : o.talk < 0.4 ? 'small' : o.talk < 0.65 ? 'mid' : o.talk < 0.9 ? 'o' : 'wide')
+    : o.talk ? (o.talk > 0.5 ? 'o' : 'small') : F.mouth;
+  RMOUTH[mk](g, mx, my + (o.moustache ? 4 : 0));
   if (o.goatee) { P(g, [[mx - 9, my + 18], [mx + 9, my + 18], [mx + 5, my + 38], [mx, my + 44], [mx - 5, my + 38]]); fillLine(g, o.goatee, 3, FC); }
 };
 

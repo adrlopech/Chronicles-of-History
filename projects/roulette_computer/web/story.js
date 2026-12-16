@@ -23,7 +23,7 @@ const walkIn = (f, i) => lerp3([-4.6 + i * 0.9, 0, 4.2], i ? [-1.9, 0, 0.2] : [1
 const DOOR = [8, 1.6, 0.4];
 
 const SEG = [
-  { id: 'intro', a: 0, b: 34, set: 'casino', cam: move([0.4, 3.6, 5.4], [0.3, 2.6, 4.4], [0, 3.6, -5.8], [0, 1.6, -2.0], [48, 44], [-1, 1]), cinf: 4 },
+  { id: 'intro', a: 0, b: 34, set: 'casino', cam: move([0.4, 2.7, 5.4], [0.3, 2.6, 4.4], [0, 3.7, -5.8], [0, 1.6, -2.0], [48, 44], [-1, 1]), cinf: 4 },
   { id: 'walk', a: 35, b: 82, set: 'casino', cam: follow((f) => lerp3(walkIn(f, 0), walkIn(f, 1), 0.5), [0.4, 1.6, 3.4], [0.6, 1.6, 2.8], 46, [2, -1], [0, 1.2, 0]) },
   { id: 'casino', a: 83, b: 117, set: 'casino', cam: orbit([0, 1.0, -1.6], 4.2, 3.8, 0.4, 0.1, 2.0, 1.8, 44, [1, -1]) },
   { id: 'hidden', a: 118, b: 166, set: 'casino', cam: move([0.0, 1.5, 2.6], [-0.2, 1.4, 2.0], [-0.2, 1.0, -0.3], [-0.2, 1.0, -0.3], [44, 40], [-1, 1]) },
@@ -31,14 +31,14 @@ const SEG = [
   { id: 'works', a: 220, b: 262, set: 'casino', cam: move([-0.4, 1.5, -0.6], [-0.6, 1.4, -0.9], add3(WH, [0, 0.05, 0]), add3(WH, [0, 0.05, 0]), [40, 34], [-1, 2]) },
   { id: 'door', a: 263, b: 300, set: 'lab', cam: move([4.2, 1.7, 1.6], [LX - 3.2, 1.7, 1.2], DOOR, add3(THL, [0, 1.2, 0]), [46, 44], [0, -2]) },
   { id: 'thorp', a: 301, b: 339, set: 'lab', cam: move([LX - 0.6, 1.55, 0.4], [LX - 0.8, 1.5, 0.0], add3(THL, [0, 1.3, 0]), add3(THL, [0, 1.3, 0]), [36, 32], [1, -1]) },
-  { id: 'blackjack', a: 340, b: 373, set: 'lab', cam: move([LX - 2.6, 1.6, -1.2], [LX - 2.8, 1.5, -1.5], [LX - 2.8, 0.97, -2.0], [LX - 2.8, 0.97, -2.0], [38, 32], [-1, 1]), cinf: 11 },
+  { id: 'blackjack', a: 340, b: 373, set: 'lab', cam: move([LX - 2.6, 1.6, -1.2], [LX - 2.8, 1.5, -1.5], [LX - 2.8, 0.97, -1.72], [LX - 2.8, 0.97, -1.72], [38, 32], [-1, 1]), cinf: 11 },
   { id: 'shannon', a: 374, b: 414, set: 'lab', cam: move([LX + 1.4, 1.6, -1.0], [LX + 1.2, 1.55, -1.4], add3(SHL, [0, 1.3, 0]), add3(SHL, [0, 1.35, 0]), [38, 32], [-1, 1]) },
   { id: 'theory', a: 415, b: 446, set: 'lab', cam: move([LX - 2.6, 2.2, -3.6], [LX - 3.0, 2.3, -4.2], [LX - 3.4, 2.5, -5.85], [LX - 3.4, 2.6, -5.85], [42, 36], [1, -1]) },
   { id: 'phone', a: 447, b: 490, set: 'lab', cam: move([LX - 3.0, 2.0, -4.0], [LX - 3.6, 2.0, -4.4], [LX - 3.4, 2.05, -5.85], [LX - 3.4, 2.05, -5.85], [40, 34], [-1, 1]) },
   { id: 'today1', a: 491, b: 528, set: 'lab', cam: orbit(add3(SHL, [-0.4, 1.2, 0]), 2.6, 2.3, 0.6, 0.2, 1.6, 1.5, 42, [1, -1]) },
   { id: 'idea', a: 529, b: 581, set: 'lab', cam: move([LX - 0.2, 1.6, 0.8], [LX - 0.6, 1.55, 0.4], add3(THL, [0, 1.3, 0]), add3(THL, [0, 1.4, 0]), [40, 34], [-1, 2]) },
   { id: 'ball', a: 582, b: 621, set: 'lab', cam: move([LX - 2.0, 1.6, -1.6], [LX - 2.2, 1.5, -1.8], W2, W2, [38, 32], [1, -1]), cinf: 11 },
-  { id: 'physics', a: 622, b: 662, set: 'lab', cam: orbit(W2, 1.6, 1.4, 0.6, 1.4, 0.9, 0.8, 40, [-1, 1]) },
+  { id: 'physics', a: 622, b: 662, set: 'lab', cam: orbit(W2, 1.6, 1.4, 0.6, 1.4, 1.75, 1.6, 40, [-1, 1]) },
   { id: 'time', a: 663, b: 714, set: 'lab', cam: move([LX - 0.4, 1.6, 0.8], [LX - 1.0, 1.6, 0.6], add3(THL, [-0.4, 1.1, -0.4]), add3(THL, [-0.6, 1.0, -0.6]), 44, [1, -1]) },
   { id: 'lands', a: 715, b: 753, set: 'lab', cam: move([LX - 2.4, 1.3, -1.9], [LX - 2.5, 1.25, -2.0], W2, W2, [32, 28], [-1, 1]), cinf: 11 },
   { id: 'build', a: 754, b: 811, set: 'lab', cam: move([LX + 1.6, 1.7, -1.4], [LX + 1.0, 1.6, -2.0], add3(COMP, [0, 0.3, 0]), COMP, [42, 36], [1, -1]) },
@@ -80,6 +80,7 @@ const SEG = [
 const KICKS = [{ f: 195, a: 0.02 }, { f: 229 }, { f: 1363, a: 0.03 }, { f: 1589 }, { f: 1928, a: 0.02 }];
 export const SHOTS = K.shotsOf(SEG);
 export const shotAt = K.shotFinder(SHOTS);
+export const CHECK_OK = ['tolab'];   // the camera wipes past the door frame on purpose
 export const camAt = K.buildCamera(SEG, KICKS);
 export const dofAt = K.buildDof(SEG, camAt);
 export const LIGHTS = {

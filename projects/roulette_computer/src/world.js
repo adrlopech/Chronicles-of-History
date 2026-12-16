@@ -16,7 +16,7 @@ const A = grp(0, 0);
 mkRoom(A, { w: 16, d: 12, h: 4.5, floor: MR.carpet, wall: MR.casinoWall, skirt: M.brass, noR: true, ceiling: C('#2a1f36') });
 mkDoorWall(A, 8, 12, 4.5, 0.4, 2.2, MR.casinoWall);
 sign([['LAS VEGAS · 1961', 1]], 3.6, 0.7, A, 0, 3.7, -5.85, 0, { bg: '#1f1a2c', fg: '#ff5aa8', border: '#7fd8ff' });
-sign([['ROULETTE', 1]], 2.2, 0.5, A, 0, 3.4, -1.6, 0, { bg: '#b5243a', fg: '#f2c14e', border: '#f2c14e' }); add(cyl(0.01, 0.01, 0.9, 4), M.black, 0, 4.05, -1.6, A);
+sign([['ROULETTE', 1]], 2.2, 0.5, A, 0, 2.85, -1.6, 0, { bg: '#b5243a', fg: '#f2c14e', border: '#f2c14e' }); add(cyl(0.01, 0.01, 1.5, 4), M.black, 0, 3.85, -1.6, A);   // hangs below the sight line to the wall sign
 // roulette table
 const TB = [0, -1.6]; add(box(3.0, 0.8, 1.4), M.woodDark, TB[0], 0.4, TB[1], A); add(box(2.9, 0.04, 1.3), MR.felt, TB[0], 0.82, TB[1], A);
 { const [c, g] = mkCanvas(512, 256); g.fillStyle = '#2f7f4a'; g.fillRect(0, 0, 512, 256); g.strokeStyle = '#f4f0e8'; g.lineWidth = 3; for (let i = 0; i < 12; i++) for (let k = 0; k < 3; k++) {
@@ -67,7 +67,7 @@ const l44 = obj('l44', sign([['+44%', 1]], 0.6, 0.3, B, -1.6, 2.75, -5.78, 0, { 
 const l5 = obj('l5', sign([['HOUSE ~5%', 1]], 0.8, 0.26, B, -0.8, 1.45, -5.78, 0, { bg: '#b5243a', fg: '#ffffff', border: '#f4f0e8' })); l5.scale.setScalar(0.001);
 // blackjack cards spread on the felt
 for (let i = 0; i < 5; i++) { const [c, g] = mkCanvas(128, 180); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 180); g.fillStyle = i % 2 ? '#b5243a' : '#1f1a1c'; g.font = 'bold 60px Georgia'; g.textAlign = 'center'; g.fillText(['A', 'K', '10', 'Q', 'J'][i], 64, 110);
-  const cd = add(new THREE.PlaneGeometry(0.12, 0.17), toon({ map: ctex(c) }), -3.1 + i * 0.14, 0.97, -2.0, B, { cast: false }); cd.rotation.x = -Math.PI / 2; cd.rotation.z = (i - 2) * 0.12; }
+  const cd = add(new THREE.PlaneGeometry(0.12, 0.17), toon({ map: ctex(c) }), -3.1 + i * 0.14, 0.97, -1.72, B, { cast: false }); cd.rotation.x = -Math.PI / 2; cd.rotation.z = (i - 2) * 0.12; }
 const juggle = []; for (let i = 0; i < 3; i++) { juggle.push(obj('jb' + i, add(sph(0.06, 10, 8), C(['#b5243a', '#f2c14e', '#3a6fd1'][i]), 3.0, -5, 0, B))); }
 mkShelf(B, 4.6, 1.5, -5.85, 2.2, 0, 3, 17); mkHangLamp(B, 1.0, 3.6, -3.0, 0.9); mkHangLamp(B, -2.6, 3.6, -2.2, 0.9); mkCrate(B, 5.2, 4.8, 0.7); mkBarrel(B, -5.2, 4.6);
 const unicycle = new THREE.Group(); unicycle.position.set(5.0, 0, -1.6); B.add(unicycle); add(new THREE.TorusGeometry(0.3, 0.04, 8, 24), M.black, 0, 0.32, 0, unicycle); add(cyl(0.02, 0.02, 0.9, 6), M.steel, 0, 0.75, 0, unicycle); add(box(0.25, 0.05, 0.1), M.black, 0, 1.2, 0, unicycle);

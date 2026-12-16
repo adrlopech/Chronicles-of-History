@@ -10,6 +10,7 @@ Typical video:  voice -> voice --yes -> audio -> (write src/world.js, src/state.
   captions  work/words.json -> captions.ass                 (video.json "caption_fix")
   build     web/toon.js (cast) + web/main.js (engine/parts + src/world.js + src/state.js), syntax check
   stills    one frame from the middle of every shot (or --frames) -> stills/vN/ + stills/sheet_vN.jpg (check it BEFORE render)
+  check     scene check: props through props, heads cut or hidden, subject blocked (tools/scene_check.mjs)
   render    every frame on the GPU -> frames/              (add --resume to keep frames already rendered)
   qa        silent preview + tools/study/qa_motion.py (must print RESULT: PASS)
   mix       tools/mix.py -> work/mix_raw.wav               (video.json "music", "beds", "cues")
@@ -23,22 +24,26 @@ Examples:  python tools/make_video.py my_video voice            (shows the cost)
            python tools/make_video.py my_video stills --frames 120,480
            python tools/make_video.py my_video mix final        (re-mix only)
 """
-import sys, os, re, json, subprocess, shutil, glob, time
+import math, sys, os, re, json, subprocess, shutil, glob, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools'); PARTS = os.path.join(ROOT, 'engine', 'parts')
 PY = os.path.join(ROOT, '.venv', 'Scripts', 'python.exe') if os.name == 'nt' else os.path.join(ROOT, '.venv', 'bin', 'python')
 if not os.path.exists(PY): PY = sys.executable
 for d in (os.path.expanduser(r'~\tools\nodejs'), os.path.expanduser(r'~\tools\ffmpeg\bin')):   # portable installs on the render PC (~\tools)
     if os.path.isdir(d) and d not in os.environ['PATH']: os.environ['PATH'] = d + os.pathsep + os.environ['PATH']
-STEPS = ['voice', 'tighten', 'timing', 'captions', 'build', 'stills', 'render', 'qa', 'mix', 'final']
+STEPS = ['voice', 'tighten', 'timing', 'captions', 'build', 'stills', 'check', 'render', 'qa', 'mix', 'final']
 
 def run(cmd, cwd=None, check=True):
     print('  $', ' '.join(str(c) for c in cmd)); r = subprocess.run([str(c) for c in cmd], cwd=cwd)
     if check and r.returncode: sys.exit(f'step failed (exit {r.returncode})')
     return r
 def out(cmd, cwd=None): return subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, errors='replace')
-def total_of(P):
-    m = re.search(r'TOTAL\s*=\s*(\d+)', open(os.path.join(P, 'web', 'story.js'), encoding='utf-8').read()); return int(m.group(1))
+def tempo_of(P):
+    try: return float(json.load(open(os.path.join(P, 'video.json'), encoding='utf-8')).get('tempo', 1))
+    except Exception: return 1.0
+def total_of(P):   # output frames (story TOTAL stretched by the tempo)
+    m = re.search(r'TOTAL\s*=\s*(\d+)', open(os.path.join(P, 'web', 'story.js'), encoding='utf-8').read()); return math.ceil(int(m.group(1)) / tempo_of(P))
+def out_frame(P, f): return int(round(int(f) / tempo_of(P)))   # story frame -> output frame
 def next_dir(base, prefix):
     n = 1
     while os.path.exists(os.path.join(base, f'{prefix}{n}')): n += 1
@@ -65,7 +70,12 @@ def step_timing(P, cfg, a):
     print('  word start frames: ' + ' '.join(f"{x['w']}@{int(x['s'] * 30)}" for x in w))
 
 def step_captions(P, cfg, a):
-    cmd = [PY, os.path.join(TOOLS, 'captions.py'), 'work/words.json', 'captions.ass']
+    src, t = 'work/words.json', tempo_of(P)
+    if t != 1:   # captions follow the stretched voice
+        w = json.load(open(os.path.join(P, src), encoding='utf-8'))
+        for x in w: x['s'] /= t; x['e'] /= t
+        src = 'work/words_tempo.json'; json.dump(w, open(os.path.join(P, src), 'w', encoding='utf-8'))
+    cmd = [PY, os.path.join(TOOLS, 'captions.py'), src, 'captions.ass']
     if cfg.get('caption_fix'): cmd += ['--fix', cfg['caption_fix']]
     run(cmd, cwd=P)
     run([PY, os.path.join(TOOLS, 'check_captions.py'), P])
@@ -73,10 +83,12 @@ def step_captions(P, cfg, a):
 
 def step_build(P, cfg, a):
     run([PY, os.path.join(TOOLS, 'build_toon.py'), P])
+    run([PY, os.path.join(TOOLS, 'mouth.py'), P])   # web/mouth.js from the existing take (no voice is generated)
     shutil.copy(os.path.join(ROOT, 'engine', 'web', 'storykit.js'), os.path.join(P, 'web', 'storykit.js'))
-    pieces = [os.path.join(PARTS, '00_head.js'), os.path.join(PARTS, '10_mats.js'), os.path.join(PARTS, '20_core.js'), os.path.join(PARTS, '30_lib.js'), os.path.join(PARTS, '35_sets.js'),
-              os.path.join(P, 'src', 'world.js'), os.path.join(PARTS, '40_post.js'), os.path.join(P, 'src', 'state.js'), os.path.join(PARTS, '50_tail.js')]
+    pieces = [os.path.join(PARTS, '00_head.js'), os.path.join(PARTS, '08_look.js'), os.path.join(PARTS, '10_mats.js'), os.path.join(PARTS, '20_core.js'), os.path.join(PARTS, '30_lib.js'), os.path.join(PARTS, '35_sets.js'), os.path.join(PARTS, '35_life.js'), os.path.join(PARTS, '36_map.js'), os.path.join(PARTS, '37_scenes.js'),
+              os.path.join(P, 'src', 'world.js'), os.path.join(PARTS, '40_post.js'), os.path.join(P, 'src', 'state.js'), os.path.join(PARTS, '50_tail.js'), os.path.join(PARTS, '55_check.js')]
     js = ''.join(open(f, encoding='utf-8').read().rstrip('\n') + '\n' for f in pieces)
+    js = js.replace('__TEMPO__', repr(float(cfg.get('tempo', 1))))   # video.json "tempo": 0.75 = 25% slower
     open(os.path.join(P, 'web', 'main.js'), 'w', encoding='utf-8').write(js)
     for f in ('main.js', 'story.js'):
         r = subprocess.run(['node', '--input-type=module', '--check'], input=open(os.path.join(P, 'web', f), encoding='utf-8').read(), capture_output=True, text=True, encoding='utf-8', timeout=60)
@@ -89,6 +101,7 @@ def shot_mids(P):
 
 def step_stills(P, cfg, a):
     frames = a[a.index('--frames') + 1] if '--frames' in a else ','.join(map(str, shot_mids(P)))
+    frames = ','.join(str(out_frame(P, x)) for x in frames.split(','))   # given in story frames (as in story.js)
     n = next_dir(os.path.join(P, 'stills'), 'v'); d = os.path.join('stills', f'v{n}')
     r = out(['node', os.path.join(TOOLS, 'stills.mjs'), d, frames], cwd=P); print(r.stdout[-2000:], r.stderr[-1500:])
     if 'PAGE ERROR' in r.stdout or 'ERR ' in r.stdout or r.returncode: sys.exit('the page threw an error (see above)')
@@ -109,6 +122,11 @@ def step_qa(P, cfg, a):
     run(['ffmpeg', '-y', '-v', 'error', '-framerate', 30, '-i', 'frames/f%04d.jpg', '-vf', 'scale=540:960', '-c:v', 'libx264', '-crf', 22, '-pix_fmt', 'yuv420p', 'work/preview.mp4'], cwd=P)
     r = out([PY, os.path.join(TOOLS, 'study', 'qa_motion.py'), 'work/preview.mp4'], cwd=P); print(r.stdout[-2500:], r.stderr[-800:])
     if 'RESULT: PASS' not in r.stdout: print('  QA did NOT pass: add story actions, reactors, background life or faster composition changes (not just more camera).')
+
+def step_check(P, cfg, a):
+    r = subprocess.run(['node', os.path.join(TOOLS, 'scene_check.mjs'), '2'], cwd=P, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    print(r.stdout[-6000:], r.stderr[-1500:])
+    if r.returncode: print('  scene check did NOT pass: move the actor or prop (or give the actor {check: false} if it is meant to be hidden). Frames are output frames.')
 
 def step_mix(P, cfg, a):
     run([PY, os.path.join(TOOLS, 'mix.py'), P])
@@ -133,7 +151,7 @@ def main():
     P = os.path.join(ROOT, 'projects', a[0])
     if not os.path.isdir(P): sys.exit(f'no project {P} (create it with tools/new_project.py)')
     cfg = json.load(open(os.path.join(P, 'video.json'), encoding='utf-8'))
-    PRE = {'audio': ['tighten', 'timing', 'captions'], 'look': ['build', 'stills'], 'finish': ['build', 'render', 'qa', 'mix', 'final']}
+    PRE = {'audio': ['tighten', 'timing', 'captions'], 'look': ['build', 'stills', 'check'], 'finish': ['build', 'check', 'render', 'qa', 'mix', 'final']}
     words = [x for x in a[1:] if not x.startswith('--') and not re.fullmatch(r'[\d,]+', x)]
     for s in words:
         if s not in STEPS and s not in PRE: sys.exit(f'unknown step "{s}". Steps: {" ".join(STEPS)}; shortcuts: audio look finish')

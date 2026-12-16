@@ -3,8 +3,11 @@ const DECK = 0; // floor height used by the card shadow blobs
 const world = new THREE.Group(); scene.add(world);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
-// shared water shader (pool + lab tank)
-const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#2f6f8f') }, shal: { value: new THREE.Color('#5fa8bf') }, glint: { value: new THREE.Color('#e9f6ff') } };
+// shared water shader: wave normals, sky reflection (Fresnel), sun glint, whitecaps, foam around hulls and walls (light key: waves 0..1.5)
+const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#2f6f8f') }, shal: { value: new THREE.Color('#5fa8bf') }, glint: { value: new THREE.Color('#e9f6ff') },
+  waves: { value: 0.35 }, skyTop: skyU.top, skyHor: skyU.hor, sunDir: skyU.sunDir, refl: LKU.lkRefl, reflMat: LKU.lkReflMat, reflY: LKU.lkReflY, reflOn: LKU.lkReflOn, foam: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) } };
+const FOAM = [];   // foamAt(x, z, rx, rz): foam ring around something standing in the water (world)
+const foamAt = (x, z, rx_, rz) => { FOAM.push([x, z, rx_, rz]); };
 const waterMat = new THREE.ShaderMaterial({
   uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...waterU }, fog: true,
   vertexShader: `#include <fog_pars_vertex>
@@ -12,14 +15,24 @@ const waterMat = new THREE.ShaderMaterial({
     #include <fog_vertex>
     }`,
   fragmentShader: `#include <fog_pars_fragment>
-    uniform float t; uniform vec3 deep, shal, glint; varying vec3 vW;
+    uniform float t, waves, reflY, reflOn; uniform vec3 deep, shal, glint, skyTop, skyHor, sunDir; uniform vec4 foam[4]; uniform sampler2D refl; uniform mat4 reflMat; varying vec3 vW;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
     float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
-    void main(){ vec2 p = vW.xz*vec2(1.3,1.1) + vec2(t*.15, -t*.22);
-      float n = noise(p) * .6 + noise(p*2.3 + 7.) * .4;
-      vec3 c = mix(deep, shal, .3 + .55*n);
-      float streak = smoothstep(.74, .80, noise(vW.xz*vec2(5.0,3.4) + vec2(t*.3, -t*.5)));
-      c = mix(c, glint, streak*.32);
+    float hgt(vec2 q){ return noise(q * .55 + vec2(t * .32, -t * .21)) * .55 + noise(q * 1.6 - vec2(t * .55, t * .37)) * .3 + noise(q * 4.1 + vec2(t * .9, t * .2)) * .15; }
+    void main(){ vec2 p = vW.xz; float e = .06, h0 = hgt(p);
+      vec3 n = normalize(vec3(-(hgt(p + vec2(e, 0.)) - h0) / e * waves * .9, 1., -(hgt(p + vec2(0., e)) - h0) / e * waves * .9));
+      vec3 V = normalize(cameraPosition - vW), R = reflect(-V, n); float fr = .05 + .85 * pow(1. - max(dot(n, V), 0.), 4.);
+      vec3 c = mix(deep, shal, .25 + .6 * h0);
+      vec3 env = mix(skyHor, skyTop, smoothstep(0., .55, R.y));
+      if (reflOn > .5 && abs(vW.y - reflY) < .08) { vec4 rp = reflMat * vec4(vW, 1.); env = texture2D(refl, rp.xy / rp.w + n.xz * .045).rgb; }   // a real mirror image, broken up by the waves
+      c = mix(c, env, fr);
+      float sp = pow(max(dot(R, normalize(sunDir)), 0.), 120.); c += glint * smoothstep(.25, .5, sp);
+      float streak = smoothstep(.74, .80, noise(p * vec2(5.0, 3.4) + vec2(t * .3, -t * .5))); c = mix(c, glint, streak * .22);
+      float cap = smoothstep(.70, .78, h0 + (noise(p * 7. + t) - .5) * .18) * clamp(waves - .3, 0., 1.);
+      float ring = 0.; for (int i = 0; i < 4; i++) { vec4 F = foam[i]; if (F.z <= 0.) continue; float d = length((p - F.xy) / F.zw);
+        ring = max(ring, (1. - smoothstep(1., 1.5 + .3 * noise(p * 3. + t), d)) * smoothstep(.9, 1., d)); }
+      ring *= .55 + .45 * noise(p * 9. - t * 2.);
+      c = mix(c, glint, clamp(cap * .75 + ring * .9, 0., 1.));
       gl_FragColor = vec4(c,1.);
       #include <fog_fragment>
     }`,
@@ -48,10 +61,12 @@ const signCanvas = (lines, o = {}) => {
   });
   return c;
 };
+const TEXTS = [];   // meshes with words on them; text(mesh) registers any other
+const text = (m) => (TEXTS.push(m), m);
 const sign = (lines, w, h, parent, x, y, z, ry = 0, o = {}) => {
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g);
   const face = toon({ map: ctex(signCanvas(lines, { ...o, w: 1024, h: Math.round(1024 * h / w) })) }), edge = o.edgeMat || M.woodDark;
-  add(box(w, h, 0.06), [edge, edge, edge, edge, face, edge], 0, 0, 0, g);
+  TEXTS.push(add(box(w, h, 0.06), [edge, edge, edge, edge, face, edge], 0, 0, 0, g));   // readable: motion blur keeps it sharp
   return g;
 };
 const bulbMats = [glow('#fff6d8', '#ffcf6a', 0.9), glow('#fff6d8', '#ffcf6a', 0.9), glow('#fff6d8', '#ffcf6a', 0.9)];

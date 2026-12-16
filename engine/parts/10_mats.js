@@ -1,7 +1,7 @@
 
 // ---------- shared materials (projects add their own to M in src/world.js) ----------
 const grad = (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
-const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: grad, ...opts });
+const toon = (opts, lk) => { const m = lookify(new THREE.MeshToonMaterial({ gradientMap: grad, ...opts })); if (lk) m.userData.lk = lk; return m; };   // lk: {gloss, metal, wear}
 const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => toon({ map: P.tex(c, rx_, ry_), color });
 const glow = (color, emissive, k = 1) => toon({ color, emissive, emissiveIntensity: k });
 const M = {
@@ -21,4 +21,11 @@ const M = {
   couch: toon({ color: '#4f7fb8' }), couchDark: toon({ color: '#3d6596' }), rug: null, dust: toon({ color: '#b9b4ac' }),
 };
 M.spark.userData = {}; M.wave.userData = {};
+// how each shared material takes light: varnish, polished or oxidised metal, glass
+for (const [k, lk] of Object.entries({ brass: { gloss: 0.65, metal: 1, wear: 0.5 }, copper: { gloss: 0.5, metal: 1, wear: 0.7 }, iron: { gloss: 0.3, metal: 0.7, wear: 1.3, rust: 0.45 }, ironLight: { gloss: 0.35, metal: 0.8 },
+  steel: { gloss: 0.6, metal: 1, wear: 0.6 }, steelDark: { gloss: 0.45, metal: 1 }, glass: { gloss: 0.95, wear: 0.2 }, glassG: { gloss: 0.9, wear: 0.2 }, wood: { gloss: 0.15 }, woodDark: { gloss: 0.22 },
+  woodLight: { gloss: 0.15 }, tile: { gloss: 0.45, wear: 0.6 }, tileTop: { gloss: 0.5, wear: 0.5 }, black: { gloss: 0.3 }, white: { gloss: 0.2, wear: 0.6 }, cream: { wear: 0.7 }, velvet: { wear: 0.6 } }))
+  if (M[k]) M[k].userData.lk = lk;
+// real relief (parallax, sunk joints, micro shadows) on the textured building materials
+for (const [k, d] of [['brick', 0.035], ['brickDark', 0.035], ['plank', 0.02], ['parquet', 0.015], ['labFloor', 0.015], ['homeFloor', 0.015], ['tile', 0.02], ['beam', 0.02]]) if (M[k]) relief(M[k], d);
 

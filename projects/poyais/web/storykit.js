@@ -17,11 +17,22 @@ export const cyc = (f, seed, list, per = 16) => list[Math.floor((f + seed * 7) /
 export const arm = (a, b, t) => (t <= 0 ? a : t >= 1 ? b : { a, b, t: q2(t) });
 export const walkPh = (f, speed = 0.09, off = 0) => q2((f * speed + off) % 1);
 export const bob = (f, seed = 0, h = 0.05) => q(Math.abs(Math.sin((f + seed * 5) * 0.32)) * h, 3);
-/** card factory: P(who, opts, [x,y,z], extra) -> actor. Faces are never tinted (engine rule). */
-export const cardMaker = (T, CAST, out, scale = 1.15) => (who, o, pos, extra = {}) => {
-  const opts = { blink: false, ...o };
-  out.push({ key: who + JSON.stringify(opts), draw: (p) => { const g = p.g; g.save(); g.translate(300, 975); g.scale(scale, scale); T.rick(g, CAST[who], opts); g.restore(); }, x: pos[0], y: pos[1], z: pos[2], ...extra });
+/** card factory: P(who, opts, [x,y,z], extra) -> actor. Faces are never tinted (engine rule).
+ *  Pass the frame (cardMaker(T, CAST, out, 1.15, f)) to switch on the idle layer: every actor blinks, lets its eyes drift and breathes
+ *  on its own rhythm (seeded by name) unless the call sets blink / look / breath itself. breath: false turns breathing off for one actor. */
+const NO_BLINK = ['laugh', 'beam', 'smugsmile', 'sleepy', 'bored', 'wink'];
+const seedOf = (name) => { let h = 7; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h % 97; };
+export const cardMaker = (T, CAST, out, scale = 1.15, f = null) => (who, o, pos, extra = {}) => {
+  const idle = f != null, sd = seedOf(who + (extra.seed ?? ''));
+  const opts = { blink: false, ...(idle ? { blink: blinkAt(f, sd) && !NO_BLINK.includes(o.expr) && o.walk == null, look: look(f, sd, 0.3) } : {}), ...o };
+  if (typeof opts.talk === 'number') opts.talk = Math.round(opts.talk * 4) / 4;     // 5 mouth steps keep the card cache small
+  const breath = idle && o.breath !== false && o.walk == null && !o.squash ? 0.011 * Math.sin(f * 2 * Math.PI / (78 + sd % 23) + sd) : 0;
+  delete opts.breath;
+  out.push({ key: who + JSON.stringify(opts), draw: (p) => { const g = p.g; g.save(); g.translate(300, 975); g.scale(scale, scale); T.rick(g, CAST[who], opts); g.restore(); },
+    x: pos[0], y: pos[1], z: pos[2], breath, ...extra });
 };
+/** voice-driven mouth: MOUTH is web/mouth.js (built from Raw/voice_tight.wav); returns 0..1 for frame f, 0 outside [from, to] */
+export const talkAt = (MOUTH, f, from = 0, to = Infinity) => (f < from || f > to ? 0 : MOUTH[Math.max(0, Math.min(MOUTH.length - 1, Math.round(f)))] || 0);
 /** a small talking/reacting crowd: list of [who, x, z, seed]; mood(i) -> {expr, L, R} */
 export const crowd = (P, f, list, mood, extra = {}) => list.forEach(([who, x, z, seed = 0], i) => {
   const m = mood(i, seed); P(who, { look: look(f, seed + i, 0.45), blink: blinkAt(f, seed + i + 3) && !['laugh', 'beam'].includes(m.expr), ...m }, [x, m.y || 0, z], extra);
@@ -39,21 +50,23 @@ export const orbit = (c, r0, r1, a0, a1, h0, h1, fov = 42, roll = 0, lookUp = 0)
 export const follow = (target, off0, off1, fov = 44, roll = 0, lookOff = [0, 0, 0]) => (f, u) => {
   const t = target(f); return { pos: add3(t, lerp3(off0, off1, u)), look: add3(t, lookOff), fov: Array.isArray(fov) ? lerp(fov[0], fov[1], u) : fov, roll: Array.isArray(roll) ? lerp(roll[0], roll[1], u) : roll }; };
 /** SEG: [{id, a, b, set, cam: move(...)|orbit(...)|follow(...)|(f,u)=>{}, cut?, tr?, ease?}]  (cut: true = hard cut at a, max 2 per video) */
+/** segment index at story frame f; a fractional f between b and the next a (tempo < 1) belongs to the next shot */
+export const segAt = (SEG, f) => { const i = SEG.findIndex((s) => f <= s.b); return i < 0 ? SEG.length - 1 : i; };
 export const buildCamera = (SEG, KICKS = []) => (f) => {
-  const i = Math.max(0, SEG.findIndex((s) => f >= s.a && f <= s.b)), s = SEG[i];
+  const i = segAt(SEG, f), s = SEG[i];
   const uOf = (S, g) => (S.ease === 'linear' ? ramp(g, S.a, S.b) : smooth(ramp(g, S.a, S.b)));
   let c = s.cam(f, uOf(s, f)); const tr = s.tr ?? 10;
   if (i > 0 && !s.cut && tr && f < s.a + tr) { const S0 = SEG[i - 1], p = S0.cam(S0.b, 1), t = smooth((f - s.a + 1) / tr);
     c = { pos: lerp3(p.pos, c.pos, t), look: lerp3(p.look, c.look, t), fov: lerp(p.fov, c.fov, t), roll: lerp(p.roll || 0, c.roll || 0, t) }; }
   const hh = 0.006 * dist(c.pos, c.look) ** 0.5;
   c.look = [c.look[0] + hh * Math.sin(f * 0.13), c.look[1] + hh * Math.sin(f * 0.171 + 1), c.look[2] + hh * Math.sin(f * 0.11 + 2)];
-  for (const k of KICKS) { const d = f - k.f; if (d >= 0 && d < 8) { const sh = (d % 2 ? -1 : 1) * (k.a || 0.035) * (1 - d / 8); c.look = [c.look[0] + sh, c.look[1] + sh * 1.5, c.look[2]]; c.roll = (c.roll || 0) + sh * 30; } }
+  for (const k of KICKS) { const d = f - k.f; if (d >= 0 && d < 8) { const sh = (Math.floor(d) % 2 ? -1 : 1) * (k.a || 0.035) * (1 - d / 8); c.look = [c.look[0] + sh, c.look[1] + sh * 1.5, c.look[2]]; c.roll = (c.roll || 0) + sh * 30; } }
   c.flash = 0; return c;
 };
 export const shotsOf = (SEG) => SEG.map((s) => ({ id: s.id, a: s.a, b: s.b, light: s.set }));
-export const shotFinder = (SHOTS) => (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const shotFinder = (SHOTS) => (f) => SHOTS[segAt(SHOTS, f)];
 /** depth of field: focus on SEG.focus(f) if given, else on the look point */
-export const buildDof = (SEG, camAt) => (f) => { const s = SEG.find((x) => f >= x.a && f <= x.b) || SEG[SEG.length - 1], C = camAt(f);
+export const buildDof = (SEG, camAt) => (f) => { const s = SEG[segAt(SEG, f)], C = camAt(f);
   const p = s.focus ? s.focus(f) : C.look; return { focus: dist(C.pos, p), cinf: s.cinf ?? 8 }; };
 
 // ---------- light presets (copy and tweak per set) ----------

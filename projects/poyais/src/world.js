@@ -64,7 +64,7 @@ mkShelf(A, -5.4, 1.4, -4.78, 2.2, 0, 2, 3); mkPlant(A, 6.2, -4.2, 1.3); mkPlant(
 
 // ================= B: the beach where "St Joseph" should be =================
 const B = grp(BX, 0);
-mkGround(B, 70, 40, MP.sand); waterPlane(140, 70, BX, -0.02, 37, world);
+add(tbox(70, 0.2, 28, 3), MP.sand, 0, -0.1, -6, B, { cast: false }); waterPlane(140, 70, BX, -0.02, 37, world);   // beach ends at z = 8: the ships sail on water, not sand
 add(tbox(70, 0.2, 6, 3), MP.sand, 0, -0.06, 4.2, B, { cast: false }).rotation.x = 0.03;
 for (let i = 0; i < 26; i++) { const r = P.rng(i + 5); mkPalmTree(B, -26 + i * 2.1 + r() * 1.4, -6.5 - r() * 7, 0.9 + r() * 0.5, (r() - 0.5) * 0.5); }
 for (let i = 0; i < 18; i++) { const r = P.rng(i + 50); mkBush(B, -22 + i * 2.6 + r(), -5.6 - r() * 2, 0.9 + r() * 0.7, r() > 0.5 ? '#3f8f4f' : '#5aa04a'); }

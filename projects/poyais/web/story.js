@@ -1,4 +1,4 @@
-// Poyais (1822): the man who sold a country that didn't exist. Timed to Raw/voice_tight.wav (77.8 s, 30 fps). Cuts: 1266 "In 1822" (beach), 2037 "And MacGregor" (Paris).
+﻿// Poyais (1822): the man who sold a country that didn't exist. Timed to Raw/voice_tight.wav (77.8 s, 30 fps). Cuts: 1266 "In 1822" (beach), 2037 "And MacGregor" (Paris).
 import * as K from './storykit.js';
 const { lerp, lerp3, ramp, smooth, add3, q2, cyc, look, blinkAt, arm, walkPh, bob, move, orbit, follow } = K;
 export const FPS = 30, TOTAL = 2333;
@@ -29,7 +29,11 @@ const mgWalk = (f) => lerp3([-6.0, 0, 1.8], [-0.9, 0, -1.6], smooth(ramp(f, 0, 1
 const QUEUE = [[2.5, -1.5, 'gent1'], [3.4, -0.9, 'lady1'], [4.3, -0.3, 'banker'], [5.2, 0.3, 'gent2'], [6.0, 0.9, 'lady2'], [6.2, -0.9, 'kid'], [5.4, -1.6, 'gent3']];
 const SETTLERS = [[-1.6, 0.6, 'shoe'], [-0.8, 1.3, 'lady1'], [0.3, 1.0, 'gent2'], [1.2, 1.5, 'kid'], [-2.5, 1.6, 'gent3'], [2.0, 0.5, 'lady2']];
 const FRQ = [[0.6, -0.9, 'fr1'], [1.5, -0.1, 'fr2'], [2.4, 0.7, 'fr3'], [3.3, 1.5, 'gent1']];
-const shipPath1 = (f) => (f < 1690 ? lerp3([BX - 16, 0, 15], [BX + 4, 0, 12], smooth(ramp(f, 1266, 1410))) : lerp3([BX + 4, 0, 12], [BX + 34, 0, 26], smooth(ramp(f, 1690, 1760))));
+const shipPath1 = (f) => (f < 1690 ? lerp3([BX - 16, 0, 15], [BX + 4, 0, 12], smooth(ramp(f, 1266, 1410))) : lerp3([BX + 4, 0, 12], [BX + 36, 0, 34], smooth(ramp(f, 1690, 1760))));
+/** a passenger spot on a ship deck: local lx along the hull, lz across (sails stand at lx -1.15 and 1.25: keep 0.4 m clear) */
+const DECK_X = [-2.2, -0.45, 0.35, 2.1];
+const heading = (path, f) => { const a = path(f), b = path(f + 1); return Math.atan2(-(b[2] - a[2]), b[0] - a[0] + 1e-6) || 0.1; };
+const deck = (p, ry, lx, lz) => [p[0] + lx * Math.cos(ry) + lz * Math.sin(ry), 0.62, p[2] - lx * Math.sin(ry) + lz * Math.cos(ry)];
 const shipPath2 = (f) => lerp3([BX + 34, 0, 24], [BX + 7, 0, 13], smooth(ramp(f, 1785, 1870)));
 const shipTop = (p, dy = 1.6) => add3(p, [0, dy, 0]);
 
@@ -83,7 +87,7 @@ const SEG = [
   { id: 'again', a: 2141, b: 2176, set: 'paris', cam: orbit([CX - 0.6, 1.3, -1.8], 2.7, 2.2, 0.95, 0.4, 1.7, 1.65, 40, [2, -1]) },
   { id: 'today', a: 2177, b: 2220, set: 'today', cam: move([CX + 2.8, 1.7, 0.9], [CX + 7.6, 1.6, 1.5], [CX + 5.4, 1.6, 0.6], [CX + 10.6, 1.15, -1.4], 44, [0, -2]) },
   { id: 'collect', a: 2221, b: 2261, set: 'today', cam: move([CX + 11.8, 1.6, 1.4], [CX + 11.2, 1.55, 1.0], [CX + 10.0, 1.3, -0.65], [CX + 10.2, 1.25, -0.9], 40, [-2, 1]) },
-  { id: 'real', a: 2262, b: 2332, set: 'today', cam: move([CX + 10.6, 1.75, -0.55], [CX + 10.6, 1.34, -1.13], [CX + 10.6, 1.02, -1.4], [CX + 10.6, 1.02, -1.41], [40, 34], [1, -1]), cinf: 11 },
+  { id: 'real', a: 2262, b: 2332, set: 'today', cam: move([CX + 10.6, 1.75, -0.55], [CX + 10.6, 1.4, -0.95], [CX + 10.6, 1.02, -1.4], [CX + 10.6, 1.02, -1.41], [40, 34], [1, -1]), cinf: 11 },
 ];
 const KICKS = [{ f: 101 }, { f: 370 }, { f: 919, a: 0.04 }, { f: 1720, a: 0.03 }, { f: 2105 }];
 export const SHOTS = K.shotsOf(SEG);
@@ -110,7 +114,7 @@ export const worldAt = (f) => {
   W.obj.cash = { s: f < 881 ? 0.35 : lerp(0.35, 1.25, smooth(ramp(f, 885, 925))) };
   W.obj.platen = { y: 1.35 - 0.36 * (f >= 706 && f < 840 ? pulse(f) : 0) };
   for (let i = 0; i < 8; i++) { const f0 = 712 + i * 13, t = (f - f0) / 34; if (t < 0 || t > 1.4) continue; const k = Math.min(1, t);
-    const p = lerp3([5.2, 1.0, -2.2], [0.9 - i * 0.08, 0.86 + i * 0.004, -2.85 + (i % 3) * 0.05], k); W.obj['note' + i] = { x: p[0], y: p[1] + 1.3 * Math.sin(Math.PI * k), z: p[2], rx: -Math.PI / 2 + (1 - k) * 4, ry: i + k * 3 }; }
+    const p = lerp3([5.2, 1.0, -2.2], [0.9 - i * 0.08, 0.9 + i * 0.004, -2.85 + (i % 3) * 0.05], k); W.obj['note' + i] = { x: p[0], y: p[1] + 1.3 * Math.sin(Math.PI * k), z: p[2], rx: -Math.PI / 2 + (1 - k) * 4, ry: i + k * 3 }; }
   W.obj.book = { ry: 0.08 * Math.sin(f * 0.05) };
   if (f >= 1266 && f < 2037) {
     const p1 = shipPath1(f), p2 = shipPath2(f); W.obj.ship1 = { x: p1[0], z: p1[2], ry: Math.atan2(-(shipPath1(f + 1)[2] - p1[2]), shipPath1(f + 1)[0] - p1[0] + 1e-6) || 0.1 };
@@ -153,11 +157,11 @@ export const actorsAt = (f, T) => {
     queue(mood, front === 1 ? 1 : front === 2 ? 2 : -1);
   } else if (S.light === 'beach' || S.light === 'storm' || S.light === 'dusk') {
     if (id === 'ship' || id === 'packet' || id === 'sails') {
-      const p = shipPath1(f); SETTLERS.slice(0, 4).forEach(([x, z, who], i) => P(who, { expr: cyc(f, i, ['beam', 'grin']), L: i % 2 ? 'wave' : 'hang', R: 'hang', blink: blinkAt(f, i + 4) }, [p[0] - 1.6 + i * 1.0, 0.62, p[2] + (i % 2 ? 0.3 : -0.3)]));
+      const p = shipPath1(f); SETTLERS.slice(0, 4).forEach(([x, z, who], i) => P(who, { expr: cyc(f, i, ['beam', 'grin']), L: i % 2 ? 'wave' : 'hang', R: 'hang', blink: blinkAt(f, i + 4) }, deck(p, heading(shipPath1, f), DECK_X[i], i % 2 ? 0.55 : 0.35)));
     } else if (id === 'fever') {
       [[-5.3, -2.3, 'gent2'], [-6.3, -2.1, 'lady1'], [-4.6, -2.0, 'kid']].forEach(([x, z, who], i) => P(who, { pose: 'sit', expr: cyc(f, i, ['sleepy', 'nervous'], 20), L: 'hang', R: i === 1 ? 'mouth' : 'hang', blink: blinkAt(f, i) }, [BX + x, 0.4, z], { blob: false }));
     } else if (id === 'second' || id === 'more') {
-      const p = shipPath2(f); ['fr1', 'fr2', 'fr3', 'gent1'].forEach((who, i) => P(who, { expr: 'beam', L: 'wave', R: i % 2 ? 'up' : 'hang', blink: blinkAt(f, i + 9) }, [p[0] - 1.5 + i * 1.0, 0.62, p[2] + (i % 2 ? 0.3 : -0.3)]));
+      const p = shipPath2(f); ['fr1', 'fr2', 'fr3', 'gent1'].forEach((who, i) => P(who, { expr: 'beam', L: 'wave', R: i % 2 ? 'up' : 'hang', blink: blinkAt(f, i + 9) }, deck(p, Math.PI - 0.4, DECK_X[i], i % 2 ? 0.55 : 0.35)));
       SETTLERS.slice(0, 3).forEach(([x, z, who], i) => P(who, { expr: 'shock', L: 'up', R: 'up', blink: false }, [BX + x, 0, z]));
     } else if (id === 'people' || id === 'least' || id === 'home') {
       P('shoe', { expr: 'sleepy', L: 'hang', R: 'hang', look: -0.3, blink: blinkAt(f, 6) }, id === 'least' ? [BX - 4.6, 0, -1.3] : [BX - 0.8, 0, -0.6]);
