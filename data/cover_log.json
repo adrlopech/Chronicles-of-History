@@ -1,0 +1,62 @@
+{
+ "norad_santa": {
+  "week": "2026-12-21",
+  "pose": "sly",
+  "palette": "navy"
+ },
+ "rudolph": {
+  "week": "2026-12-21",
+  "pose": "point",
+  "palette": "pink"
+ },
+ "christmas_carol": {
+  "week": "2026-12-21",
+  "pose": "crossed",
+  "palette": "teal"
+ },
+ "christmas_card": {
+  "week": "2026-12-21",
+  "pose": "gasp",
+  "palette": "orange"
+ },
+ "gemini_jingle": {
+  "week": "2026-12-21",
+  "pose": "think",
+  "palette": "crimson"
+ },
+ "christmas_ban": {
+  "week": "2026-12-21",
+  "pose": "thumbs",
+  "palette": "purple"
+ },
+ "koepenick": {
+  "week": "2026-12-28",
+  "pose": "thumbs",
+  "palette": "green"
+ },
+ "crown_jewels": {
+  "week": "2026-12-28",
+  "pose": "wave",
+  "palette": "red"
+ },
+ "bank_portugal": {
+  "week": "2026-12-28",
+  "pose": "both",
+  "palette": "pink"
+ },
+ "dreadnought_hoax": {
+  "week": "2026-12-28",
+  "pose": "shrug",
+  "palette": "navy"
+ },
+ "diamond_hoax": {
+  "week": "2026-12-28",
+  "pose": "think",
+  "palette": "blue"
+ },
+ "cardiff_giant": {
+  "week": "2026-12-28",
+  "pose": "sly",
+  "palette": "orange"
+ }
+}

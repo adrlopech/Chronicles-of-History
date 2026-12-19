@@ -129,49 +129,174 @@ export const buildLightFor = (SEG, LIGHTS, fade = 24) => (S, f) => { const i = S
 // ---------- ready-made scenes (built in world.js by setStreet / setShipDeck / setCourt / setThrone ...; see docs/10_SCENES.md) ----------
 // Local coordinates: +z faces the camera side, y is the floor height at that spot. Cameras are [pos, look] pairs.
 export const SCENE_LAYOUT = {
-  street: (o = {}) => { const L = o.length || 26; return { light: o.night ? 'streetNight' : 'street',
+  street: (o = {}) => { const L = o.length || 26; return { bounds: [-15, 15, -1.3, 12, 9], light: o.night ? 'streetNight' : 'street',
     spots: { centre: [0, 0, 1.5], road: [0, 0, 2.4], cart: [5.4, 0, -0.4], pavementL: [-6, 0.15, -2.6], pavementC: [0, 0.15, -2.6], pavementR: [8, 0.15, -2.6], doorway: [0, 0.15, -3.5] },
     cams: { wide: [[0, 1.7, 9], [0, 2.4, -3.5]], low: [[-7, 0.7, 2.2], [4, 1.6, -2.6]], high: [[2, 6.5, 10], [0, 0.5, -1.5]], pavement: [[-7, 1.6, 1.4], [1, 1.5, -2.6]], close: [[1.2, 1.6, 1.2], [0, 1.6, -2.6]] } }; },
-  ship: () => ({ light: 'atSea',
+  ship: () => ({ bounds: [-30, 30, -30, 30, 20], floor: [-9, 9.5, -2.8, 2.8], light: 'atSea',
     spots: { helm: [8.0, 1.22, 0.4], quarterdeck: [6.4, 1.22, 1.2], mainmast: [0.2, 0, -1.4], bow: [-7.8, 0, 0.6], railL: [-5.5, 0, 1.9], railC: [-0.6, 0, 2.0], railR: [3.5, 0, 1.3], hatch: [-1.3, 0, 0.2], cannon: [-1.5, 0, 1.3] },
     cams: { wide: [[-2, 3.2, 11], [0, 2.6, 0]], helm: [[3.2, 3.0, 2.1], [8.0, 2.3, 0.2]], low: [[-12, 1.4, 4.2], [-5, 2.0, 0.6]], mast: [[0.5, 8, 6], [0, 0.5, 0]], rail: [[-3, 1.7, 4.5], [-1, 1.6, 1.9]] } }),
-  court: () => { const D = 12, jx = 13 / 2 - 1.9, s = { judge: [0, 0.5, -D / 2 + 1.35], witness: [-3.6, 0.35, -D / 2 + 2.5], defendant: [-1.8, 0, 1.6], counsel: [1.6, 0, 1.7], clerk: [-1.9, 0.5, -D / 2 + 2.0], door: [-13 / 2 + 0.9, 0, 4.2], aisle: [0, 0, 3.2] };
+  court: () => { const D = 12, jx = 13 / 2 - 1.9, s = { judge: [0, 0.5, -D / 2 + 1.35], witness: [-3.6, 0.35, -D / 2 + 2.5], defendant: [-1.8, 0, 1.6], counsel: [1.6, 0, 1.7], clerk: [-2.4, 0.5, -D / 2 + 1.5], door: [-13 / 2 + 0.9, 0, 4.2], aisle: [0, 0, 3.2] };
     for (let k = 0; k < 6; k++) s['jury' + k] = [jx + 0.25 + (k % 2) * 0.7, 0.3 + (k % 2) * 0.35, -2.2 + Math.floor(k / 2) * 1.4];
     for (let k = 0; k < 6; k++) s['public' + k] = [(k % 2 ? 1 : -1) * (2.0 + Math.floor(k / 2) * 0.9), 0, 3.6 + (k % 3 === 2 ? 1.2 : 0)];
-    return { light: 'court', spots: s,
+    return { bounds: [-5.6, 5.6, -5.4, 5.1, 6.0], light: 'court', spots: s,
       cams: { wide: [[0, 2.4, 9.5], [0, 1.8, -3]], judge: [[0.4, 1.9, -1.2], [0, 2.1, -D / 2 + 1.4]], witness: [[-1.4, 1.8, -0.4], [-3.6, 1.9, -D / 2 + 2.5]], jury: [[1.4, 1.8, 0.8], [jx, 1.5, -0.6]], high: [[-4, 5.4, 4], [0, 0.6, -2]], table: [[0, 1.5, 4.4], [-1.8, 1.4, 1.2]] } }; },
-  throne: () => { const D = 20, s = { throne: [0, 1.46, -D / 2 + 1.75], dais: [1.6, 0.9, -D / 2 + 2.6], guardL: [-2.6, 0.3, -D / 2 + 3.6], guardR: [2.6, 0.3, -D / 2 + 3.6], door: [0, 0, D / 2 - 1.5] };
+  throne: () => { const D = 20, s = { throne: [0, 1.46, -D / 2 + 1.75], dais: [1.6, 0.9, -D / 2 + 2.6], guardL: [-3.0, 0, -D / 2 + 5.4], guardR: [3.0, 0, -D / 2 + 5.4], door: [0, 0, D / 2 - 1.5] };
     for (let k = 0; k < 8; k++) s['carpet' + k] = [0, 0, -D / 2 + 4.6 + k * 1.9];
     for (let k = 0; k < 4; k++) { s['courtL' + k] = [-2.4, 0, -D / 2 + 6 + k * 2.6]; s['courtR' + k] = [2.4, 0, -D / 2 + 6 + k * 2.6]; }
-    return { light: 'throne', spots: s,
+    return { bounds: [-6.8, 6.8, -9.4, 9.2, 8.5], light: 'throne', spots: s,
       cams: { wide: [[0, 2.6, D / 2 - 2], [0, 2.2, -D / 2 + 2]], throne: [[0.6, 2.4, -D / 2 + 6], [0, 2.6, -D / 2 + 1.7]], side: [[-3.2, 1.8, -1], [0, 1.8, -D / 2 + 3]], high: [[3.6, 7.5, 6], [0, 0.5, -4]], approach: [[0, 1.6, 2], [0, 2.0, -D / 2 + 1.8]] } }; },
-  camp: () => ({ light: 'camp',
+  camp: () => ({ bounds: [-30, 30, -6.8, 25, 20], light: 'camp',
     spots: { fire: [2.4, 0, 1.9], fireL: [-1.7, 0, 2.0], fireR: [3.4, 0, 0.9], cannon: [-4.6, 0, 3.0], tent: [-2.8, 0, -3.2], flag: [2.0, 0, -5.4], centre: [0, 0, 3.4], gate: [0, 0, -6.4] },
     cams: { wide: [[0, 2.2, 11], [0, 1.6, -3]], fire: [[2.4, 1.3, 4.6], [0.6, 1.0, 0.6]], cannon: [[-3.0, 1.2, 5.2], [-5.6, 0.9, 0.8]], high: [[4, 8, 10], [0, 0, -2]], tents: [[-8, 1.8, 4], [-2.8, 1.4, -4.6]] } }),
-  desert: () => ({ light: 'desert',
+  desert: () => ({ bounds: [-40, 40, -30, 30, 25], light: 'desert',
     spots: { tent: [-3.8, 0, -0.6], table: [-2.0, 0, 0.6], dig: [2.0, 0, -1.6], digDoor: [3.2, 0, -3.3], obelisk: [5.4, 0, -7.6], centre: [0, 0, 2], palm: [9.0, 0, -2.6] },
     cams: { wide: [[0, 2.0, 10], [0, 3.0, -10]], pyramid: [[1, 1.2, 6], [-6, 6, -38]], dig: [[0.6, 1.8, 2.4], [3.2, 0.9, -3.6]], tent: [[-1.2, 1.6, 3.4], [-3.8, 1.3, -1.6]], high: [[6, 9, 12], [0, 0, -4]] } }),
-  castle: () => ({ light: 'castle',
+  castle: () => ({ bounds: [-30, 30, -2.2, 25, 25], light: 'castle',
     spots: { bridge: [0, 0.1, -4.6], gate: [0, 0.1, -7.4], bank: [0, 0, -1.4], bankL: [-2.4, 0, -1.2], bankR: [2.4, 0, -1.3], field: [0, 0, 2.5], wallTop: [-5, 7.0, -9.4] },
     cams: { wide: [[0, 2.0, 14], [0, 4.5, -9]], gate: [[1.4, 1.6, -1.2], [0, 2.2, -7.8]], tower: [[-7, 1.4, 6], [-14, 9, -10]], high: [[-6, 9, 8], [0, 2, -8]], bridge: [[3.6, 1.6, -0.8], [0, 1.0, -5]] } }),
-  station: () => ({ light: 'station',
+  station: () => ({ bounds: [-25, 25, -0.3, 16, 4.8], light: 'station',
     spots: { platformL: [-6, 0.9, 1.6], platformC: [0, 0.9, 1.4], platformR: [5, 0.9, 1.2], clock: [0, 0.9, 1.8], bench: [9, 0.9, 2.4], edge: [-3.6, 0.9, 0.1], track: [-14, 0, -2.6] },
     cams: { wide: [[2, 2.4, 12], [0, 2.2, -1]], platform: [[-10, 2.2, 2.6], [2, 2.0, 0.8]], loco: [[-13, 1.9, 1.4], [-7, 1.6, -2.6]], clock: [[1.2, 2.3, 4.6], [0, 4.0, 1.2]], low: [[-4, 1.3, 5.6], [0, 2.4, -1]] } }),
-  market: () => ({ light: 'market',
+  market: () => ({ bounds: [-14, 14, -8.8, 15, 12], light: 'market',
     spots: { fountain: [0, 0, -0.9], stallL: [-4.8, 0, -4.4], stallR: [4.8, 0, -4.4], stallW: [-5.4, 0, -0.4], crates: [3.6, 0, -2.2], centre: [0, 0, 1.8], cart: [6.0, 0, 1.6], left: [-2.4, 0, 0.8], right: [2.4, 0, 0.8] },
     cams: { wide: [[0, 2.2, 10], [0, 1.6, -4]], fountain: [[1.6, 1.4, 2.8], [0, 1.4, -2.6]], stall: [[-2.6, 1.6, -1.0], [-5.2, 1.3, -5.4]], high: [[3, 8, 9], [0, 0, -3]], low: [[6, 0.7, 4], [-1, 1.8, -4]] } }),
-  prison: () => ({ light: 'prison',
-    spots: { cell0: [-3.6, 0, -2.6], cell1: [0.4, 0, -2.6], cell2: [4.4, 0, -2.6], corridor: [0, 0, 0.4], guard: [3.6, 0, 3.2], bars: [0, 0, -0.9], door: [-5, 0, 2.2] },
-    cams: { wide: [[0, 2.0, 8], [0, 1.6, -2]], cell: [[0.9, 1.6, 0.6], [0.4, 1.5, -2.8]], corridor: [[-5.2, 1.7, 2.6], [3, 1.5, -1.4]], guard: [[1.8, 1.6, 4.6], [3.6, 1.3, 2.4]], high: [[3, 3.9, 3.4], [0, 0.5, -2]] } }),
-  mountain: () => ({ light: 'snow',
+  prison: () => ({ bounds: [-5.4, 5.4, -1.05, 3.7, 3.8], light: 'prison',
+    spots: { cell0: [-3.6, 0, -2.6], cell1: [0.4, 0, -2.6], cell2: [4.4, 0, -2.6], corridor: [0, 0, 0.4], guard: [2.3, 0, 3.0], bars: [0, 0, -0.9], door: [-5, 0, 2.2] },
+    cams: { wide: [[0, 2.0, 8], [0, 1.6, -2]], cell: [[0.9, 1.6, 0.6], [0.4, 1.5, -2.8]], corridor: [[-5.2, 1.7, 2.6], [3, 1.5, -1.4]], guard: [[0.4, 1.6, 0.4], [2.3, 1.4, 3.0]], high: [[3, 3.9, 3.4], [0, 0.5, -2]] } }),
+  mountain: () => ({ bounds: [-40, 40, -30, 30, 30], light: 'snow',
     spots: { camp: [-2.2, 0, -0.6], tentL: [-3.6, 0, -1.0], tentR: [-1.0, 0, -2.2], rope: [1.4, 0, -0.6], centre: [0, 0, 2], rocks: [5, 0, -3], summit: [4.3, 10.6, -17.4] },
     cams: { wide: [[0, 2.0, 11], [0, 4, -14]], summit: [[8, 9, -8], [4, 11.5, -18]], camp: [[0.4, 1.5, 3.2], [-2.4, 1.0, -1.8]], low: [[-6, 0.6, 4], [3, 5, -16]], high: [[6, 7, 10], [0, 0, -4]] } }),
-  press: () => ({ light: 'press',
-    spots: { press: [-3.2, 0, -0.9], desk: [3.4, 0, 2.6], stacks: [1.6, 0, -0.6], typecase: [5.2, 0, -3.6], centre: [0, 0, 2.4], lines: [-1, 0, 0.4], door: [-6, 0, 3] },
+  press: () => ({ bounds: [-6.4, 6.4, -4.4, 4.2, 4.6], light: 'press',
+    spots: { press: [-1.0, 0, 0.6], desk: [4.4, 0, 2.9], stacks: [1.6, 0, -0.6], typecase: [5.2, 0, -3.6], centre: [0, 0, 2.4], lines: [-1, 0, 0.4], door: [-6, 0, 3] },
     cams: { wide: [[0, 2.0, 9], [0, 2.0, -2]], press: [[-0.6, 1.7, 1.4], [-3.2, 1.4, -2.4]], desk: [[2.2, 1.4, 4.2], [3.4, 1.0, 1.6]], lines: [[-5, 2.4, 3], [2, 3.1, 0]], high: [[3, 4.6, 4], [-1, 0.3, -2]] } }),
 };
 /** a scene placed at world (x, z): at(spot) -> [x,y,z]; cam(name) -> [pos, look]; shot(a, b, fov, roll) -> camera move from cam a to cam b */
 export const place = (name, x, z, o = {}) => { const LY = SCENE_LAYOUT[name](o), w = (p) => [x + p[0], p[1], z + p[2]];
+  const bounds = LY.bounds && [x + LY.bounds[0], x + LY.bounds[1], z + LY.bounds[2], z + LY.bounds[3], LY.bounds[4]], floor = LY.floor && [x + LY.floor[0], x + LY.floor[1], z + LY.floor[2], z + LY.floor[3]];
   const cam = (k) => LY.cams[k].map(w);
-  return { ...LY, x, z, at: (k, dx = 0, dz = 0) => { const p = w(Array.isArray(k) ? k : LY.spots[k]); return [p[0] + dx, p[1], p[2] + dz]; }, cam,
+  return { ...LY, bounds, floor, x, z, at: (k, dx = 0, dz = 0) => { const p = w(Array.isArray(k) ? k : LY.spots[k]); return [p[0] + dx, p[1], p[2] + dz]; }, cam,
     shot: (a, b = a, fov = 40, roll = 0) => { const A = cam(a), B = cam(b); return move(A[0], B[0], A[1], B[1], fov, roll); } }; };
+
+// ---------- director: a beat list becomes shots, close-ups and staging (ready-made scenes) ----------
+// beats: [{ f, id, set: LIGHTS key, pl: place handle, cams: [['wide', 'low'], ['high', 'pavement'], ...] or custom [[pos0, look0], [pos1, look1]] pairs,
+//          cut, fov: [a, b], focus: 'who' (sub-shots after the first close in on this actor), keep (inherit the previous beat's cast),
+//          cast: { who: { at: spot | [x,y,z] | (f) => [x,y,z] | { from, to, f0, f1 }, expr: 'x' | ['x', 'y'], R, L, propR, propL, y, s, flip, still } } }]
+// direct(beats, total, { shotLen }) -> { SEG, castAt(f) -> [{ who, pos, opts }] }
+/** whip pan: the look swings away (out) or in from the side over [f0, f1]; dir = turn direction */
+const whipCam = (cam, f0, f1, dir, out) => (f, u) => { const c = cam(f, u), t = out ? smooth(ramp(f, f0, f1)) : 1 - smooth(ramp(f, f0, f1)); if (t <= 0.001) return c;
+  const ang = dir * 1.15 * t, dx = c.look[0] - c.pos[0], dz = c.look[2] - c.pos[2], cs = Math.cos(ang), sn = Math.sin(ang);
+  return { ...c, look: [c.pos[0] + dx * cs - dz * sn, c.look[1], c.pos[2] + dx * sn + dz * cs], roll: (c.roll || 0) + dir * 10 * t }; };
+const rx = (d) => d * Math.PI / 180;
+const GEST_R = ['hang', 'hip', 'point', 'hang', 'chin', 'hold'], GEST_L = ['hang', 'hang', 'hip', 'cross', 'hang', 'wave'];
+export const direct = (beats, total, o = {}) => {
+  const lenOf = o.shotLen || 46, SEG = [];
+  // snap every beat to the real start of its sentence (o.words = WORDS from words.js): a word that follows a full stop, a question or a pause
+  const orig = beats.map((b) => b.f);
+  if (o.words && o.words.length) { const W = o.words, starts = W.map((w, i) => (i === 0 || /[.?!…]["”']?$/.test(W[i - 1][0]) || /\.\.\.$/.test(W[i - 1][0]) || w[1] - W[i - 1][2] > 9) ? Math.round(w[1]) : null).filter((v) => v != null);
+    let prev = -1; beats.forEach((b, i) => { if (i === 0) { prev = 0; return; } let best = b.f, bd = 1e9; for (const st of starts) { const d = Math.abs(st - b.f) + (st < b.f ? 4 : 0); if (d < bd && d < 75 && st > prev + 12) { bd = d; best = st; } }
+      b.f = Math.max(prev + 12, best); prev = b.f; }); }
+  const snap = beats.map((b) => b.f);
+  /** actual frame -> the frame the story was written against (world events, kicks): piecewise linear between beats */
+  const warp = (f) => { for (let i = snap.length - 1; i >= 0; i--) if (f >= snap[i]) { const n = i + 1 < snap.length ? i + 1 : -1; if (n < 0) return orig[i] + (f - snap[i]);
+      const t = (f - snap[i]) / Math.max(1, snap[n] - snap[i]); return orig[i] + t * (orig[n] - orig[i]); } return f; };
+  const unwarp = (g) => { for (let i = orig.length - 1; i >= 0; i--) if (g >= orig[i]) { const n = i + 1 < orig.length ? i + 1 : -1; if (n < 0) return snap[i] + (g - orig[i]);
+      const t = (g - orig[i]) / Math.max(1, orig[n] - orig[i]); return snap[i] + t * (snap[n] - snap[i]); } return g; };
+  beats.forEach((b) => { for (const c of Object.values(b.cast || {})) if (c.at && c.at.from) { c.at = { ...c.at, f0: unwarp(c.at.f0), f1: unwarp(c.at.f1) }; } });
+  // full cast per beat (keep: inherit)
+  beats.forEach((b, i) => { if (b.keep && i > 0) b.cast = { ...beats[i - 1].cast, ...(b.cast || {}) }; b.cast ||= {}; b.end = (beats[i + 1]?.f ?? total) - 1; });
+  const R3 = (pl, x) => (Array.isArray(x) ? x : pl.at(x));
+  const posOf = (b, c, f) => { const at = c.at; if (typeof at === 'function') return at(f); if (at && at.from) return lerp3(R3(b.pl, at.from), R3(b.pl, at.to), smooth(ramp(f, at.f0, at.f1))); return R3(b.pl, at); };
+  const camPair = (b, k) => { const c = b.cams[k % b.cams.length]; return typeof c[0] === 'string' ? b.pl.cam(c[0]).map((v, j) => [v, b.pl.cam(c[1])[j]]) : [[c[0][0], c[1][0]], [c[0][1], c[1][1]]]; };
+  beats.forEach((b, i) => {
+    const a = b.f, e = b.end, n = Math.max(1, Math.round((e - a + 1) / (b.shotLen || lenOf)));
+    for (let k = 0; k < n; k++) {
+      const sa = a + Math.round((e - a + 1) * k / n), sb = a + Math.round((e - a + 1) * (k + 1) / n) - 1, mid = (sa + sb) / 2;
+      let cam, focus;
+      if (k > 0 && b.focus && b.cast[b.focus] && !(b.cams.length > k)) {                                     // close-up on the lead, swinging round it
+        const fa = Array.isArray(b.focus) ? b.focus[k % b.focus.length] : b.focus, c = b.cast[fa] || b.cast[b.focus];
+        const T = add3(posOf(b, c, mid), [0, 1.3 * (c.s || 1), 0]), wide = camPair(b, 0)[0][0], dx = wide[0] - T[0], dz = wide[2] - T[2], dl = Math.hypot(dx, dz) || 1;
+        const others = Object.entries(b.cast).filter(([w]) => w !== fa).map(([, oc]) => posOf(b, oc, mid));
+        const clear = (an, d) => { const cx = T[0] + Math.cos(an) * d, cz = T[2] + Math.sin(an) * d;                  // nobody between the lens and the face
+          return others.every((q) => { const vx = cx - T[0], vz = cz - T[2], L2 = vx * vx + vz * vz, u = Math.max(0, Math.min(1, ((q[0] - T[0]) * vx + (q[2] - T[2]) * vz) / L2));
+            return Math.hypot(T[0] + vx * u - q[0], T[2] + vz * u - q[2]) > 0.55 || u < 0.05; }); };
+        const bd = b.pl.bounds, inB = (an, d) => !bd || (() => { const cx = T[0] + Math.cos(an) * d, cz = T[2] + Math.sin(an) * d; return cx > bd[0] && cx < bd[1] && cz > bd[2] && cz < bd[3]; })();
+        let ang = Math.atan2(dz / dl, dx / dl); for (const off of [0, 0.35, -0.35, 0.7, -0.7, 1.0, -1.0, 1.4, -1.4, 1.9, -1.9]) if (clear(ang + off, 2.6) && inB(ang + off, 2.9) && inB(ang + off + 0.3, 2.9) && inB(ang + off - 0.3, 2.9)) { ang += off; break; }   // a side with room for the lens
+        const sd = k % 2 ? 1 : -1, a0 = ang + sd * 0.3, a1 = ang + sd * 0.08, d0 = 2.8, d1 = 2.3;
+        const p0 = [T[0] + Math.cos(a0) * d0, T[1] + 0.25, T[2] + Math.sin(a0) * d0], p1 = [T[0] + Math.cos(a1) * d1, T[1] + 0.12, T[2] + Math.sin(a1) * d1];
+        if (b.pl.bounds) { const bd = b.pl.bounds; for (const q of [p0, p1]) { q[0] = Math.min(bd[1], Math.max(bd[0], q[0])); q[1] = Math.min(bd[4], q[1]); q[2] = Math.min(bd[3], Math.max(bd[2], q[2])); } }
+        cam = move(p0, p1, T, T, [40, 35], [sd, 0]); focus = () => T;
+      } else { const [p, l] = camPair(b, k), who = Object.values(b.cast);
+        if (who.length && !b.freeLook) { const cen = who.map((c) => posOf(b, c, mid)).reduce((acc, q) => acc.map((v, j) => v + q[j] / who.length), [0, 0, 0]); cen[1] += 1.25;   // keep the actors in frame
+          if (b.focus && b.cast[b.focus]) { const fp = posOf(b, b.cast[b.focus], mid); for (const j of [0, 2]) cen[j] = cen[j] * 0.4 + fp[j] * 0.6; }   // the lead sits near the centre, never on the edge
+          for (const j of [0, 1]) l[j] = l[j].map((v, q) => v * 0.3 + cen[q] * 0.7);
+          const spread = Math.max(...who.map((c) => { const q = posOf(b, c, mid); return Math.hypot(q[0] - cen[0], q[2] - cen[2]); }));
+          for (const j of [0, 1]) {                                                                   // fit the whole cast in the narrow vertical frame: back off along the view until everyone is inside
+            const lx = l[j][0] - p[j][0], lz = l[j][2] - p[j][2], ll = Math.hypot(lx, lz) || 1, F = [lx / ll, lz / ll], Rt = [F[1], -F[0]], lim = Math.tan(rx((b.fov || [44, 40])[j] / 2)) * 0.5625 * 0.72;
+            let back = 0; for (const c of who) { const q = posOf(b, c, mid), qx = q[0] - p[j][0], qz = q[2] - p[j][2], dep = qx * F[0] + qz * F[1], lat = Math.abs(qx * Rt[0] + qz * Rt[1]);
+              if (dep > 0.3) back = Math.max(back, lat / lim - dep); }
+            if (back > 0) p[j] = [p[j][0] - F[0] * back, p[j][1] + back * 0.15, p[j][2] - F[1] * back]; }
+          for (const j of [0, 1]) { const dx = p[j][0] - cen[0], dz = p[j][2] - cen[2], d = Math.hypot(dx, dz) || 1, need = spread + 2.2;   // never inside the group: step back just enough
+            if (d < need) p[j] = [cen[0] + dx / d * need, Math.max(p[j][1], 1.4), cen[2] + dz / d * need];
+            const lx = l[j][0] - p[j][0], lz = l[j][2] - p[j][2], ll = Math.hypot(lx, lz) || 1;
+            if (who.some((c) => { const q = posOf(b, c, mid); return ((q[0] - p[j][0]) * lx + (q[2] - p[j][2]) * lz) / ll < 0.8; })) {   // someone behind the lens: back off along the view
+              p[j] = [p[j][0] - lx / ll * 1.6, p[j][1], p[j][2] - lz / ll * 1.6]; } } }
+        if (b.pl.bounds) { const bd = b.pl.bounds; for (const j of [0, 1]) p[j] = [Math.min(bd[1], Math.max(bd[0], p[j][0])), Math.min(bd[4], Math.max(0.4, p[j][1])), Math.min(bd[3], Math.max(bd[2], p[j][2]))]; }   // stay inside the set
+        cam = move(p[0], p[1], l[0], l[1], b.fov || [44, 40], b.roll || [k % 2 ? 1 : -1, k % 2 ? -1 : 1]); }
+      const newScene = k === 0 && i > 0 && beats[i - 1].pl !== b.pl;   // another set: teleport, hidden by a whip pan out of the old set and into the new one
+      if (newScene && !b.cut) { const c0 = cam; cam = whipCam(c0, sa, sa + 9, -1, false); const P_ = SEG[SEG.length - 1]; if (P_) P_.cam = whipCam(P_.cam, P_.b - 8, P_.b, 1, true); }
+      SEG.push({ id: (b.id || 'b' + i) + (k ? '_' + k : ''), a: sa, b: sb, set: b.set, cut: k === 0 && !!b.cut, cam, focus, cinf: b.cinf, tr: k === 0 && (b.cut || newScene) ? 0 : 16 });
+    }
+  });
+  // per shot, decided once: slide faces apart on screen, then keep every head either fully in frame or fully out (no half heads on the edge)
+  const segBeat = (sg) => { let r = beats[0]; for (const b of beats) if (sg.a >= b.f) r = b; return r; };
+  for (const sg of SEG) { const b = segBeat(sg), mid = (sg.a + sg.b) / 2, C = sg.cam(mid, 0.5), entries = Object.entries(b.cast); sg.shift = {}; if (!entries.length) continue;
+    const fx = C.look[0] - C.pos[0], fz = C.look[2] - C.pos[2], fl = Math.hypot(fx, fz) || 1, F = [fx / fl, fz / fl], Rt = [F[1], -F[0]], fov = C.fov || 40, lim = Math.tan(rx(fov / 2)) * 0.5625;
+    const it = entries.map(([w, c]) => { const q = posOf(b, c, mid), dx = q[0] - C.pos[0], dz = q[2] - C.pos[2]; return { w, q, fixed: !!(c.fixed || c.still || c.check === false || c.pose === 'sit' || (typeof c.at === 'string' && /throne|judge|helm|witness|cell|guardL|guardR/.test(c.at))), dep: dx * F[0] + dz * F[1], lat: dx * Rt[0] + dz * Rt[1], sh: 0 }; }).filter((o) => o.dep > 0.4);
+    it.sort((p_, q_) => p_.dep - q_.dep);
+    for (const u of [0.5, 0.08, 0.92, 0.3, 0.7]) {                                                    // faces apart all through the shot: the camera moves and people walk
+      const fu = sg.a + (sg.b - sg.a) * u, Cu = sg.cam(fu, u), gx = Cu.look[0] - Cu.pos[0], gz = Cu.look[2] - Cu.pos[2], gl = Math.hypot(gx, gz) || 1, Fu = [gx / gl, gz / gl], Ru = [Fu[1], -Fu[0]];
+      for (const o of it) { const c = b.cast[o.w], q = posOf(b, c, fu), sx = (o.sh * Rt[0]), sz = (o.sh * Rt[1]), dx = q[0] + sx - Cu.pos[0], dz = q[2] + sz - Cu.pos[2];
+        o.du = Math.max(0.4, dx * Fu[0] + dz * Fu[1]); o.lu = dx * Ru[0] + dz * Ru[1]; o.k = Rt[0] * Ru[0] + Rt[1] * Ru[1] || 1; }
+    for (let rep = 0; rep < 10; rep++) for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const A = it[i], Bq = it[j]; if (Math.abs(A.q[1] - Bq.q[1]) > 0.6) continue;
+      const xa = A.lu / A.du, xb = Bq.lu / Bq.du, need = 0.7 / A.du * 0.5 + 0.7 / Bq.du * 0.5, d = xb - xa; if (Math.abs(d) >= need) continue;
+      const bd = b.pl.floor || b.pl.bounds, okAt = (o, sh) => { if (Math.abs(sh) > 1.6) return false; const q = o.q, x = q[0] + Rt[0] * sh, z = q[2] + Rt[1] * sh;   // stay on the floor of the set, clear of its walls
+        return !bd || (x > bd[0] + 0.5 && x < bd[1] - 0.5 && z > bd[2] + 0.5 && z < bd[3] - 0.5); };
+      const tries = []; for (const mv of [Bq, A]) if (!mv.fixed) for (const sgn0 of [1, -1]) { const sgn = sgn0 * (mv === Bq ? 1 : -1) * (d >= 0 ? 1 : -1) || 1, add = sgn * (need - Math.abs(d) + 0.02) * mv.du / mv.k;
+        if (okAt(mv, mv.sh + add)) tries.push({ mv, add, cost: Math.abs(add) * (sgn0 > 0 ? 1 : 1.8) }); }
+      tries.sort((p_, q_) => p_.cost - q_.cost); const t0 = tries[0]; if (t0) { t0.mv.sh += t0.add; t0.mv.lu += t0.add * t0.mv.k; } } }
+    let look = 0;                                                                                   // lateral nudge of the look point (metres at 1 m)
+    const lead = b.focus && it.find((o) => o.w === (Array.isArray(b.focus) ? b.focus[0] : b.focus));
+    const hr = (o) => 0.34 / (lim * o.dep);                                                         // head radius as a fraction of the half frame width
+    for (let rep = 0; rep < 4; rep++) { const bad = it.map((o) => ({ o, x: ((o.lat + o.sh) / o.dep - look) / lim, r: hr(o) })).find((e) => Math.abs(e.x) + e.r > 0.96 && Math.abs(e.x) - e.r < 1.04);
+      if (!bad) break; const sgn = Math.sign(bad.x), inc = (Math.abs(bad.x) + bad.r - 0.92) * lim, exc = (1.08 + bad.r - Math.abs(bad.x)) * lim;
+      look += bad.o === lead || inc <= exc * 1.3 ? sgn * inc : -sgn * exc; }
+    if (lead) { const lx = ((lead.lat + lead.sh) / lead.dep - look) / lim, room = Math.max(0, 0.9 - hr(lead)); if (Math.abs(lx) > room) look += (lx - Math.sign(lx) * room) * lim; }   // the lead is always whole
+    look = Math.max(-lim * 0.7, Math.min(lim * 0.7, look));   // never swing the view off the set
+    for (const o of it) if (o.sh) sg.shift[o.w] = [Rt[0] * o.sh, Rt[1] * o.sh];
+    if (look) { const cam0 = sg.cam; sg.cam = (f, u) => { const c = cam0(f, u), dx = c.look[0] - c.pos[0], dz = c.look[2] - c.pos[2], d = Math.hypot(dx, dz) || 1, r = [dz / d, -dx / d];
+        return { ...c, look: [c.look[0] + r[0] * look * d, c.look[1], c.look[2] + r[1] * look * d] }; }; } }
+  const segOf = (f) => { let r = SEG[0]; for (const sg of SEG) if (f >= sg.a) r = sg; return r; };
+  const beatAt = (f) => { let r = beats[0]; for (const b of beats) if (f >= b.f) r = b; return r; };
+  const castAt = (f) => { const b = beatAt(f), out = []; let i = 0;
+    for (const [who, c] of Object.entries(b.cast)) { i++; const pos = [...posOf(b, c, f)], moving = c.at && c.at.from && f > c.at.f0 && f < c.at.f1;
+      const ex = Array.isArray(c.expr) ? cyc(f, i, c.expr, c.per || 18) : c.expr || cyc(f, i, ['smile', 'think', 'grin'], 24);
+      const opts = { expr: ex, R: c.R ?? (c.still ? 'hang' : cyc(f, i * 3, GEST_R, 26)), L: c.L ?? (c.still ? 'hang' : cyc(f, i * 5 + 2, GEST_L, 30)) };
+      if (!c.still && c.L != null && c.R != null && !moving) opts.look = c.look ?? look(f, i * 3, 0.5);   // posed arms: the eyes keep moving
+      if (c.propR) opts.propR = c.propR; if (c.propL) opts.propL = c.propL; if (moving) opts.walk = walkPh(f, 0.09, i * 0.3); if (c.pose) opts.pose = c.pose; if (c.look != null) opts.look = c.look;
+      const sh = segOf(f).shift?.[who]; if (sh) { pos[0] += sh[0]; pos[2] += sh[1]; }
+      out.push({ who, fixed: !!(c.fixed || c.still || pos[1] > 0.25 || c.check === false), pos: [pos[0], pos[1] + (c.y || 0), pos[2]], opts, extra: { ...(c.s ? { s: c.s } : {}), ...(c.flip ? { flip: true } : {}), ...(c.check === false ? { check: false } : {}) } }); }
+    return out; };
+  return { SEG, castAt, beatAt, warp, unwarp };
+};
+/** keep faces apart on screen: for camera state C, an actor whose head would sit behind another's is slid sideways just enough (max 0.9 m) */
+export const declutter = (list, C) => { if (!C) return list; const fx = C.look[0] - C.pos[0], fz = C.look[2] - C.pos[2], fl = Math.hypot(fx, fz) || 1, F = [fx / fl, fz / fl], Rt = [F[1], -F[0]];
+  const items = list.map((a) => { const dx = a.pos[0] - C.pos[0], dz = a.pos[2] - C.pos[2]; return { a, depth: dx * F[0] + dz * F[1], lat: dx * Rt[0] + dz * Rt[1] }; }).filter((o) => o.depth > 0.5);
+  items.sort((p, q) => p.depth - q.depth);
+  for (let it = 0; it < 2; it++) for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const A = items[i], Bq = items[j], dy = Math.abs(A.a.pos[1] - Bq.a.pos[1]); if (dy > 0.6) continue;
+    const xa = A.lat / A.depth, xb = Bq.lat / Bq.depth, need = 0.5 * (0.6 / A.depth + 0.6 / Bq.depth), d = xb - xa; if (Math.abs(d) >= need) continue;
+    const mover = Bq.a.fixed ? (A.a.fixed ? null : A) : Bq; if (!mover) continue;
+    const sg = (mover === Bq ? 1 : -1) * (d >= 0 ? 1 : -1), shift = Math.max(-1.4, Math.min(1.4, sg * (need - Math.abs(d)) * mover.depth));
+    mover.lat += shift; mover.a.pos = [mover.a.pos[0] + Rt[0] * shift, mover.a.pos[1], mover.a.pos[2] + Rt[1] * shift]; }
+  return list; };
+

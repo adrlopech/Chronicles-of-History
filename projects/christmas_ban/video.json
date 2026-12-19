@@ -1,0 +1,159 @@
+{
+ "name": "christmas_ban",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.0
+ },
+ "caption_fix": "band=ban,Band=ban",
+ "music": [
+  {
+   "track": "music_classical_7/classical_7.mp3",
+   "from": 0,
+   "to": 1806
+  },
+  {
+   "track": "music_special_days/special_days.mp3",
+   "from": 1806
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "people_in_fair_ambience_and_laughter",
+   "from": 855,
+   "to": 1129,
+   "db": -32
+  },
+  {
+   "sfx": "rioting_crowd",
+   "from": 1252,
+   "to": 1327,
+   "db": -24
+  },
+  {
+   "sfx": "sea_waves_with_birds_loop",
+   "from": 1375,
+   "to": 1491,
+   "db": -30
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 1491,
+   "to": 1701,
+   "db": -32
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 1965,
+   "to": 2086,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "metal_hammer_hit",
+   -4
+  ],
+  [
+   108,
+   "fail_drum_and_xylophone",
+   -6
+  ],
+  [
+   243,
+   "church_bell_calling",
+   -12
+  ],
+  [
+   494,
+   "clock_ticker_single",
+   -6
+  ],
+  [
+   773,
+   "magic_notification_ring",
+   -10
+  ],
+  [
+   855,
+   "small_crowd_laugh_and_applause",
+   -10
+  ],
+  [
+   1013,
+   "christmas_magic_bell_hit",
+   -6
+  ],
+  [
+   1077,
+   "male_crowd_chanting_revolution",
+   -12
+  ],
+  [
+   1129,
+   "big_army_crowd_marching",
+   -10
+  ],
+  [
+   1327,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   1491,
+   "clinking_coins",
+   -6
+  ],
+  [
+   1701,
+   "old_clock_pendulum_ticking",
+   -10
+  ],
+  [
+   1806,
+   "huge_crowd_cheering_victory",
+   -10
+  ],
+  [
+   2086,
+   "orchestral_christmas_happy_music",
+   -10
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "top": "THE YEAR",
+  "big": "ENGLAND BANNED",
+  "sub": "CHRISTMAS",
+  "badge": "1647",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "cassock",
+     "hat": "tophat",
+     "hatCol": "#1c1a20",
+     "hair": "#9a948a",
+     "moustache": "#9a948a",
+     "goatee": "#9a948a",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "angry",
+     "R": "point",
+     "L": "holdUp",
+     "propL": "deed"
+    },
+    "s": 1.5
+   }
+  ],
+  "bg": 1200,
+  "video": "christmas_ban",
+  "week": "2026-12-21"
+ }
+}

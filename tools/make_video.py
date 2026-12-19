@@ -84,6 +84,9 @@ def step_captions(P, cfg, a):
 def step_build(P, cfg, a):
     run([PY, os.path.join(TOOLS, 'build_toon.py'), P])
     run([PY, os.path.join(TOOLS, 'mouth.py'), P])   # web/mouth.js from the existing take (no voice is generated)
+    wj = os.path.join(P, 'work', 'words.json')   # web/words.js: [word, start frame, end frame] so cuts land on the real sentence starts
+    W_ = json.load(open(wj, encoding='utf-8')) if os.path.exists(wj) else []
+    open(os.path.join(P, 'web', 'words.js'), 'w', encoding='utf-8').write('export const WORDS = ' + json.dumps([[w['w'], round(w['s'] * 30, 1), round(w['e'] * 30, 1)] for w in W_]) + ';\n')
     shutil.copy(os.path.join(ROOT, 'engine', 'web', 'storykit.js'), os.path.join(P, 'web', 'storykit.js'))
     pieces = [os.path.join(PARTS, '00_head.js'), os.path.join(PARTS, '08_look.js'), os.path.join(PARTS, '10_mats.js'), os.path.join(PARTS, '20_core.js'), os.path.join(PARTS, '30_lib.js'), os.path.join(PARTS, '35_sets.js'), os.path.join(PARTS, '35_life.js'), os.path.join(PARTS, '36_map.js'), os.path.join(PARTS, '37_scenes.js'),
               os.path.join(P, 'src', 'world.js'), os.path.join(PARTS, '40_post.js'), os.path.join(P, 'src', 'state.js'), os.path.join(PARTS, '50_tail.js'), os.path.join(PARTS, '55_check.js')]

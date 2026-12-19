@@ -1,0 +1,227 @@
+{
+ "name": "diamond_hoax",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.15
+ },
+ "caption_fix": "banker's bag=bankers beg,gyms=gems",
+ "music": [
+  {
+   "track": "music_banjo_man_in_africa/banjo_man_in_africa.mp3",
+   "from": 0,
+   "to": 1513
+  },
+  {
+   "track": "music_epical_drums_06/epical_drums_06.mp3",
+   "from": 1513,
+   "to": 1945
+  },
+  {
+   "track": "music_banjo_man_in_africa/banjo_man_in_africa.mp3",
+   "from": 1945,
+   "offset_s": 50
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "street_ambience_with_walking_people",
+   "from": 0,
+   "to": 126,
+   "db": -30
+  },
+  {
+   "sfx": "wind_in_the_top_of_the_mountain",
+   "from": 795,
+   "to": 1123,
+   "db": -30
+  },
+  {
+   "sfx": "street_ambience_with_walking_people",
+   "from": 1123,
+   "to": 1513,
+   "db": -30
+  },
+  {
+   "sfx": "train_waiting_at_station",
+   "from": 1513,
+   "to": 1651,
+   "db": -30
+  },
+  {
+   "sfx": "wind_in_the_top_of_the_mountain",
+   "from": 1651,
+   "to": 1945,
+   "db": -30
+  },
+  {
+   "sfx": "urban_city_ambience_at_night",
+   "from": 1945,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "cartoon_door_melodic_bell",
+   -6
+  ],
+  [
+   126,
+   "coins_handling",
+   -4
+  ],
+  [
+   140,
+   "magic_glitter_shot",
+   -4
+  ],
+  [
+   216,
+   "drum_joke_accent",
+   -6
+  ],
+  [
+   436,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   510,
+   "male_gasp",
+   -6
+  ],
+  [
+   551,
+   "paper_slide",
+   -4
+  ],
+  [
+   736,
+   "cinematic_mystery_heartbeat_transition",
+   -6
+  ],
+  [
+   795,
+   "footsteps_on_the_snow",
+   -6
+  ],
+  [
+   922,
+   "walking_on_stones_loop",
+   -8
+  ],
+  [
+   958,
+   "magic_sparkle_poof_hit",
+   -4
+  ],
+  [
+   1056,
+   "writing_with_a_pen_on_paper",
+   -4
+  ],
+  [
+   1123,
+   "successful_horns_fanfare",
+   -8
+  ],
+  [
+   1180,
+   "coin_win_notification",
+   -6
+  ],
+  [
+   1244,
+   "coin_win_notification",
+   -4
+  ],
+  [
+   1290,
+   "money_bag_drop",
+   -2
+  ],
+  [
+   1300,
+   "gold_coin_prize",
+   -6
+  ],
+  [
+   1458,
+   "cartoon_run",
+   -6
+  ],
+  [
+   1513,
+   "train_arrival_at_station",
+   -6
+  ],
+  [
+   1694,
+   "cinematic_mystery_trailer_drum_hit",
+   -4
+  ],
+  [
+   1740,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1897,
+   "body_impact_falling_into_the_sand",
+   -6
+  ],
+  [
+   1945,
+   "metal_hammer_hit",
+   -4
+  ],
+  [
+   1990,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   2062,
+   "drum_deep_impact",
+   -6
+  ]
+ ],
+ "cover": {
+  "bg": 1000,
+  "top": "A BAG OF",
+  "big": "FAKE DIAMOND FIELDS",
+  "sub": "FOOLED TIFFANY AND A ROTHSCHILD",
+  "badge": "1872",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "suit",
+     "top": "#6a5a3a",
+     "tie": "#3a2418",
+     "hat": "straw",
+     "hatCol": "#c9a86a",
+     "moustache": "#6b4226",
+     "goatee": "#6b4226",
+     "hair": "#6b4226",
+     "shoes": "#3a2418"
+    },
+    "opts": {
+     "expr": "sly",
+     "R": "holdUp",
+     "propR": "gems",
+     "L": "hip"
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "diamond_hoax",
+  "week": "2026-12-28"
+ },
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ }
+}

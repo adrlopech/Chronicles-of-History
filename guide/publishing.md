@@ -106,3 +106,10 @@ Never put two videos on the same hour.
 
 `python scripts/comments.py` lists the comments of the last days that the channel has not answered, with a suggested reply each (written to `notes/comments_<date>.md`); `--post` asks y / n / your own text for every one and posts only the approved ones.
 It needs the `youtube.force-ssl` scope, which `scripts/authenticate_yt.py` already asks for. Without it the script says so and does nothing.
+
+### YouTube Shorts: the vertical thumbnail must be set in Studio (found 19 Dec 2026)
+`scripts/upload.py` sets the thumbnail through the Data API, but for a Short that only stores the horizontal image: YouTube Studio's list and the
+Shorts shelf use a separate **vertical** thumbnail the API cannot set, so they kept showing a video frame. After each upload, set it in Studio
+(Claude in Chrome): open `https://studio.youtube.com/video/<id>/edit`, upload `projects/<slug>/Rendered/<video>.png` to the hidden file input of
+"Títulos y miniaturas" > "Personalizada" (`find` "file-input in Personalizada Subir archivo"), wait ~7 s, press **Guardar**, wait for
+"Se han guardado los cambios". Check the Shorts tab of Contenido del canal afterwards.

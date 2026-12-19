@@ -1,0 +1,146 @@
+{
+ "name": "norad_santa",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.06
+ },
+ "caption_fix": "seer's=Sears,Seer's=Sears,shoop=Shoup,Shoop=Shoup",
+ "music": [
+  {
+   "track": "music_december_treats/december_treats.mp3",
+   "from": 0
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "footsteps_on_the_snow",
+   "from": 0,
+   "to": 160,
+   "db": -32
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 823,
+   "to": 906,
+   "db": -32
+  },
+  {
+   "sfx": "restaurant_crowd_talking_ambience",
+   "from": 1884,
+   "to": 2021,
+   "db": -32
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 2021,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "waiting_ringtone",
+   -6
+  ],
+  [
+   160,
+   "marimba_waiting_ringtone",
+   -10
+  ],
+  [
+   304,
+   "big_paper_page_turn",
+   -4
+  ],
+  [
+   460,
+   "typewriter_soft_click",
+   -6
+  ],
+  [
+   704,
+   "alarm_clock_beep",
+   -10
+  ],
+  [
+   823,
+   "kid_giggle_laugh",
+   -6
+  ],
+  [
+   965,
+   "small_crowd_laugh_and_applause",
+   -10
+  ],
+  [
+   1060,
+   "christmas_magic_bell_hit",
+   -4
+  ],
+  [
+   1287,
+   "magic_sparkle_whoosh",
+   -6
+  ],
+  [
+   1354,
+   "reporters_crowd_and_camera_flashes",
+   -10
+  ],
+  [
+   1450,
+   "christmas_reveal_tones",
+   -6
+  ],
+  [
+   1660,
+   "christmas_magic_bell_hit",
+   -6
+  ],
+  [
+   1884,
+   "happy_bells_notification",
+   -8
+  ],
+  [
+   2021,
+   "orchestral_christmas_happy_music",
+   -10
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "top": "A WRONG NUMBER",
+  "big": "MADE THE MILITARY",
+  "sub": "TRACK SANTA",
+  "badge": "1955",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "uniform",
+     "hat": "gendarme",
+     "hair": "#6b4226",
+     "moustache": "#6b4226",
+     "glasses": "round",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "laugh",
+     "R": "holdUp",
+     "propR": "phone",
+     "L": "wave"
+    },
+    "s": 1.5
+   }
+  ],
+  "bg": 1200,
+  "video": "norad_santa",
+  "week": "2026-12-21"
+ }
+}

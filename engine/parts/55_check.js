@@ -48,6 +48,10 @@ const onScreen = (p, margin = 0.95) => { CK.v.copy(p).project(camera); return CK
 const clearView = (p, S, slack = 0.05) => { const d = camera.position.distanceTo(p); CK.rc.set(camera.position, CK.d.copy(p).sub(camera.position).normalize()); CK.rc.far = d - slack;
   const h = CK.rc.intersectObjects(S, false); return h.length ? h[0].object : null; };
 /** head sample points of an actor card in world space: grid over the top 38% of the drawn silhouette */
+const bodyPts = (c) => { if (c.ckBKey !== c.key) { CK.g.clearRect(0, 0, 15, 25); CK.g.drawImage(c.c, 0, 0, 15, 25); const a = CK.g.getImageData(0, 0, 15, 25).data, pts = []; let top = 25, bot = 0;
+    for (let y = 0; y < 25; y++) for (let x = 0; x < 15; x++) if (a[(y * 15 + x) * 4 + 3] > 128) { top = Math.min(top, y); bot = Math.max(bot, y); }
+    const lim = top + (bot - top) * 0.8; for (let y = top; y <= lim; y++) for (let x = 0; x < 15; x++) if (a[(y * 15 + x) * 4 + 3] > 128) pts.push([x, y]); c.ckBKey = c.key; c.ckBPts = pts; }
+  return c.ckBPts.map(([x, y]) => ({ x, y, p: new THREE.Vector3(((x + 0.5) / 15 - 0.5) * CM * 0.6, CM * (1 - (y + 0.5) / 25) - CM * 0.025, 0).applyMatrix4(c.mesh.matrixWorld) })); };
 const headPts = (c) => { if (c.ckKey !== c.key) { CK.g.clearRect(0, 0, 15, 25); CK.g.drawImage(c.c, 0, 0, 15, 25); const a = CK.g.getImageData(0, 0, 15, 25).data, pts = [];
     let top = 25, bot = 0; for (let y = 0; y < 25; y++) for (let x = 0; x < 15; x++) if (a[(y * 15 + x) * 4 + 3] > 128) { top = Math.min(top, y); bot = Math.max(bot, y); }
     const lim = top + (bot - top) * 0.38; for (let y = top; y <= lim; y++) for (let x = 0; x < 15; x++) if (a[(y * 15 + x) * 4 + 3] > 128) pts.push([x, y]);
@@ -75,8 +79,8 @@ window.checkFrame = (F) => {
       const who = a.key.split('{')[0], pts = headPts(c); if (pts.length < 4) return;
       const mid = pts[Math.floor(pts.length / 2)].p; if (!onScreen(mid, 0.92)) return;
       const hpx = (CM * (a.s || 1) * 0.3) / (camera.position.distanceTo(mid) * Math.tan(rx(camera.fov) / 2)) * H; if (hpx < 40) return;
-      const grid = new Map(pts.map((q) => [q.x + ',' + q.y, q.p])); let cutBy = null, cutN = 0;
-      for (const q of pts) for (const [dx, dy] of [[1, 0], [0, 1]]) { const r = grid.get((q.x + dx) + ',' + (q.y + dy)); if (!r) continue;
+      const bpts = bodyPts(c), grid = new Map(bpts.map((q) => [q.x + ',' + q.y, q.p])); let cutBy = null, cutN = 0;   // a rope or pole through the chest counts too
+      for (const q of bpts) for (const [dx, dy] of [[1, 0], [0, 1]]) { const r = grid.get((q.x + dx) + ',' + (q.y + dy)); if (!r) continue;
         const L = q.p.distanceTo(r); CK.rc.set(q.p, CK.d.copy(r).sub(q.p).normalize()); CK.rc.far = L; const h = CK.rc.intersectObjects(S, false);
         if (h.length) { cutN++; cutBy = h[0].object; } }
       if (cutN >= 2) out.push({ type: 'cut', a: who, b: objName(cutBy), at: mid.toArray().map((x) => +x.toFixed(2)) });
@@ -84,6 +88,19 @@ window.checkFrame = (F) => {
       for (let k = 0; k < pts.length; k += step) { const o = clearView(pts[k].p, S, 0.08); if (o) { hid++; by = o; } }
       if (hid / n > 0.35) out.push({ type: 'hidden', a: who, b: objName(by), at: mid.toArray().map((x) => +x.toFixed(2)), share: +(hid / n).toFixed(2) });
     });
+    // 2b. on screen: faces on top of each other, a head cut by the frame edge, a shot with a cast but nobody visible
+    const heads = []; let anyIn = false; list.forEach((a, i) => { const c = cards[i]; if (!c || !c.mesh.visible || (a.alpha ?? 1) < 0.5) return;
+      if (a.check === false) { const hp0 = headPts(c); if (hp0.length) { CK.v.copy(hp0[0].p).project(camera); if (CK.v.z < 1 && Math.abs(CK.v.x) < 0.9 && Math.abs(CK.v.y) < 0.95) anyIn = true; } return; }   // behind bars on purpose: still counts as someone in shot
+      const hp = headPts(c); if (hp.length < 4) return;
+      let x0 = 9, x1 = -9; for (const q of hp) { CK.v.copy(q.p).project(camera); x0 = Math.min(x0, CK.v.x); x1 = Math.max(x1, CK.v.x); }   // the head's real extent on screen
+      const mid = hp.reduce((acc, q) => acc.add(q.p), new THREE.Vector3()).multiplyScalar(1 / hp.length), d = camera.position.distanceTo(mid); CK.v.copy(mid).project(camera); if (CK.v.z > 1) return;
+      const r = (CM * (a.s || 1) * 0.14) / (d * Math.tan(rx(camera.fov) / 2)); heads.push({ who: a.key.split('{')[0], x: CK.v.x * camera.aspect, y: CK.v.y, r, d, at: mid, x0, x1 }); });
+    for (let i = 0; i < heads.length; i++) for (let j = i + 1; j < heads.length; j++) { const A = heads[i], Bh = heads[j], dd = Math.hypot(A.x - Bh.x, A.y - Bh.y);
+      if (dd < (A.r + Bh.r) * 0.55 && Math.abs(A.y) < 1 && Math.abs(Bh.y) < 1 && Math.abs(A.x) < camera.aspect && Math.abs(Bh.x) < camera.aspect) { const back = A.d > Bh.d ? A : Bh, front = back === A ? Bh : A;
+        out.push({ type: 'overlap', a: back.who, b: front.who, at: back.at.toArray().map((x) => +x.toFixed(2)) }); } }
+    for (const h of heads) { const w = h.x1 - h.x0, vis = (Math.min(1, h.x1) - Math.max(-1, h.x0)) / (w || 1);   // a head that is partly out: 15-70 % of it cut by the frame (a hat brim touching the edge is fine)
+      if (w > 0 && vis > 0.3 && vis < 0.85 && Math.abs(h.y) < 0.9) out.push({ type: 'edge', a: h.who, b: 'frame', at: h.at.toArray().map((x) => +x.toFixed(2)) }); }
+    if (list.length && !anyIn && !heads.some((h) => Math.abs(h.x) < camera.aspect * 0.9 && Math.abs(h.y) < 0.95) && !(ST.EMPTY_OK || []).includes(shotAt(f).id)) out.push({ type: 'empty', a: shotAt(f).id, b: 'nobody', at: C.pos.map((x) => +x.toFixed(2)) });
     // 3. the subject: the camera's look point must be in sight (a wall or prop between camera and subject is wrong)
     const look = new THREE.Vector3(...C.look), d = camera.position.distanceTo(look); let blk = clearView(look, S, d * 0.3);
     if (blk && bbOf(blk).expandByScalar(0.05).containsPoint(look)) blk = null;   // looking at that very object

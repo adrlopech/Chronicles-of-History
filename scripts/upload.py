@@ -6,7 +6,8 @@
     python scripts/upload.py <video.mp4> <meta.json> --privacy unlisted
 
 meta.json: {"title": "...", "description": "...", "tags": ["history", "..."]}
-A cover next to the video (<video>.png or .jpg) is set as the thumbnail if present.
+A cover next to the video (<video>.png or .jpg) is set as the thumbnail if present. For a Short this only sets the horizontal image:
+the vertical one shown in Studio and on the Shorts shelf must be uploaded in YouTube Studio (guide/publishing.md).
 Two checks always run before the upload (services/youtube.py): the video lasts at least FLOOR_SECONDS (61 s)
 and the token belongs to the Chronicles channel.
 """

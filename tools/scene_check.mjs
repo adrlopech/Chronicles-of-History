@@ -19,9 +19,10 @@ for (let k = 0; k < frames.length; k += 40) {
   for (const [F, list] of res) for (const it of list) { const key = `${it.type}|${it.a}|${it.b}`, r = open.get(key);
     if (r && F - r.to <= every * 3) { r.to = F; r.n++; } else { const nr = { ...it, from: F, to: F, n: 1 }; open.set(key, nr); runs.push(nr); } }
 }
-const items = runs.filter((r) => r.n >= 3 || r.type === 'cut' || r.type === 'clash').sort((x, y) => x.from - y.from);
+const minRun = { edge: 15, empty: 12, overlap: 6 };   // in checked frames: an edge must last ~1 s, an empty shot ~0.8 s, an overlap ~0.4 s to count
+const items = runs.filter((r) => r.n >= (minRun[r.type] ?? 3) || ((r.type === 'cut' || r.type === 'clash') && !minRun[r.type])).sort((x, y) => x.from - y.from);
 fs.mkdirSync('work', { recursive: true }); fs.writeFileSync(path.join('work', 'scene_check.json'), JSON.stringify({ tempo, every, items }, null, 1));
-const label = { clash: 'PASSES THROUGH', cut: 'CUT THROUGH HEAD BY', hidden: 'HEAD HIDDEN BY', subject: 'SUBJECT BLOCKED BY' };
+const label = { clash: 'PASSES THROUGH', cut: 'CUT THROUGH BY', hidden: 'HEAD HIDDEN BY', subject: 'SUBJECT BLOCKED BY', overlap: 'FACE BEHIND', edge: 'HEAD CUT BY THE', empty: 'SHOT SHOWS' };
 for (const r of items) console.log(`  ${String(r.from).padStart(5)}-${String(r.to).padEnd(5)} ${r.type.padEnd(7)} ${r.a} ${label[r.type]} ${r.b}${r.share ? ` (${Math.round(r.share * 100)}%)` : ''}  at ${r.at.join(',')}`);
 console.log(items.length ? `SCENE CHECK: ${items.length} problem(s) in ${frames.length} frames checked` : `SCENE CHECK: PASS (${frames.length} frames checked)`);
 await br.close(); srv.close(); process.exit(items.length ? 1 : 0);

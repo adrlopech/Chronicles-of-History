@@ -1,0 +1,137 @@
+{
+ "name": "rudolph",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.06
+ },
+ "caption_fix": "",
+ "music": [
+  {
+   "track": "music_tinsel_and_mistletoe/tinsel_and_mistletoe.mp3",
+   "from": 0
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "restaurant_crowd_talking_ambience",
+   "from": 339,
+   "to": 455,
+   "db": -32
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 700,
+   "to": 804,
+   "db": -32
+  },
+  {
+   "sfx": "footsteps_on_the_snow",
+   "from": 911,
+   "to": 1078,
+   "db": -30
+  },
+  {
+   "sfx": "people_in_fair_ambience_and_laughter",
+   "from": 1814,
+   "to": 2074,
+   "db": -32
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 2074,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "service_bell",
+   -6
+  ],
+  [
+   162,
+   "christmas_magic_bell_hit",
+   -4
+  ],
+  [
+   339,
+   "cartoon_door_melodic_bell",
+   -6
+  ],
+  [
+   455,
+   "coins_handling",
+   -4
+  ],
+  [
+   700,
+   "clinking_coins",
+   -8
+  ],
+  [
+   804,
+   "laughing_teenagers",
+   -10
+  ],
+  [
+   911,
+   "kids_cartoon_close_bells",
+   -6
+  ],
+  [
+   1141,
+   "writing_with_a_pen_on_paper",
+   -6
+  ],
+  [
+   1208,
+   "big_paper_page_turn",
+   -4
+  ],
+  [
+   1463,
+   "christmas_reveal_tones",
+   -4
+  ],
+  [
+   1698,
+   "happy_bell_alert",
+   -6
+  ],
+  [
+   1814,
+   "huge_crowd_cheering_victory",
+   -12
+  ],
+  [
+   2074,
+   "christmas_magic_bell_hit",
+   -4
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "top": "RUDOLPH WAS",
+  "big": "INVENTED TO SAVE",
+  "sub": "A STORE MONEY",
+  "badge": "1939",
+  "chars": [
+   {
+    "type": "reindeer",
+    "opts": {
+     "nose": true,
+     "expr": "grin"
+    },
+    "s": 1.6
+   }
+  ],
+  "bg": 1200,
+  "video": "rudolph",
+  "week": "2026-12-21"
+ }
+}

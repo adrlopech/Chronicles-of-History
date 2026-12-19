@@ -1,0 +1,232 @@
+{
+ "name": "dreadnought_hoax",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.15
+ },
+ "caption_fix": "devere=de Vere,Devere=de Vere,once=wants,ensinks=and sinks",
+ "music": [
+  {
+   "track": "music_fun_jazz/fun_jazz.mp3",
+   "from": 0,
+   "to": 1612
+  },
+  {
+   "track": "music_epical_drums_05/epical_drums_05.mp3",
+   "from": 1612,
+   "to": 1854
+  },
+  {
+   "track": "music_fun_jazz/fun_jazz.mp3",
+   "from": 1854,
+   "offset_s": 54
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "sea_waves_with_birds_loop",
+   "from": 0,
+   "to": 284,
+   "db": -30
+  },
+  {
+   "sfx": "street_ambience_with_walking_people",
+   "from": 284,
+   "to": 504,
+   "db": -30
+  },
+  {
+   "sfx": "sea_waves_with_birds_loop",
+   "from": 930,
+   "to": 1537,
+   "db": -30
+  },
+  {
+   "sfx": "sea_waves_ambience",
+   "from": 1733,
+   "db": -28
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "warfare_horn",
+   -8
+  ],
+  [
+   156,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   189,
+   "female_surprised_gasp",
+   -6
+  ],
+  [
+   284,
+   "crowd_laugh",
+   -10
+  ],
+  [
+   375,
+   "pop_whoosh",
+   -4
+  ],
+  [
+   504,
+   "typewriter_classic_return",
+   -4
+  ],
+  [
+   595,
+   "typewriter_return_bell",
+   -4
+  ],
+  [
+   670,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   682,
+   "magic_sparkle_touch",
+   -6
+  ],
+  [
+   706,
+   "paper_crinkle",
+   -4
+  ],
+  [
+   731,
+   "fairy_sparkle_whoosh",
+   -6
+  ],
+  [
+   766,
+   "service_bell",
+   -4
+  ],
+  [
+   930,
+   "warfare_horn",
+   -6
+  ],
+  [
+   1009,
+   "toy_drums_and_bell_ding",
+   -6
+  ],
+  [
+   1070,
+   "party_trumpet_horn_isolated",
+   -6
+  ],
+  [
+   1139,
+   "footsteps_on_heels_on_the_pavement",
+   -8
+  ],
+  [
+   1236,
+   "cinematic_mystery_heartbeat_transition",
+   -6
+  ],
+  [
+   1396,
+   "crowd_laugh",
+   -10
+  ],
+  [
+   1447,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1491,
+   "magic_sparkle_touch",
+   -4
+  ],
+  [
+   1537,
+   "camera_shutter_hard_click",
+   -2
+  ],
+  [
+   1560,
+   "reporters_crowd_and_camera_flashes",
+   -10
+  ],
+  [
+   1612,
+   "knocking_on_a_thick_wooden_door",
+   -4
+  ],
+  [
+   1660,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1733,
+   "cinematic_whoosh_deep_impact",
+   -4
+  ],
+  [
+   1805,
+   "dramatic_metal_explosion_impact",
+   -4
+  ],
+  [
+   1812,
+   "sea_water_splash",
+   -2
+  ],
+  [
+   1854,
+   "typewriter_return_bell",
+   -4
+  ],
+  [
+   1950,
+   "big_crowd_laughing",
+   -10
+  ]
+ ],
+ "cover": {
+  "bg": 300,
+  "top": "FAKE PRINCES",
+  "big": "FOOLED THE NAVY",
+  "sub": "AND ONE WAS VIRGINIA WOOLF",
+  "badge": "1910",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "kaftan",
+     "top": "#f2c14e",
+     "hat": "turban",
+     "hatCol": "#f3ead6",
+     "moustache": "#1c1a20",
+     "goatee": "#1c1a20",
+     "hair": "#1c1a20"
+    },
+    "opts": {
+     "expr": "smirk",
+     "R": "up",
+     "L": "hip"
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "dreadnought_hoax",
+  "week": "2026-12-28"
+ },
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ }
+}

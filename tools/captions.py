@@ -21,6 +21,13 @@ while i < len(W) - 1:
     two = (W[i]["w"] + " " + W[i + 1]["w"]).lower().strip(".,!?")
     if two in fixes: W[i] = {"w": fixes[two], "s": W[i]["s"], "e": W[i + 1]["e"]}; del W[i + 1]
     i += 1
+# keep numbers and compound words whole: "23" + ",000." -> "23,000."; "second-" + "hand" -> "second-hand"
+i = 0
+while i < len(W) - 1:
+    a, b = W[i]["w"], W[i + 1]["w"].strip()
+    if (b[:1] in ",." and b[1:2].isdigit() and a.rstrip(".,")[-1:].isdigit()) or b.startswith("-") or a.endswith("-") or b.startswith("'") or b.startswith("%"):
+        W[i] = {"w": a.rstrip() + b, "s": W[i]["s"], "e": W[i + 1]["e"]}; del W[i + 1]
+    else: i += 1
 for w in W:
     core = w["w"].strip(".,!?\"'").lower()
     if core in fixes: w["w"] = w["w"].lower().replace(core, fixes[core])

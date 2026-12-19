@@ -1,0 +1,132 @@
+{
+ "name": "christmas_card",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.0
+ },
+ "caption_fix": "calcott=Callcott,Calcott=Callcott",
+ "music": [
+  {
+   "track": "music_little_bells/little_bells.mp3",
+   "from": 0
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "restaurant_crowd_talking_ambience",
+   "from": 301,
+   "to": 447,
+   "db": -32
+  },
+  {
+   "sfx": "people_in_fair_ambience_and_laughter",
+   "from": 1387,
+   "to": 1620,
+   "db": -32
+  },
+  {
+   "sfx": "small_crowd_clapping",
+   "from": 1840,
+   "to": 1903,
+   "db": -30
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "paper_quick_movement",
+   -4
+  ],
+  [
+   157,
+   "magic_sparkle_whoosh",
+   -6
+  ],
+  [
+   301,
+   "happy_bell_alert",
+   -8
+  ],
+  [
+   447,
+   "papers_blowing_in_the_windstorm",
+   -8
+  ],
+  [
+   652,
+   "writing_scribble_on_paper",
+   -4
+  ],
+  [
+   901,
+   "christmas_reveal_tones",
+   -4
+  ],
+  [
+   1251,
+   "mechanical_typewriter_hit",
+   -6
+  ],
+  [
+   1387,
+   "female_shocked_gasp",
+   -8
+  ],
+  [
+   1449,
+   "pouring_soda_in_a_glass",
+   -6
+  ],
+  [
+   1620,
+   "christmas_magic_bell_hit",
+   -6
+  ],
+  [
+   1840,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   1903,
+   "coin_win_notification",
+   -6
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "top": "THE FIRST",
+  "big": "CHRISTMAS CARD",
+  "sub": "WAS A SHORTCUT",
+  "badge": "1843",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "suit",
+     "top": "#2b2f3d",
+     "tie": "#c8242c",
+     "hair": "#3a2418",
+     "moustache": "#3a2418",
+     "goatee": "#3a2418",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "beam",
+     "R": "holdUp",
+     "propR": "envelope",
+     "L": "up"
+    },
+    "s": 1.5
+   }
+  ],
+  "bg": 1200,
+  "video": "christmas_card",
+  "week": "2026-12-21"
+ }
+}

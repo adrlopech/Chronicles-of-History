@@ -1,0 +1,152 @@
+{
+ "name": "christmas_carol",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.0
+ },
+ "caption_fix": "prophets=profits,sous=sues,Sous=sues",
+ "music": [
+  {
+   "track": "music_winter_wind/winter_wind.mp3",
+   "from": 0
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 0,
+   "to": 131,
+   "db": -32
+  },
+  {
+   "sfx": "campfire_crackles",
+   "from": 906,
+   "to": 1074,
+   "db": -30
+  },
+  {
+   "sfx": "people_in_fair_ambience_and_laughter",
+   "from": 1290,
+   "to": 1386,
+   "db": -32
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 2143,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "coins_handling",
+   -6
+  ],
+  [
+   131,
+   "writing_scribble_on_paper",
+   -4
+  ],
+  [
+   276,
+   "christmas_reveal_tones",
+   -6
+  ],
+  [
+   402,
+   "old_male_gasping_breath",
+   -10
+  ],
+  [
+   565,
+   "metal_hammer_hit",
+   -10
+  ],
+  [
+   707,
+   "paper_slide",
+   -4
+  ],
+  [
+   906,
+   "ghostly_whoosh_passing",
+   -6
+  ],
+  [
+   1074,
+   "big_paper_page_turn",
+   -4
+  ],
+  [
+   1290,
+   "christmas_magic_bell_hit",
+   -4
+  ],
+  [
+   1386,
+   "coin_win_notification",
+   -6
+  ],
+  [
+   1469,
+   "fail_drum_and_xylophone",
+   -6
+  ],
+  [
+   1620,
+   "paper_crinkle",
+   -4
+  ],
+  [
+   1841,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   1923,
+   "clinking_coins",
+   -6
+  ],
+  [
+   2143,
+   "church_bell_calling",
+   -12
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "top": "DICKENS WAS BROKE",
+  "big": "WHEN HE WROTE",
+  "sub": "A CHRISTMAS CAROL",
+  "badge": "1843",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "suit",
+     "top": "#3a2e4a",
+     "tie": "#c8242c",
+     "hair": "#5a3a24",
+     "moustache": "#5a3a24",
+     "goatee": "#5a3a24",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "book",
+     "L": "hip"
+    },
+    "s": 1.5
+   }
+  ],
+  "bg": 1200,
+  "video": "christmas_carol",
+  "week": "2026-12-21"
+ }
+}

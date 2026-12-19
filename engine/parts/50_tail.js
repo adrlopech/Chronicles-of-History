@@ -39,7 +39,7 @@ const stage = (F, C) => { camera.position.set(...C.pos); camera.up.set(0, 1, 0);
 
 // ---------- motion blur: sub-frames across the shutter, world and actors move too (a tracked subject stays sharp) ----------
 // story may export MOTION_BLUR = false | {px, max, shutter}. Readable text (sign(), text(mesh)) never smears more than 4 px.
-const MBO = ST.MOTION_BLUR === false ? null : { px: 10, max: 12, shutter: 0.5, ...(ST.MOTION_BLUR || {}) };
+const MBO = ST.MOTION_BLUR === false ? null : { px: 10, max: 16, shutter: 0.5, step: 5, cap: 70, ...(ST.MOTION_BLUR || {}) };
 const len3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const step = (F) => { const A = camO(F), B = camO(F + 1); return len3(A.pos, B.pos) + len3(A.look, B.look) / 2; };
 const isCut = (F) => { const s = step(F); return s > 1.2 && s > 4 * Math.max(step(F - 1), step(F + 1)); };   // hard cut between F and F+1: one isolated jump
@@ -65,7 +65,9 @@ const subframes = (F) => { if (!MBO) return [F]; let sh = MBO.shutter; const h =
   const a = textPts(F - h), b = textPts(F + h); let tmax = 0;                    // how far readable text itself travels on screen
   a.forEach((p, i) => { if (p && b[i]) tmax = Math.max(tmax, Math.hypot(p[0] - b[i][0], p[1] - b[i][1])); });
   if (tmax > 4) sh *= 4 / tmax;
-  const n = Math.min(MBO.max, Math.ceil(px * sh / MBO.shutter / MBO.px) + 1); if (n < 2) return [F];
+  let len = px * sh / MBO.shutter; const cap = MBO.cap ?? 70;                       // a whip never smears more than 70 px: beyond that it reads as ghost copies
+  if (len > cap) { sh *= cap / len; len = cap; }
+  const n = Math.min(MBO.max, Math.ceil(len / MBO.step) + 1); if (n < 2) return [F];   // samples at most `step` px apart: one smooth smear, no stepped heads
   return Array.from({ length: n }, (_, k) => F + ((k + 0.5) / n - 0.5) * sh); };
 const rtSub = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }), rtAcc = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const accU = { src: { value: rtSub.texture }, w: { value: 1 } };

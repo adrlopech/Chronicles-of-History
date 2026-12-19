@@ -1,0 +1,156 @@
+{
+ "name": "gemini_jingle",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.0
+ },
+ "caption_fix": "re enter=reenter",
+ "music": [
+  {
+   "track": "music_staring_at_the_night_sky/staring_at_the_night_sky.mp3",
+   "from": 0,
+   "to": 1689
+  },
+  {
+   "track": "music_kids/kids.mp3",
+   "from": 1689
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "sci_fi_spaceship_in_cosmos",
+   "from": 207,
+   "to": 306,
+   "db": -30
+  },
+  {
+   "sfx": "sci_fi_spaceship_in_cosmos",
+   "from": 792,
+   "to": 1063,
+   "db": -30
+  },
+  {
+   "sfx": "sci_fi_spaceship_in_cosmos",
+   "from": 1191,
+   "to": 1384,
+   "db": -30
+  },
+  {
+   "sfx": "sci_fi_spaceship_in_cosmos",
+   "from": 1488,
+   "to": 1595,
+   "db": -30
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "static_electric_glitch",
+   -8
+  ],
+  [
+   207,
+   "low_drone_engine_hum",
+   -8
+  ],
+  [
+   403,
+   "fire_explosion",
+   -8
+  ],
+  [
+   540,
+   "futuristic_electronic_engine_fail",
+   -6
+  ],
+  [
+   665,
+   "metal_hammer_hit",
+   -8
+  ],
+  [
+   730,
+   "fast_rocket_whoosh",
+   -2
+  ],
+  [
+   760,
+   "spaceship_engine_whoosh_working",
+   -4
+  ],
+  [
+   999,
+   "electric_pop",
+   -8
+  ],
+  [
+   1063,
+   "static_electric_glitch",
+   -10
+  ],
+  [
+   1191,
+   "sci_fi_laser_in_space_sound",
+   -10
+  ],
+  [
+   1384,
+   "male_gasp",
+   -8
+  ],
+  [
+   1595,
+   "system_beep_buzzer_fail",
+   -10
+  ],
+  [
+   1689,
+   "kids_cartoon_close_bells",
+   -2
+  ],
+  [
+   1797,
+   "big_crowd_laughing",
+   -10
+  ],
+  [
+   1990,
+   "christmas_reveal_tones",
+   -6
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "top": "ASTRONAUTS REPORTED",
+  "big": "AN OBJECT FROM",
+  "sub": "THE NORTH POLE",
+  "badge": "1965",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "suit",
+     "top": "#f7f4ee",
+     "tie": "#2f4a7a",
+     "hair": "#8a5a32",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "shock",
+     "R": "holdUp",
+     "propR": "phone",
+     "L": "up"
+    },
+    "s": 1.5
+   }
+  ],
+  "bg": 1200,
+  "video": "gemini_jingle",
+  "week": "2026-12-21"
+ }
+}

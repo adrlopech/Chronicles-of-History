@@ -1,0 +1,246 @@
+{
+ "name": "cardiff_giant",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.15
+ },
+ "caption_fix": "tobaccanist=tobacconist,hall=Hull,Hall=Hull,pt=P. T.,PT=P. T.,hanham=Hannum,Hanham=Hannum,most-decided=most decided",
+ "music": [
+  {
+   "track": "music_at_the_barn/at_the_barn.mp3",
+   "from": 0,
+   "to": 1214
+  },
+  {
+   "track": "music_epical_drums_03/epical_drums_03.mp3",
+   "from": 1214,
+   "to": 1405
+  },
+  {
+   "track": "music_happy_and_all_that/happy_and_all_that.mp3",
+   "from": 1405,
+   "to": 1801
+  },
+  {
+   "track": "music_epical_drums_03/epical_drums_03.mp3",
+   "from": 1801,
+   "to": 1906,
+   "offset_s": 12
+  },
+  {
+   "track": "music_at_the_barn/at_the_barn.mp3",
+   "from": 1906,
+   "offset_s": 45
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "farm_animals_in_the_morning",
+   "from": 0,
+   "to": 250,
+   "db": -32
+  },
+  {
+   "sfx": "people_in_fair_ambience_and_laughter",
+   "from": 250,
+   "to": 330,
+   "db": -30
+  },
+  {
+   "sfx": "farm_animals_in_the_morning",
+   "from": 983,
+   "to": 1214,
+   "db": -32
+  },
+  {
+   "sfx": "people_in_fair_ambience_and_laughter",
+   "from": 1214,
+   "to": 1801,
+   "db": -30
+  },
+  {
+   "sfx": "people_in_fair_ambience_and_laughter",
+   "from": 1906,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "walking_on_stones_loop",
+   -8
+  ],
+  [
+   110,
+   "heavy_fall_into_mud",
+   -4
+  ],
+  [
+   151,
+   "cartoon_gasp",
+   -4
+  ],
+  [
+   250,
+   "cheering_crowd_loud_whistle",
+   -8
+  ],
+  [
+   330,
+   "church_bell_calling",
+   -8
+  ],
+  [
+   459,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   504,
+   "explosion_with_rocks_debris",
+   -12
+  ],
+  [
+   600,
+   "pop_whoosh",
+   -6
+  ],
+  [
+   689,
+   "metal_hammer_hit",
+   -4
+  ],
+  [
+   720,
+   "metal_hammer_hit",
+   -6
+  ],
+  [
+   845,
+   "body_impact_falling_into_the_sand",
+   -8
+  ],
+  [
+   870,
+   "bubble",
+   -6
+  ],
+  [
+   896,
+   "knife_fast_hit",
+   -6
+  ],
+  [
+   943,
+   "electric_pop",
+   -6
+  ],
+  [
+   983,
+   "heavy_fall_into_mud",
+   -4
+  ],
+  [
+   1030,
+   "old_clock_pendulum_ticking",
+   -8
+  ],
+  [
+   1166,
+   "drum_deep_impact",
+   -4
+  ],
+  [
+   1214,
+   "cinematic_mystery_heartbeat_transition",
+   -6
+  ],
+  [
+   1274,
+   "male_gasp",
+   -6
+  ],
+  [
+   1366,
+   "crowd_laugh",
+   -8
+  ],
+  [
+   1405,
+   "coins_handling",
+   -4
+  ],
+  [
+   1488,
+   "coin_win_notification",
+   -6
+  ],
+  [
+   1577,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1586,
+   "magic_sparkle_poof_hit",
+   -4
+  ],
+  [
+   1627,
+   "drum_roll",
+   -8
+  ],
+  [
+   1799,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1801,
+   "knocking_on_a_thick_wooden_door",
+   -2
+  ],
+  [
+   1906,
+   "magic_transition_sweep_presentation",
+   -6
+  ]
+ ],
+ "cover": {
+  "bg": 1300,
+  "top": "A 10-FOOT",
+  "big": "STONE GIANT",
+  "sub": "WAS BURIED ON A FARM ON PURPOSE",
+  "badge": "1869",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "suit",
+     "top": "#5a4a3a",
+     "tie": "#2a2a30",
+     "hat": "bowler",
+     "hatCol": "#2a2a30",
+     "moustache": "#3a2418",
+     "goatee": "#3a2418",
+     "hair": "#3a2418",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "sly",
+     "R": "point",
+     "L": "hip"
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "cardiff_giant",
+  "week": "2026-12-28"
+ },
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ }
+}

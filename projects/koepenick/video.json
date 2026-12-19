@@ -1,0 +1,246 @@
+{
+ "name": "koepenick",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.15
+ },
+ "caption_fix": "guard's=Guards,copanic=Köpenick,finics=pfennigs",
+ "music": [
+  {
+   "track": "music_comical/comical.mp3",
+   "from": 0,
+   "to": 1677
+  },
+  {
+   "track": "music_danger/danger.mp3",
+   "from": 1677,
+   "to": 1829
+  },
+  {
+   "track": "music_comical/comical.mp3",
+   "from": 1829,
+   "offset_s": 58
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "street_ambience_with_walking_people",
+   "from": 0,
+   "to": 195,
+   "db": -30
+  },
+  {
+   "sfx": "street_ambience_with_walking_people",
+   "from": 368,
+   "to": 860,
+   "db": -30
+  },
+  {
+   "sfx": "train_waiting_at_station",
+   "from": 1017,
+   "to": 1134,
+   "db": -30
+  },
+  {
+   "sfx": "wall_clock_tick_tock",
+   "from": 1532,
+   "to": 1632,
+   "db": -28
+  },
+  {
+   "sfx": "restaurant_crowd_talking_ambience",
+   "from": 1902,
+   "db": -32
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "pop_whoosh",
+   0
+  ],
+  [
+   60,
+   "coins_handling",
+   -2
+  ],
+  [
+   107,
+   "big_army_crowd_marching",
+   -6
+  ],
+  [
+   195,
+   "prison_metal_door_close",
+   -2
+  ],
+  [
+   230,
+   "door_key_in_door_lock",
+   -4
+  ],
+  [
+   368,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   391,
+   "drum_joke_accent",
+   -6
+  ],
+  [
+   415,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   484,
+   "service_bell",
+   -4
+  ],
+  [
+   568,
+   "magic_sparkle_touch",
+   -4
+  ],
+  [
+   620,
+   "fairy_sparkle_whoosh",
+   -6
+  ],
+  [
+   786,
+   "warfare_horn",
+   -8
+  ],
+  [
+   832,
+   "sword_strikes_armor",
+   -6
+  ],
+  [
+   860,
+   "big_army_crowd_marching",
+   -8
+  ],
+  [
+   943,
+   "cinematic_mystery_heartbeat_transition",
+   -6
+  ],
+  [
+   1017,
+   "old_train_departure",
+   -6
+  ],
+  [
+   1134,
+   "knocking_on_a_thick_wooden_door",
+   -4
+  ],
+  [
+   1198,
+   "cartoon_gasp",
+   -4
+  ],
+  [
+   1246,
+   "heavy_sliding_door",
+   -6
+  ],
+  [
+   1309,
+   "money_bag_drop",
+   -2
+  ],
+  [
+   1372,
+   "coin_win_notification",
+   -6
+  ],
+  [
+   1403,
+   "writing_with_a_pen_on_paper",
+   -4
+  ],
+  [
+   1459,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1532,
+   "clock_ticker_single",
+   -4
+  ],
+  [
+   1632,
+   "train_door_close",
+   -4
+  ],
+  [
+   1677,
+   "cinematic_mystery_trailer_drum_hit",
+   -4
+  ],
+  [
+   1789,
+   "prison_metal_door_close",
+   -2
+  ],
+  [
+   1829,
+   "successful_horns_fanfare",
+   -8
+  ],
+  [
+   1880,
+   "crowd_laugh",
+   -8
+  ],
+  [
+   1902,
+   "magic_transition_sweep_presentation",
+   -4
+  ],
+  [
+   1997,
+   "camera_shutter_click",
+   -2
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "bg": 1200,
+  "top": "A SHOEMAKER",
+  "big": "ARRESTED A MAYOR",
+  "sub": "IN A SECOND-HAND UNIFORM",
+  "badge": "1906",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "uniform",
+     "hat": "gendarme",
+     "moustache": "#c8c0b4",
+     "hair": "#c8c0b4",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "smugsmile",
+     "R": "point",
+     "L": "hip"
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "koepenick",
+  "week": "2026-12-28"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "name": "bank_portugal",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.15
+ },
+ "caption_fix": "our tour=Artur,race=Reis,Race=Reis,waterloo=Waterlow,Waterloo=Waterlow,trace=traced",
+ "music": [
+  {
+   "track": "music_jazz_1/jazz_1.mp3",
+   "from": 0,
+   "to": 1632
+  },
+  {
+   "track": "music_epical_drums_04/epical_drums_04.mp3",
+   "from": 1632,
+   "to": 1946
+  },
+  {
+   "track": "music_jazz_1/jazz_1.mp3",
+   "from": 1946,
+   "offset_s": 55
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "industrial_machine_hum",
+   "from": 0,
+   "to": 256,
+   "db": -30
+  },
+  {
+   "sfx": "train_waiting_at_station",
+   "from": 697,
+   "to": 859,
+   "db": -30
+  },
+  {
+   "sfx": "industrial_machine_hum",
+   "from": 859,
+   "to": 1201,
+   "db": -30
+  },
+  {
+   "sfx": "street_ambience_with_walking_people",
+   "from": 1473,
+   "to": 1774,
+   "db": -30
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "mechanical_typewriter_hit",
+   -4
+  ],
+  [
+   129,
+   "industrial_metal_sliding_door",
+   -8
+  ],
+  [
+   202,
+   "service_bell",
+   -4
+  ],
+  [
+   256,
+   "paper_slide",
+   -4
+  ],
+  [
+   370,
+   "writing_with_a_pen_on_paper",
+   -4
+  ],
+  [
+   501,
+   "typewriter_single_mechanical_hit",
+   0
+  ],
+  [
+   558,
+   "typewriter_single_mechanical_hit",
+   0
+  ],
+  [
+   586,
+   "writing_scribble_on_paper",
+   -4
+  ],
+  [
+   697,
+   "train_door_close",
+   -6
+  ],
+  [
+   859,
+   "factory_metal_hard_hit",
+   -6
+  ],
+  [
+   1023,
+   "papers_being_moved_or_wrinkling",
+   -4
+  ],
+  [
+   1056,
+   "metal_tool_drop",
+   -6
+  ],
+  [
+   1089,
+   "magic_sparkle_touch",
+   -6
+  ],
+  [
+   1131,
+   "cinematic_mystery_heartbeat_transition",
+   -6
+  ],
+  [
+   1201,
+   "paper_slide",
+   -4
+  ],
+  [
+   1311,
+   "male_gasp",
+   -4
+  ],
+  [
+   1358,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1473,
+   "money_bag_drop",
+   -4
+  ],
+  [
+   1542,
+   "gold_coin_prize",
+   -4
+  ],
+  [
+   1632,
+   "clock_ticker_single",
+   -4
+  ],
+  [
+   1774,
+   "papers_being_moved_or_wrinkling",
+   -4
+  ],
+  [
+   1823,
+   "deep_heartbeat_impact",
+   -2
+  ],
+  [
+   1885,
+   "prison_metal_door_close",
+   -2
+  ],
+  [
+   1946,
+   "knocking_on_a_thick_wooden_door",
+   -4
+  ],
+  [
+   2014,
+   "coin_win_notification",
+   -4
+  ],
+  [
+   2162,
+   "cinematic_mystery_trailer_drum_hit",
+   -4
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "bg": 900,
+  "top": "HE ORDERED",
+  "big": "REAL MONEY",
+  "sub": "FROM THE BANK'S OWN PRINTER",
+  "badge": "1925",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "suit",
+     "top": "#2b2f3d",
+     "tie": "#b5243a",
+     "hair": "#1c1a20",
+     "moustache": "#1c1a20",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "smugsmile",
+     "R": "holdUp",
+     "propR": "cash",
+     "L": "holdUp",
+     "propL": "deed"
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "bank_portugal",
+  "week": "2026-12-28"
+ }
+}

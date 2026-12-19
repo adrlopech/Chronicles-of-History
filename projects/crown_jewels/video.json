@@ -1,0 +1,218 @@
+{
+ "name": "crown_jewels",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.2,
+  "speed": 1.15
+ },
+ "caption_fix": "casic=cassock,II=the Second",
+ "music": [
+  {
+   "track": "music_classical_vibes_5/classical_vibes_5.mp3",
+   "from": 0,
+   "to": 1213
+  },
+  {
+   "track": "music_epical_drums_02/epical_drums_02.mp3",
+   "from": 1213,
+   "to": 1605
+  },
+  {
+   "track": "music_classical_vibes_5/classical_vibes_5.mp3",
+   "from": 1605,
+   "offset_s": 42
+  }
+ ],
+ "beds": [
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 0,
+   "to": 228,
+   "db": -32
+  },
+  {
+   "sfx": "old_clock_pendulum_ticking",
+   "from": 280,
+   "to": 868,
+   "db": -30
+  },
+  {
+   "sfx": "wind_blowing_ambience",
+   "from": 1264,
+   "to": 1605,
+   "db": -32
+  },
+  {
+   "sfx": "restaurant_crowd_talking_ambience",
+   "from": 1605,
+   "to": 1713,
+   "db": -34
+  }
+ ],
+ "cues": [
+  [
+   0,
+   "old_medieval_door_lock",
+   -4
+  ],
+  [
+   120,
+   "footsteps_on_heels_on_the_pavement",
+   -6
+  ],
+  [
+   228,
+   "metal_hammer_hit",
+   -2
+  ],
+  [
+   240,
+   "heavy_sword_smashes_metal",
+   -6
+  ],
+  [
+   394,
+   "clock_ticker_single",
+   -4
+  ],
+  [
+   469,
+   "female_shocked_gasp",
+   -4
+  ],
+  [
+   579,
+   "drum_joke_accent",
+   -6
+  ],
+  [
+   603,
+   "magic_sparkle_touch",
+   -4
+  ],
+  [
+   706,
+   "small_crowd_laugh_and_applause",
+   -10
+  ],
+  [
+   742,
+   "creaky_door_open",
+   -4
+  ],
+  [
+   839,
+   "door_key_in_door_lock",
+   -2
+  ],
+  [
+   868,
+   "metal_hammer_hit",
+   0
+  ],
+  [
+   955,
+   "factory_metal_hard_hit",
+   -2
+  ],
+  [
+   1058,
+   "hand_saw_tool_on_wood",
+   -4
+  ],
+  [
+   1126,
+   "cartoon_gasp",
+   -4
+  ],
+  [
+   1157,
+   "boing",
+   -6
+  ],
+  [
+   1213,
+   "church_bell_calling",
+   -6
+  ],
+  [
+   1264,
+   "cartoon_run",
+   -6
+  ],
+  [
+   1380,
+   "metallic_boing_hit",
+   -4
+  ],
+  [
+   1416,
+   "drum_joke_accent",
+   -4
+  ],
+  [
+   1518,
+   "cinematic_mystery_heartbeat_transition",
+   -6
+  ],
+  [
+   1605,
+   "grand_brass_fanfare",
+   -8
+  ],
+  [
+   1676,
+   "crowd_laugh",
+   -8
+  ],
+  [
+   1713,
+   "coin_win_notification",
+   -6
+  ],
+  [
+   1840,
+   "cartoon_failure_piano",
+   -6
+  ],
+  [
+   1910,
+   "coins_sound",
+   -6
+  ]
+ ],
+ "auto": {
+  "whoosh": true,
+  "sidechain": true
+ },
+ "cover": {
+  "bg": 1300,
+  "top": "HE STOLE",
+  "big": "THE CROWN JEWELS",
+  "sub": "AND THE KING GAVE HIM LAND",
+  "badge": "1671",
+  "chars": [
+   {
+    "type": "rick",
+    "cast": {
+     "outfit": "cassock",
+     "hat": "tophat",
+     "hatCol": "#1c1a20",
+     "hair": "#5a3a24",
+     "moustache": "#5a3a24",
+     "shoes": "#141218"
+    },
+    "opts": {
+     "expr": "sly",
+     "R": "holdUp",
+     "propR": "mallet",
+     "L": "hip"
+    },
+    "s": 1.5
+   }
+  ],
+  "video": "crown_jewels",
+  "week": "2026-12-28"
+ }
+}
