@@ -1722,3 +1722,16 @@ a:focus-visible, button:focus-visible {
   .rays, .cast-rays, .skyline .blades, .ribbon-track, .parade-item img, .deck-star, .next-pill .dot { animation: none !important; }
   .rv { opacity: 1; transform: none; transition: none; }
 }
+
+/* ========================= DEC 2026: 18 CHARACTERS, WEEK TABS, SETS ========================= */
+.parade.many { width: min(1360px, 98vw); gap: clamp(2px, .7vw, 10px); }
+.parade.many .parade-item img { height: clamp(96px, 11.5vw, 172px); }
+.parade.many .parade-item:nth-child(3n) img { height: clamp(104px, 12.5vw, 186px); }
+.week-tabs { margin: 0 0 22px; }
+.sets-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.set-card { cursor: default; }
+.set-card .img { --accent: var(--set-c, var(--gold)); }
+.set-card h3 { margin: 14px 0 2px; font: 19px/1.1 var(--disp); color: var(--ink); text-transform: uppercase; letter-spacing: .02em; }
+.set-card p { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--sepia-text); }
+.set-card .seen { display: inline-block; margin-top: 8px; font: 12.5px/1.2 var(--disp); color: var(--ink); background: var(--pop-yellow); border: 2px solid var(--line); border-radius: 8px; padding: 3px 7px; }
+@media (max-width: 640px) { .sets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

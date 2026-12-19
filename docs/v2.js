@@ -78,6 +78,7 @@
   };
 
   const metaFor = (v, idx) => {
+    if (v.year && v.big) return { year: v.year, theme: v.theme || PALETTE[idx % PALETTE.length], actor: v.actor || v.title, top: v.top || '', big: v.big, sub: v.sub || '', desc: v.desc || '' };   // data/schedule.json carries the cover text
     const m = STORY_META[v.slug];
     if (m) return m;
     const yr = (v.title && v.title.match(/\b(1\d{3}|20\d{2})\b/)) ? v.title.match(/\b(1\d{3}|20\d{2})\b/)[1] : 'NEW';
@@ -273,15 +274,24 @@
       }
     }
 
-    fetch('data/schedule.json')
+    fetch('data/schedule.json', { cache: 'no-cache' })
       .then((r) => r.json())
       .then((list) => {
         if (!Array.isArray(list) || !list.length) return;
-        const enriched = list.map((v, i) => ({ ...v, meta: metaFor(v, i), when: whenInfo(v.publish_at) }));
+        const all = list.map((v, i) => ({ ...v, meta: metaFor(v, i), when: whenInfo(v.publish_at) }))
+          .sort((a, b) => Date.parse(a.publish_at) - Date.parse(b.publish_at));
+        // group by publishing week (Monday, UTC); the page opens on the week of the next premiere
+        const mondayOf = (iso) => { const d = new Date(iso); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.getTime(); };
+        const weeks = [...new Set(all.map((v) => mondayOf(v.publish_at)))].sort((a, b) => a - b);
+        const nextUp = all.find((v) => v.when.soon);
+        let weekSel = nextUp ? mondayOf(nextUp.publish_at) : weeks[weeks.length - 1];
+        const weekOf = (k) => all.filter((v) => mondayOf(v.publish_at) === k);
+        const enriched = all;   // parade and cast stage show every character
 
         // 1. Hero fanned V2 cover deck (3 hero cards fanned like collectible comic covers)
         if (deckEl) {
-          const picks = [enriched[0], enriched[4] || enriched[1], enriched[5] || enriched[2]].filter(Boolean);
+          const wk = weekOf(weekSel);
+          const picks = [wk[0], wk[4] || wk[1], wk[5] || wk[2]].filter(Boolean);
           const layouts = [
             { dx: '-86px', dy: '14px', rot: '-11deg', z: 1 },
             { dx: '0px', dy: '-8px', rot: '-1.5deg', z: 3 },
@@ -299,6 +309,7 @@
 
         // 2. Hero sticker cast parade (clicking jumps to #cast and selects that character)
         if (paradeEl) {
+          paradeEl.classList.toggle('many', enriched.length > 8);
           paradeEl.innerHTML = enriched.map((v, i) => `
             <button type="button" class="parade-item" data-pick="${i}" aria-label="Inspect ${esc(v.meta.actor)} (${esc(v.meta.year)})">
               <span class="parade-tip">${esc(v.meta.actor)} · ${esc(v.meta.year)}</span>
@@ -308,8 +319,13 @@
         }
 
         // 3. This Week 6 V2 cover cards
-        if (coversEl) {
-          coversEl.innerHTML = enriched.map((v) => `
+        const weekTabs = $('#week-tabs');
+        const fmtWeek = (k) => new Date(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+        const thisMon = mondayOf(new Date().toISOString());
+        const weekName = (k) => (k === thisMon ? 'This week · ' : k === thisMon + 6048e5 ? 'Next week · ' : k === thisMon - 6048e5 ? 'Last week · ' : 'Week of ') + fmtWeek(k);
+        const renderCovers = () => {
+          if (weekTabs) weekTabs.innerHTML = weeks.map((k) => `<button type="button" class="chip${k === weekSel ? ' on' : ''}" data-k="${k}">${esc(weekName(k))}</button>`).join('');
+          if (coversEl) coversEl.innerHTML = weekOf(weekSel).map((v) => `
             <a class="cover" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener" style="--accent:${esc(v.meta.theme)}">
               <div class="img">
                 <img src="${esc(v.cover)}" alt="${esc(v.title)}" loading="lazy" width="540" height="960">
@@ -319,7 +335,9 @@
               <span class="t${v.when.soon ? ' soon' : ''}">${v.when.soon ? '⏱ ' : '▶ '}${esc(v.when.text)}</span>
             </a>
           `).join('');
-        }
+        };
+        renderCovers();
+        if (weekTabs) weekTabs.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { weekSel = Number(b.dataset.k); renderCovers(); } });
 
         // 4. Live Countdown & Hero Next-Drop Pill
         const upcoming = enriched.filter((v) => v.when.soon).sort((a, b) => a.when.date - b.when.date);
@@ -330,7 +348,7 @@
         if (cdNext) {
           cdNext.innerHTML = nextEp
             ? `Up next: <strong>${esc(nextEp.title)}</strong> · ${esc(fmtLocal(targetDate))}`
-            : (targetDate ? `Next scheduled drop: <strong>${esc(fmtLocal(targetDate))}</strong>` : 'All six episodes are out now!');
+            : (targetDate ? `Next scheduled drop: <strong>${esc(fmtLocal(targetDate))}</strong>` : 'Every episode is out now!');
         }
         const pad = (n) => (n < 10 ? `0${n}` : String(n));
         const units = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s') };
@@ -356,7 +374,7 @@
           };
           tick();
         } else if (pillText) {
-          pillText.innerHTML = '<b>6 new V2 stories</b> out this week';
+          pillText.innerHTML = `<b>${all.length} V2 stories</b> out now`;
         }
 
         // 5. Interactive V2 Cast Stage (#cast)
@@ -431,7 +449,7 @@
             });
           }
 
-          selectCast(0);
+          selectCast(Math.max(0, enriched.indexOf(nextUp)));   // open on the next premiere's character
         }
       })
       .catch(() => {});
@@ -441,7 +459,7 @@
   const gridEl = $('#grid');
   const filtersEl = $('#ep-filters');
   if (gridEl) {
-    fetch('data/videos.json')
+    fetch('data/videos.json', { cache: 'no-cache' })
       .then((r) => r.json())
       .then((list) => {
         if (!Array.isArray(list) || !list.length) return;
