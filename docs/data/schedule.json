@@ -3,341 +3,48 @@
   "id": "p2jIZhYD9JA",
   "slug": "poyais",
   "title": "The Man Who Sold a Country That Didn't Exist",
-  "desc": "He sold a country that didn't exist… and people actually sailed there. The wild con of Gregor MacGregor (1822).",
   "publish_at": "2026-12-14T16:00:00Z",
-  "cover": "assets/covers/poyais.jpg",
-  "cast": "assets/cast/poyais.webp",
-  "year": "1822",
-  "top": "HE SOLD A",
-  "big": "FAKE COUNTRY",
-  "sub": "AND 250 PEOPLE SAILED THERE",
-  "theme": "#e8443a",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
+  "cover": "assets/week/poyais.jpg",
+  "cast": "assets/cast/poyais.webp"
  },
  {
   "id": "SuNAtUYxCEM",
   "slug": "clever_hans",
   "title": "The Horse That Fooled Berlin's Experts",
-  "desc": "Berlin's experts said this horse could do math. Then one scientist found the real trick.",
   "publish_at": "2026-12-14T22:00:00Z",
-  "cover": "assets/covers/clever_hans.jpg",
-  "cast": "assets/cast/clever_hans.webp",
-  "year": "1904",
-  "top": "THE GENIUS",
-  "big": "HORSE?",
-  "sub": "BERLIN'S EXPERTS WERE FOOLED",
-  "theme": "#2f9be0",
-  "kind": "horse",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
+  "cover": "assets/week/clever_hans.jpg",
+  "cast": "assets/cast/clever_hans.webp"
  },
  {
   "id": "rcDJCKbXPjE",
   "slug": "chess_turk",
   "title": "The Chess Robot With a Man Inside",
-  "desc": "A chess robot played Napoleon and Benjamin Franklin… but it had a secret inside.",
   "publish_at": "2026-12-16T16:00:00Z",
-  "cover": "assets/covers/chess_turk.jpg",
-  "cast": "assets/cast/chess_turk.webp",
-  "year": "1770",
-  "top": "THIS ROBOT BEAT",
-  "big": "NAPOLEON",
-  "sub": "...BUT A MAN WAS INSIDE",
-  "theme": "#d4a017",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
+  "cover": "assets/week/chess_turk.jpg",
+  "cast": "assets/cast/chess_turk.webp"
  },
  {
   "id": "uyC2GDii1MA",
   "slug": "moon_hoax",
   "title": "The Newspaper That Found Bat-Men on the Moon",
-  "desc": "In 1835 a New York newspaper reported bat-men living on the Moon. And people believed it.",
   "publish_at": "2026-12-16T22:00:00Z",
-  "cover": "assets/covers/moon_hoax.jpg",
-  "cast": "assets/cast/moon_hoax.webp",
-  "year": "1835",
-  "top": "NEWSPAPER FOUND",
-  "big": "BAT-MEN",
-  "sub": "...ON THE MOON",
-  "theme": "#8a4ae0",
-  "kind": "batwings",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
+  "cover": "assets/week/moon_hoax.jpg",
+  "cast": "assets/cast/moon_hoax.webp"
  },
  {
   "id": "zPz3HtQDNWQ",
   "slug": "roulette_computer",
   "title": "Two Professors Brought a Computer to Vegas in 1961",
-  "desc": "1961: two professors walked into a Vegas casino with a secret computer to beat roulette.",
   "publish_at": "2026-12-18T16:00:00Z",
-  "cover": "assets/covers/roulette_computer.jpg",
-  "cast": "assets/cast/roulette_computer.webp",
-  "year": "1961",
-  "top": "A SECRET COMPUTER",
-  "big": "VS ROULETTE",
-  "sub": "2 PROFESSORS, LAS VEGAS",
-  "theme": "#e8443a",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
+  "cover": "assets/week/roulette_computer.jpg",
+  "cast": "assets/cast/roulette_computer.webp"
  },
  {
   "id": "ipQM2yqXjlI",
   "slug": "cottingley_fairies",
   "title": "Two Girls Fooled Sherlock Holmes's Creator",
-  "desc": "Two girls photographed fairies in 1917… and the creator of Sherlock Holmes believed them.",
   "publish_at": "2026-12-18T22:00:00Z",
-  "cover": "assets/covers/cottingley_fairies.jpg",
-  "cast": "assets/cast/cottingley_fairies.webp",
-  "year": "1917",
-  "top": "TWO GIRLS PHOTOGRAPHED",
-  "big": "FAIRIES",
-  "sub": "SHERLOCK'S CREATOR BELIEVED THEM",
-  "theme": "#3fbf6a",
-  "kind": "fairy",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
- },
- {
-  "id": "LhRnh8UND8o",
-  "slug": "norad_santa",
-  "title": "A Misprinted Phone Number Made the Military Track Santa",
-  "desc": "In 1955 a newspaper ad printed a number for kids to call Santa. The story goes it reached a military command center instead, and the colonel on duty played along (1955).",
-  "publish_at": "2026-12-21T16:00:00Z",
-  "cover": "assets/covers/norad_santa.jpg",
-  "cast": "assets/cast/norad_santa.webp",
-  "year": "1955",
-  "top": "A WRONG NUMBER",
-  "big": "MADE THE MILITARY",
-  "sub": "TRACK SANTA",
-  "theme": "#2c3f8f",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "christmas"
-  ]
- },
- {
-  "id": "bzuTdaX03NE",
-  "slug": "rudolph",
-  "title": "Rudolph Was Invented to Save a Store Money",
-  "desc": "In 1939 Montgomery Ward asked copywriter Robert May for a cheap Christmas giveaway. He wrote Rudolph while his own life was falling apart (1939).",
-  "publish_at": "2026-12-21T22:00:00Z",
-  "cover": "assets/covers/rudolph.jpg",
-  "cast": "assets/cast/rudolph.webp",
-  "year": "1939",
-  "top": "RUDOLPH WAS",
-  "big": "INVENTED TO SAVE",
-  "sub": "A STORE MONEY",
-  "theme": "#e0508e",
-  "kind": "reindeer",
-  "tags": [
-   "v2",
-   "christmas"
-  ]
- },
- {
-  "id": "eb3wTMNF8tU",
-  "slug": "christmas_carol",
-  "title": "Dickens Was Broke When He Wrote A Christmas Carol",
-  "desc": "In 1843 Charles Dickens was short of money, so he wrote a ghost story in six weeks and paid to print it himself (1843).",
-  "publish_at": "2026-12-23T16:00:00Z",
-  "cover": "assets/covers/christmas_carol.jpg",
-  "cast": "assets/cast/christmas_carol.webp",
-  "year": "1843",
-  "top": "DICKENS WAS BROKE",
-  "big": "WHEN HE WROTE",
-  "sub": "A CHRISTMAS CAROL",
-  "theme": "#1fa6a0",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "christmas"
-  ]
- },
- {
-  "id": "79LygudILNU",
-  "slug": "christmas_card",
-  "title": "The First Christmas Card Was a Shortcut",
-  "desc": "In 1843 Henry Cole had too many Christmas letters to answer, so he asked an artist friend for a printed card (1843).",
-  "publish_at": "2026-12-23T22:00:00Z",
-  "cover": "assets/covers/christmas_card.jpg",
-  "cast": "assets/cast/christmas_card.webp",
-  "year": "1843",
-  "top": "THE FIRST",
-  "big": "CHRISTMAS CARD",
-  "sub": "WAS A SHORTCUT",
-  "theme": "#ef7d22",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "christmas"
-  ]
- },
- {
-  "id": "pGIDRmnby-Y",
-  "slug": "gemini_jingle",
-  "title": "Astronauts Reported an Object Coming From the North Pole",
-  "desc": "In December 1965 the crew of Gemini 6 radioed Mission Control about something up there with them, then played the answer (1965).",
-  "publish_at": "2026-12-25T16:00:00Z",
-  "cover": "assets/covers/gemini_jingle.jpg",
-  "cast": "assets/cast/gemini_jingle.webp",
-  "year": "1965",
-  "top": "ASTRONAUTS REPORTED",
-  "big": "AN OBJECT FROM",
-  "sub": "THE NORTH POLE",
-  "theme": "#9a1f3a",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "christmas"
-  ]
- },
- {
-  "id": "rJne98vZ86U",
-  "slug": "christmas_ban",
-  "title": "The Year England Banned Christmas",
-  "desc": "In 1647 the Puritan Parliament made Christmas an ordinary working day. Then the riots started (1647).",
-  "publish_at": "2026-12-25T22:00:00Z",
-  "cover": "assets/covers/christmas_ban.jpg",
-  "cast": "assets/cast/christmas_ban.webp",
-  "year": "1647",
-  "top": "THE YEAR",
-  "big": "ENGLAND BANNED",
-  "sub": "CHRISTMAS",
-  "theme": "#8a4fd0",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "christmas"
-  ]
- },
- {
-  "id": "1Cz7rHUL5fM",
-  "slug": "koepenick",
-  "title": "The Shoemaker Who Bought a Uniform and Arrested a Mayor",
-  "desc": "An unemployed shoemaker buys a second-hand army uniform, takes command of real soldiers and arrests the mayor of Köpenick (1906).",
-  "publish_at": "2026-12-28T16:00:00Z",
-  "cover": "assets/covers/koepenick.jpg",
-  "cast": "assets/cast/koepenick.webp",
-  "year": "1906",
-  "top": "A SHOEMAKER",
-  "big": "ARRESTED A MAYOR",
-  "sub": "IN A SECOND-HAND UNIFORM",
-  "theme": "#2f9e56",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
- },
- {
-  "id": "brD8RoJ5uNk",
-  "slug": "crown_jewels",
-  "title": "He Stole the Crown Jewels and the King Gave Him Land",
-  "desc": "Thomas Blood flattens the king's crown with a mallet, gets caught at the Tower of London… and Charles II pardons him (1671).",
-  "publish_at": "2026-12-28T22:00:00Z",
-  "cover": "assets/covers/crown_jewels.jpg",
-  "cast": "assets/cast/crown_jewels.webp",
-  "year": "1671",
-  "top": "HE STOLE",
-  "big": "THE CROWN JEWELS",
-  "sub": "AND THE KING GAVE HIM LAND",
-  "theme": "#d8343a",
-  "kind": "rick",
-  "tags": [
-   "v2"
-  ]
- },
- {
-  "id": "Awt8V6rDsC0",
-  "slug": "bank_portugal",
-  "title": "He Ordered Real Money From the Bank's Own Printer",
-  "desc": "Alves Reis forges one contract and gets the Bank of Portugal's own printer to make 200,000 real banknotes for him (1925).",
-  "publish_at": "2026-12-30T16:00:00Z",
-  "cover": "assets/covers/bank_portugal.jpg",
-  "cast": "assets/cast/bank_portugal.webp",
-  "year": "1925",
-  "top": "HE ORDERED",
-  "big": "REAL MONEY",
-  "sub": "FROM THE BANK'S OWN PRINTER",
-  "theme": "#e0508e",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
- },
- {
-  "id": "Np1vyQ3KWiE",
-  "slug": "dreadnought_hoax",
-  "title": "Fake Princes Toured Britain's Mightiest Battleship",
-  "desc": "A prankster, fake beards and Virginia Woolf: the Royal Navy welcomes the 'Prince of Abyssinia' aboard HMS Dreadnought (1910).",
-  "publish_at": "2026-12-30T22:00:00Z",
-  "cover": "assets/covers/dreadnought_hoax.jpg",
-  "cast": "assets/cast/dreadnought_hoax.webp",
-  "year": "1910",
-  "top": "FAKE PRINCES",
-  "big": "FOOLED THE NAVY",
-  "sub": "AND ONE WAS VIRGINIA WOOLF",
-  "theme": "#2c3f8f",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
- },
- {
-  "id": "MBd6pkIzX1Y",
-  "slug": "diamond_hoax",
-  "title": "Two Prospectors Fooled Tiffany With a Bag of Diamonds",
-  "desc": "Two prospectors salt a hillside with gems and fool Tiffany, a Civil War general and a Rothschild (1872).",
-  "publish_at": "2027-01-01T16:00:00Z",
-  "cover": "assets/covers/diamond_hoax.jpg",
-  "cast": "assets/cast/diamond_hoax.webp",
-  "year": "1872",
-  "top": "A BAG OF",
-  "big": "FAKE DIAMOND FIELDS",
-  "sub": "FOOLED TIFFANY AND A ROTHSCHILD",
-  "theme": "#2f7fd8",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
- },
- {
-  "id": "_fm6aL0GSTI",
-  "slug": "cardiff_giant",
-  "title": "A 10-Foot Stone Giant Was Found in a Farmer's Well",
-  "desc": "A tobacconist carves a giant, buries it on a farm and waits a year for the crowds to pay (1869).",
-  "publish_at": "2027-01-01T22:00:00Z",
-  "cover": "assets/covers/cardiff_giant.jpg",
-  "cast": "assets/cast/cardiff_giant.webp",
-  "year": "1869",
-  "top": "A 10-FOOT",
-  "big": "STONE GIANT",
-  "sub": "WAS BURIED ON A FARM ON PURPOSE",
-  "theme": "#ef7d22",
-  "kind": "rick",
-  "tags": [
-   "v2",
-   "hoax"
-  ]
+  "cover": "assets/week/cottingley_fairies.jpg",
+  "cast": "assets/cast/cottingley_fairies.webp"
  }
 ]
