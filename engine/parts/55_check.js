@@ -62,8 +62,8 @@ window.checkFrame = (F) => {
   const f = F * TEMPO, C = camO(F); stage(F, C); camera.fov = C.fov; camera.updateProjectionMatrix();
   const S = solids(), out = [], W_ = worldAt(f);
   return withDoubleSide(S, () => {
-    // 1. props through props: what moves this frame, plus small static props seen on screen
-    const movers = []; for (const k of Object.keys(W_.obj || {})) { const o = OBJ[k]; if (o && shown(o)) o.traverse((x) => { if (x.isMesh && S.includes(x)) movers.push(x); }); }
+    // 1. props through props: what moves this frame (a whole set that tilts or sinks moves as one piece: its own parts are not compared), plus small static props seen on screen
+    const movers = []; for (const k of Object.keys(W_.obj || {})) { const o = OBJ[k]; if (o && shown(o) && !o.userData.set) o.traverse((x) => { if (x.isMesh && S.includes(x)) movers.push(x); }); }
     for (const c of CLOTH) if (shown(c.m) && S.includes(c.m)) movers.push(c.m);                                   // sails and flags move: check them every frame
     for (const h of clashOf(movers, S)) out.push({ type: 'clash', ...h });
     const cl = CLOTH.map((c) => c.m).filter((m) => shown(m) && S.includes(m));                                     // ropes must not cut through cloth

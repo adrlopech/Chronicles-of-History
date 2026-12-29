@@ -33,9 +33,12 @@ const swapForNd = (on) => {
 // ---------- tempo: output frame F shows story frame F * TEMPO (video.json "tempo", 0.75 = everything 25% slower; the voice is stretched to match) ----------
 const TEMPO = __TEMPO__;
 const camO = (F) => camAt(F * TEMPO);
+/** only the set the camera is in (and any closer than 45 m) is drawn: long pieces such as railway tracks never cross a neighbour's floor. story.js may export SHOW_ALL_SETS = true */
+const sceneGroups = world.children.filter((g) => g.userData.scene);
+const showSets = (p) => { if (ST.SHOW_ALL_SETS || sceneGroups.length < 2) return; const d = sceneGroups.map((g) => Math.hypot(g.position.x - p.x, g.position.z - p.z)), m = Math.min(...d); sceneGroups.forEach((g, i) => { g.visible = d[i] === m || d[i] < 45; }); };
 /** world and actors at output time F, seen from camera state C (actors face the camera) */
-const stage = (F, C) => { camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.updateMatrixWorld();
-  const f = F * TEMPO, W_ = worldAt(f); worldState(W_, f); drawActors([...actorsAt(f, T), ...fxAt(f, T)], camera); scene.updateMatrixWorld(); return W_; };
+const stage = (F, C) => { camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  showSets(camera.position); const f = F * TEMPO, W_ = worldAt(f); worldState(W_, f); drawActors([...actorsAt(f, T), ...fxAt(f, T)], camera); scene.updateMatrixWorld(); return W_; };
 
 // ---------- motion blur: sub-frames across the shutter, world and actors move too (a tracked subject stays sharp) ----------
 // story may export MOTION_BLUR = false | {px, max, shutter}. Readable text (sign(), text(mesh)) never smears more than 4 px.
@@ -89,15 +92,20 @@ const reflectPass = (h) => {
   vCam.fov = camera.fov; vCam.aspect = camera.aspect; vCam.near = camera.near; vCam.far = camera.far; vCam.updateProjectionMatrix(); vCam.updateMatrixWorld();
   LKU.lkReflMat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(vCam.projectionMatrix).multiply(vCam.matrixWorldInverse);
   rPlane.constant = -h + 0.01; waterMeshes.forEach((m) => { m.userData.rv = m.visible; m.visible = false; }); const av = atmo.visible; atmo.visible = false;
-  renderer.clippingPlanes = [rPlane]; const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+  LKU.lkReflOn.value = 0; renderer.clippingPlanes = [rPlane]; const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
   renderer.setRenderTarget(rtRefl); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, vCam);
   renderer.clippingPlanes = []; renderer.shadowMap.autoUpdate = au; waterMeshes.forEach((m) => { m.visible = m.userData.rv; }); atmo.visible = av;
   LKU.lkRefl.value = rtRefl.texture; LKU.lkReflY.value = h; LKU.lkReflOn.value = 1; };
 const ENVS = {}; let curSet = '';
 const envFor = (key) => ENVS[key] ??= (() => { const rt = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType }), cc = new THREE.CubeCamera(0.1, 400, rt);
   cc.position.copy(camera.position); const hid = []; cards.forEach((c) => { if (c.mesh.visible) { hid.push(c.mesh); c.mesh.visible = false; } });
-  const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; LKU.lkEnvOn.value = 0; cc.update(renderer, scene); renderer.shadowMap.autoUpdate = au;
-  hid.forEach((m) => { m.visible = true; }); return rt; })();   // captured once per set, the first time the camera is there
+  const sm = renderer.shadowMap, au = sm.autoUpdate, nu = sm.needsUpdate; sm.autoUpdate = false; sm.needsUpdate = true; LKU.lkEnvOn.value = LKU.lkReflOn.value = 0; cc.update(renderer, scene); sm.autoUpdate = au; sm.needsUpdate = nu;
+  hid.forEach((m) => { m.visible = true; }); return rt; })();   // captured once per set, always from the first frame of that set (warmEnv), with its own shadows
+const envSeen = new Set();
+/** frames may be rendered in any order (several processes, --resume, stills): capture the set's cube map from the set's first frame, whatever frame is asked */
+const warmEnv = (key, F) => { if (!key || envSeen.has(key)) return false; envSeen.add(key);
+  const n = Math.ceil(TOTAL / TEMPO); let F0 = 0; while (F0 < n && shotAt(F0 * TEMPO).light !== key) F0++;
+  if (F0 >= n || F0 === F) return false; window.renderFrame(F0); return true; };
 const pass = (C, L, D, target, shadows) => {
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
@@ -118,8 +126,9 @@ const pass = (C, L, D, target, shadows) => {
 };
 
 window.renderFrame = (F) => {
-  const f = F * TEMPO, S = shotAt(f); curSet = S.light; const L = lightFor(S, f), C = camO(F), D = dofAt(f);
-  applyLight(L, f);
+  const f = F * TEMPO, S = shotAt(f); if (warmEnv(S.light, F)) return window.renderFrame(F);
+  curSet = S.light; const L = lightFor(S, f), C = camO(F), D = dofAt(f);
+  camera.position.set(...C.pos); applyLight(L, f);   // worn patches and ruts are picked from this frame's camera, not the last one's
   const ts = subframes(F); window.lastSubframes = ts.length;
   if (ts.length === 1) { stage(F, C); pass(C, L, D, null, true); return true; }
   const atmoVis = atmo.visible; if (ts.length >= 4) atmo.visible = false;   // tiny air particles would leave dotted trails in a whip

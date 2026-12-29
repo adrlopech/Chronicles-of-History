@@ -1,5 +1,7 @@
 # Script Writing
 
+> **Since 22 Dec 2026, RULEBOOK 65-69 come first**: no date opening, a second surprise by 10 s, at most one stock phrase ("You see", "Wait", "Today"), and `tools/script_check.py` must pass.
+
 Scripts are written fresh for every video, from scratch. **Never** reuse a script structure other channels have already used on the
 same topic: popular stories get copied by dozens of AI-slop channels with near-identical scripts. Use the hook bible
 (docs/03_HOOK_WRITING.md) for every opening.

@@ -52,3 +52,7 @@ Every mistake that has already happened once, so it never happens twice.
 - **Skipping the gate.** "Go" means run the checklist first, then ship.
 - **EEVEE "Shadow buffer full".** Too many shadow-casting lamps on a 6 GB GPU. Raise `shadow_pool_size`, halve `shadow_resolution_scale`,
   and let only key lights cast shadows.
+
+## Retention baseline to beat (22 Dec 2026)
+Mean of the first six videos in this style: 1 s 126%, 3 s 116%, 5 s 110%, 10 s 89%, 20 s 70%, 30 s 63%, 45 s 56%, end 38%. Best average view: roulette_computer, 69.8%.
+The week of 4 January 2027 is the first one written with RULEBOOK 65-69: compare its curves with these numbers, mainly at 10 and 20 s.

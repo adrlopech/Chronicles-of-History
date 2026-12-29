@@ -5,10 +5,22 @@ const blobTex = (() => { const c = document.createElement('canvas'); c.width = c
   const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);    // contact shadow: dense core under the feet, long soft falloff
   r.addColorStop(0, 'rgba(20,14,30,0.78)'); r.addColorStop(0.28, 'rgba(20,14,30,0.5)'); r.addColorStop(0.6, 'rgba(20,14,30,0.16)'); r.addColorStop(1, 'rgba(20,14,30,0)');
   g.fillStyle = r; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+// Card upload: a 2D canvas goes to an sRGB texture through slow CPU memory (~30 ms per card), but to a plain RGBA8 one on the GPU (~1 ms).
+// So the canvas lands in a shared RGBA8 staging texture and one draw copies it into the card's own sRGB target (same texels, same linear mipmaps).
+let stage8 = null;
+const uploadCard = (canvas, rt) => {
+  if (!stage8) { const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.NearestFilter;
+    stage8 = { t, scene: fs(new THREE.ShaderMaterial({ uniforms: { src: { value: t } }, blending: THREE.NoBlending, depthTest: false, depthWrite: false, toneMapped: false,
+      vertexShader: `void main(){ gl_Position = vec4(position.xy, 0., 1.); }`,
+      fragmentShader: `uniform sampler2D src; void main(){ vec4 c = texelFetch(src, ivec2(gl_FragCoord.xy), 0);
+        gl_FragColor = vec4(mix(c.rgb / 12.92, pow((c.rgb + .055) / 1.055, vec3(2.4)), step(.04045, c.rgb)), c.a); }` })) }; }
+  stage8.t.image = canvas; stage8.t.needsUpdate = true;
+  const old = renderer.getRenderTarget(); renderer.setRenderTarget(rt); renderer.render(stage8.scene, fsCam); renderer.setRenderTarget(old); };
 class Card {
   constructor(scale = 1) {
     [this.c, this.g] = (() => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; return [c, c.getContext('2d')]; })();
-    this.t = new THREE.CanvasTexture(this.c); this.t.colorSpace = THREE.SRGBColorSpace; this.t.anisotropy = 4;
+    this.rt = new THREE.WebGLRenderTarget(CW, CH, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace, anisotropy: 4 });
+    this.t = this.rt.texture;
     this.mat = new THREE.MeshBasicMaterial({ map: this.t, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, fog: true });
     this.mesh = new THREE.Mesh(cardGeo, this.mat); this.mesh.userData.nd = cardNd(this.t); this.mesh.castShadow = true;
     this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.t, alphaTest: 0.5 });
@@ -20,7 +32,7 @@ class Card {
   draw(key, fn) {
     if (key === this.key) return; this.key = key;
     const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH); g.setTransform(CW / 600, 0, 0, CH / 1000, 0, 0);
-    const p = new T.Pen(g); fn(p); this.t.needsUpdate = true;
+    const p = new T.Pen(g); fn(p); uploadCard(this.c, this.rt);
   }
 }
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
@@ -197,7 +209,7 @@ function applyLight(L, f) {
   waterU.deep.value.set(L.waterDeep); waterU.shal.value.set(L.waterShal); waterU.glint.value.set(L.glint);
   applyAtmo(L, f);
   inkU.wrap.value = L.wrap ?? 0.3;
-  lookApply(L, f); curL = L;
+  setWind(L); lookApply(L, f); curL = L;
   lifeF = f; waterU.waves.value = L.waves ?? 0.35;
   waterU.foam.value.forEach((v, i) => (FOAM[i] ? v.set(...FOAM[i]) : v.set(0, 0, 0, 0)));
 }

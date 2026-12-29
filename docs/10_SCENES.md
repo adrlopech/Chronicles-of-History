@@ -1,6 +1,6 @@
 # 10. Ready-made scenes
 
-Twelve whole sets, each built with one line in `src/world.js` and placed with one line in `web/story.js`.
+Eighteen whole sets, each built with one line in `src/world.js` and placed with one line in `web/story.js`.
 They exist so videos stop happening in one room. Each passed `make_video.py <slug> check` with actors on every spot below.
 
 ```js
@@ -125,3 +125,33 @@ newspaper works: big press, paper rolls, stacks, drying lines of front pages, ty
 - Spots: press, desk, stacks, typecase, centre, lines, door.
 - Cameras: wide, press, desk, lines, high.
 - Light: `K.LIGHT.press`.
+
+## 13. `office`: `setOffice(x, z, { name, desk, wall, dado })`
+Registry with card drawers, counter, desks and checked floor. Spots: clerk, counter, counterR, deskR, deskL, files, centre, door, window, drawers.
+Cameras: wide, counter, low, desk, files, high.
+
+## 14. `control`: `setControl(x, z, { title, clocks })`
+Cold War control room with a map wall. In worldAt: `level` 0-5 (alarm board), `alarm` true/false, `tracks` 0-1 (lines on the map); object `redphone`.
+Spots: chief, chiefR, map, mapR, opL, opC, opR, backL, backC, backR, door, aisleL, aisleR. Cameras: wide, front (faces of the operators), map, low, phone, high, alarm.
+
+## 15. `battleship`: `setBattleship(x, z, { fake, name, hull, flag })`
+Warship at sea; `fake: true` = wood and canvas guns. Keep it 70 m or more from other sets. Objects: turretA, turretB, gunsA, gunsB.
+Spots: bow, gunA, gunAL, waist, waistC, waistR, door, gunB, aft, bridge, bridgeL. Cameras: wide, beam, guns, muzzle, waist, low, bridge, high (people are small in wide, beam and high).
+
+## 16. `bank`: `setBank(x, z, { name, vault: 0 | 1 })`
+Tellers, vault with gold, marble. Objects: vaultDoor, vaultWheel, goldpile. Film the tellers with the `teller` camera: from the side the grille covers faces.
+Spots: teller1-3, window1-3, vault, vaultR, manager, desk, centre, door, queue. Cameras: wide, teller, vault, low, desk, high.
+
+## 17. `gallery`: `setGallery(x, z, { wall, title, hero, heroW, heroH })`
+Museum room; `hero: (g, w, h) => {}` draws the story's painting on the easel (object `easel`).
+Spots: easelL, easelR, front, frontL, frontR, bench, left, right, door, table. Cameras: wide, easel, back, low, side, high.
+
+## 18. `parlour`: `setParlour(x, z, { paper: [bg, fg], sofa, hour })`
+Victorian drawing room with a fire. Objects: clock, tea, door.
+Spots: hearth, hearthR, tea, teaL, window, piano, door, centre, front, sofa, clock. Cameras: wide, hearth, tea, window, door, low, high.
+
+## Actions, builds and big props
+- In a beat's cast: `act: 'hammer'` or `act: { name: 'carry', prop: 'cake', per, f0 }`. Names: hammer, saw, dig, paint, write, run, carry, hold, push, phone, shout, cheer, shiver, kneel, fall, jump.
+- Also `propS` (prop size), `propB` (two-hand load), `stance`, `lean`. In CAST: `build: 'stout' | 'tall' | 'thin'`, `cape`, `skirt`, `hem`.
+- Costumes, hats and props shared by all videos are in `characters/wardrobe.js`.
+- Sets 45 m or more away are hidden unless they are the nearest one. Export `SHOW_ALL_SETS = true` from story.js to keep them.

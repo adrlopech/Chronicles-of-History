@@ -40,6 +40,8 @@ Add your own edit folder (e.g. for CapCut) if you like.
     re-render** (RESUME=1 skips existing frames).
 
 ## Render notes
+- Render speed: render_pc.mjs shares the frames between 3 browser processes (`WORKERS=n` to change it; 3 already fills the RTX 4060). A one-minute video
+  takes about 75 s to render and about 1 min 45 s for the whole `finish` (check and QA run in parallel, NVENC encodes the MP4). Frames must not depend on the previous frame: anything new in the engine reads only the frame number and this frame's camera.
 - render_pc.mjs: `chromium.launch({channel:'msedge', args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']})`, Brave
   executablePath fallback. The bundled Playwright Chromium download hangs on Windows, so don't use it.
 - playwright@1.49.1 is installed by RENDER.bat once (no browser download).

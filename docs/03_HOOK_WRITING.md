@@ -1,5 +1,7 @@
 # Hook Writing: the Triple Hook
 
+> **RULEBOOK 65-66:** open with the impossible action, never with "In [year]". Example: "A German submarine torpedoes a giant British warship... and its guns float away."
+
 Source: a hook-writing video (full transcript in `reference/triple_hook_transcript.txt`).
 Every opening (first 1–2 sentences, ~3 s) must pass all three steps **and** be shown on screen at the same time.
 

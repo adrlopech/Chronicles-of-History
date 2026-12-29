@@ -3,7 +3,7 @@
 // then ST1.at('pavementC') -> actor position, ST1.shot('wide', 'low', fov) -> a camera move, ST1.light -> K.LIGHT key.
 // Keep scenes ~40 m apart. Every scene passes tools/scene_check.mjs on its own.
 const SCENES = {};
-const sceneHandle = (name, G, o) => (SCENES[name] = { name, G, ...SK.SCENE_LAYOUT[name](o) });
+const sceneHandle = (name, G, o) => (G.userData.scene = true, SCENES[name] = { name, G, ...SK.SCENE_LAYOUT[name](o) });
 const glassOf = (() => { const c = {}; return (col) => (c[col] ??= toon({ color: col }, { gloss: 0.95, wear: 0.15 })); })();
 const rngOf = (o, base) => P.rng((o.seed ?? 1) * 131 + base);
 const pick = (r, arr) => arr[Math.floor(r() * arr.length) % arr.length];
@@ -544,8 +544,9 @@ const reindeer = (G, x, z, s = 1, nose = true) => { const r = new THREE.Group();
   add(cyl(0.1, 0.13, 0.45, 8), fur, 0.6, 1.3, 0, r).rotation.z = -0.6; add(sph(0.2, 12, 10), fur, 0.78, 1.55, 0, r); add(box(0.3, 0.16, 0.18), fur, 0.95, 1.5, 0, r);
   if (nose) { add(sph(0.08, 10, 8), glow('#ff3a2a', '#ff2010', 2.2), 1.1, 1.52, 0, r, { cast: false }); halo(r, 1.1, 1.52, 0, 0.25, '#ff5040', 0.5); }
   else add(sph(0.07, 8, 6), C('#2a1a12'), 1.1, 1.52, 0, r);
-  for (const s_ of [-1, 1]) { add(sph(0.035, 6, 5), C('#111'), 0.9, 1.62, s_ * 0.1, r, { cast: false }); const an = new THREE.Group(); an.position.set(0.72, 1.72, s_ * 0.1); r.add(an);
-    add(cyl(0.02, 0.025, 0.4, 5), C('#c9a86a'), 0, 0.18, 0, an).rotation.z = 0.3; add(cyl(0.018, 0.02, 0.2, 5), C('#c9a86a'), 0.1, 0.3, s_ * 0.05, an).rotation.set(s_ * 0.6, 0, -0.5); }
+  for (const s_ of [-1, 1]) { add(sph(0.035, 6, 5), C('#111'), 0.9, 1.62, s_ * 0.1, r, { cast: false }); const an = new THREE.Group(), hm = C('#c9a86a'); an.position.set(0.72, 1.7, s_ * 0.08); r.add(an);
+    const beam_ = [V3(0, 0, 0), V3(-0.1, 0.2, s_ * 0.12), V3(-0.04, 0.42, s_ * 0.22), V3(0.1, 0.56, s_ * 0.2)]; tube(beam_, 0.024, hm, an, 14);   // one curved beam, tines starting on it
+    tube([beam_[1], V3(0.06, 0.32, s_ * 0.14), V3(0.12, 0.36, s_ * 0.12)], 0.018, hm, an, 8); tube([beam_[2], V3(-0.12, 0.54, s_ * 0.26), V3(-0.14, 0.64, s_ * 0.24)], 0.018, hm, an, 8); }
   add(sph(0.1, 8, 6), C('#f3ead6'), -0.6, 1.05, 0, r); return r; };
 const radarBoardTex = (() => { let t = null; return () => t ??= (() => { const [c, g] = mkCanvas(1024, 512); g.fillStyle = '#0b1a24'; g.fillRect(0, 0, 1024, 512);
   g.strokeStyle = 'rgba(80,220,140,0.35)'; g.lineWidth = 2; for (let x = 0; x < 1024; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); } for (let y = 0; y < 512; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }

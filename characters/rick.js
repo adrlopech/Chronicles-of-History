@@ -170,18 +170,34 @@ const PROPS = {
 // opts: { pose: "stand"|"sit", expr, look, L, R, propL, propR, lean, headTilt, flip }
 const rickBody = (g, o, opts = {}) => {
   const { pose = "stand", expr = "neutral", look = 0, L = "hang", R = "hang", propL = null, propR = null, headTilt = 0, weight = 1 } = opts;
-  const kid = !!o.kid, BW = kid ? 62 : 66, BH = kid ? 170 : 225, LL = kid ? 175 : 255;
+  // build: silhouettes ('stout', 'tall', 'thin'); stance: 'stand' | 'run' | 'wide' | 'kneel' | 'crouch' (full-body acting, see storykit ACTS)
+  const kid = !!o.kid, bld = { stout: [84, 215, 205], tall: [58, 235, 292], thin: [54, 225, 262] }[o.build] ?? [66, 225, 255], stance = opts.stance ?? "stand";
+  const BW = kid ? 62 : bld[0], BH = kid ? 170 : bld[1], RG = pose === "sit" ? null : opts.rig, LL = RG ? (kid ? 175 : bld[2]) * (1 - RG.k) : (kid ? 175 : bld[2]) * (stance === "kneel" ? 0.5 : stance === "crouch" ? 0.66 : 1);
   const bodyBot = pose === "sit" ? 0 : -LL, bodyTop = bodyBot - BH;
   const hcy = bodyTop - 92 + 30, hcx = 0;
   const legCol = FC, limb = 11.5 * weight;
   const b = { cx: 0, x0: -BW, x1: BW, y0: bodyTop, y1: bodyBot, w: 2 * BW, h: BH };
   // legs
-  if (pose === "sit") {
+  if (RG) {   // rig (engine/web/acting.js): hips s, sink k, trunk bend b, head turn u, feet lx ly rx ry, knees forward K. Two real leg segments from the hip to a free foot
+    const kd = kid ? 0.69 : 1, len = (kid ? 175 : bld[2]) * 1.0; for (const s of [-1, 1]) { const hx = s * 22 * (1 - RG.K * 0.5) + RG.s, hy = bodyBot - 10, fx = s * 26 * (1 - RG.K * 0.8) + (s < 0 ? RG.lx : RG.rx) * kd, lift = (s < 0 ? RG.ly : RG.ry) * kd, fy = -6 - lift;
+      const d = Math.hypot(fx - hx, fy - hy) || 1, slack = Math.min(len * 0.34, Math.sqrt(Math.max(0, len * len - d * d)) * 0.5), side = RG.K > 0.5 ? 1 : s, mx = (hx + fx) / 2 + side * slack * Math.abs(fy - hy) / d, my = (hy + fy) / 2 - side * slack * (fx - hx) / d * (RG.K > 0.5 ? 1 : 0) * 0.5;
+      limbStroke(g, qc([hx, hy], [2 * mx - (hx + fx) / 2, 2 * my - (hy + fy) / 2], [fx, fy], 14), limb, limb * 0.92, legCol); g.save(); g.translate(fx + (RG.K > 0.5 ? 12 : s * 12), fy + 1); g.rotate(RG.K > 0.5 ? Math.min(0.7, lift / 60) : s * Math.min(0.5, lift / 110)); ell(g, 0, 0, 20 * weight, 9.5 * weight, o.shoes ?? FC, 0); g.restore(); }
+    g.save(); g.translate(RG.s, bodyBot); g.rotate(RG.b * D2R); g.translate(0, -bodyBot);   // everything above the hips tips together
+  } else if (pose === "sit") {
     for (const s of [-1, 1]) { const hx = s * 22, kx = s * 30, ky = bodyBot + 8, fy = bodyBot + LL * 0.66; limbStroke(g, qc([hx, bodyBot - 10], [kx + s * 2, ky - 4], [kx, ky + 6], 6), limb, limb, legCol); limbStroke(g, qc([kx, ky + 6], [kx + s * 4, (ky + fy) / 2], [kx + s * 2, fy], 10), limb, limb * 0.92, legCol); ell(g, kx + s * 12, fy + 2, 19 * weight, 9.5 * weight, o.shoes ?? FC, 0); }
+  } else if (stance === "run") {
+    const w = opts.walk ?? 0.15; for (const s of [-1, 1]) { const a = 2 * Math.PI * (w + (s > 0 ? 0.5 : 0)), fx = s * 14 + Math.cos(a) * 92, up = Math.max(0, Math.sin(a)) * 70, fy = -6 - up, hx = s * 20;
+      limbStroke(g, qc([hx, bodyBot - 10], [(hx + fx) / 2 + 34, bodyBot + LL * 0.45 - up * 0.35], [fx, fy], 12), limb, limb * 0.92, legCol); g.save(); g.translate(fx + 12, fy); g.rotate(up > 20 ? 0.6 : 0); ell(g, 0, 0, 21 * weight, 9.5 * weight, o.shoes ?? FC, 0); g.restore(); }
+  } else if (stance === "kneel") {
+    limbStroke(g, qc([-22, bodyBot - 10], [-44, bodyBot + LL * 0.6], [-34, -10], 10), limb, limb, legCol); limbStroke(g, [[-34, -10], [-104, -9]], limb, limb * 0.9, legCol); ell(g, -108, -14, 10 * weight, 17 * weight, o.shoes ?? FC, 0);
+    limbStroke(g, qc([22, bodyBot - 10], [92, bodyBot - 6], [84, -LL * 0.45], 10), limb, limb, legCol); limbStroke(g, [[84, -LL * 0.5], [80, -6]], limb, limb * 0.9, legCol); ell(g, 94, -5, 20 * weight, 9.5 * weight, o.shoes ?? FC, 0);
+  } else if (stance === "crouch" || stance === "wide") {
+    const k = stance === "crouch" ? 62 : 26, ft = stance === "crouch" ? 48 : 62; for (const s of [-1, 1]) { limbStroke(g, qc([s * 24, bodyBot - 10], [s * (24 + k), bodyBot + LL * 0.45], [s * ft, -6], 12), limb, limb * 0.92, legCol); ell(g, s * (ft + 12), -5, 20 * weight, 9.5 * weight, o.shoes ?? FC, 0); }
   } else {
     for (const s of [-1, 1]) { const ph = opts.walk == null ? 0 : Math.sin(2 * Math.PI * (opts.walk + (s > 0 ? 0.5 : 0))), up = Math.max(0, ph) * 34, sw = ph * 10;
       const hx = s * 24, fx = hx + s * 2 + sw, fy = -6 - up; limbStroke(g, qc([hx, bodyBot - 10], [hx + s * 4 + sw * 0.5 + up * 0.4 * s, bodyBot + LL * 0.5 - up * 0.3], [fx, fy], 12), limb, limb * 0.92, legCol); ell(g, fx + s * 12, fy + 1, 19 * weight, 9.5 * weight, o.shoes ?? FC, 0); }
   }
+  if (o.cape) { const c = o.cape, y0 = bodyTop + 26, y1 = pose === "sit" ? 20 : -LL * 0.22, sw = (opts.walk != null ? Math.sin(opts.walk * 12.566) * 14 : 0); const cp = [[-BW + 8, y0], ...qc([-BW + 8, y0], [-BW - 60, (y0 + y1) / 2], [-BW - 52 + sw, y1]), ...qc([-BW - 52 + sw, y1], [0, y1 + 26], [BW + 52 + sw, y1]), ...qc([BW + 52 + sw, y1], [BW + 60, (y0 + y1) / 2], [BW - 8, y0])]; softShade(g, cp, 0, (y0 + y1) / 2, 150, c, mulc(c, 0.65)); P(g, cp); fillLine(g, null, LW); }
   // backpack / long hair behind
   if (o.backpack) { P(g, sup(0, bodyTop + BH * 0.42, BW + 20, BH * 0.4, 3, 3)); fillLine(g, o.backpack, LW); }
   // arms (behind-the-body ones first)
@@ -199,14 +215,27 @@ const rickBody = (g, o, opts = {}) => {
     mouth: (s) => [sh(s), [s * (BW + 34), bodyTop + 90], [s * 44, hcy + 56]],
     cross: (s) => [sh(s), [s * (BW + 10), bodyTop + 110], [-s * 26, bodyTop + 96]],
     thumb: (s) => [sh(s), [s * (BW + 44), bodyTop + 80], [s * (BW + 70), bodyTop + 34]],
+    // full-body acting: tools, loads, pushing, shouting, telephones
+    swingUp: (s) => [sh(s), [s * (BW + 62), bodyTop - 6], [s * (BW + 44), bodyTop - 104]],
+    swingDown: (s) => [sh(s), [s * (BW + 58), bodyTop + 74], [s * (BW + 58), bodyTop + 168]],
+    reach: (s) => [sh(s), [s * (BW + 50), bodyTop + 66], [s * (BW + 104), bodyTop + 74]],
+    reachDown: (s) => [sh(s), [s * (BW + 50), bodyTop + 120], [s * (BW + 74), bodyTop + 210]],
+    overhead: (s) => [sh(s), [s * (BW + 74), bodyTop - 70], [s * (BW + 26), bodyTop - 196]],
+    hug: (s) => [sh(s), [s * (BW + 40), bodyTop + 124], [s * 58, bodyTop + 158]],
+    push: (s) => (s > 0 ? [sh(1), [BW + 40, bodyTop + 84], [BW + 104, bodyTop + 66]] : [sh(-1), [-10, bodyTop + 150], [BW + 92, bodyTop + 118]]),
+    write: (s) => [sh(s), [s * (BW + 34), bodyTop + 124], [s * 26, bodyTop + 138]],
+    ear: (s) => [sh(s), [s * (BW + 74), bodyTop + 50], [s * 106, hcy + 26]],
+    cup: (s) => [sh(s), [s * (BW + 40), bodyTop + 70], [s * 74, hcy + 62]],
   };
-  const front = new Set(["hold", "chin", "mouth", "cross"]);
-  const armPts = (s, pose) => { if (pose && typeof pose === 'object') { const A = (ARM[pose.a] ?? ARM.hang)(s), B = (ARM[pose.b] ?? ARM.hang)(s), t = pose.t; return A.map((p, i) => [p[0] + (B[i][0] - p[0]) * t, p[1] + (B[i][1] - p[1]) * t]); } return (ARM[pose] ?? ARM.hang)(s); };
-  const pname = (p) => (p && typeof p === 'object' ? (p.t < 0.5 ? p.a : p.b) : p);
+  const front = new Set(["hold", "chin", "mouth", "cross", "hug", "write", "push", "cup", "ear"]);
+  const armPts = (s, pose) => { if (pose && typeof pose === 'object') { const A = armPts(s, pose.a), B = armPts(s, pose.b), t = pose.t, w = [0, 0.45, 1]; return A.map((p, i) => [p[0] + (B[i][0] - p[0]) * t + s * (pose.dx || 0) * w[i], p[1] + (B[i][1] - p[1]) * t + (pose.dy || 0) * w[i]]); } return (ARM[pose] ?? ARM.hang)(s); };
+  const pname = (p) => { while (p && typeof p === 'object') p = p.t < 0.5 ? p.a : p.b; return p; };
   const drawArm = (s, pose0, prop) => {
     const [a, k, h] = armPts(s, pose0), pose = pname(pose0);
     limbStroke(g, qc(a, k, h, 10), limb, limb * 0.9);
-    if (prop && PROPS[prop] && prop !== "pipe") PROPS[prop](g, h[0], h[1]);
+    if (prop && PROPS[prop] && prop !== "pipe") { const ps = (opts.propS ?? 1), ang = s > 0 ? opts.angR : opts.angL;   // propS: story props at 1.5-2 so they read on a phone; angR / angL turn the tool with the swing
+      const off = (typeof PROP_OFF === 'undefined' ? 0 : PROP_OFF[prop] || 0) * s;   // flat papers are held by their inner edge: the hand never covers the words
+      if (ps === 1 && !ang && !off) PROPS[prop](g, h[0], h[1]); else { g.save(); g.translate(h[0], h[1]); g.rotate((ang || 0) * D2R); g.scale(ps, ps); PROPS[prop](g, off, 0); g.restore(); } }
     ell(g, h[0], h[1], 10.5 * weight, 10.5 * weight, FC, 0);
     if (pose === "point") line(g, [[h[0], h[1]], [h[0] + s * 22, h[1] - 3]], 7, FC);
     if (pose === "thumb") line(g, [[h[0], h[1]], [h[0] + s * 4, h[1] - 22]], 7, FC);
@@ -218,31 +247,44 @@ const rickBody = (g, o, opts = {}) => {
   const shg = g.createLinearGradient(-BW, 0, BW, 0); shg.addColorStop(0, "rgba(255,255,255,0.10)"); shg.addColorStop(0.55, "rgba(0,0,0,0)"); shg.addColorStop(1, "rgba(30,15,40,0.22)"); g.fillStyle = shg; g.fillRect(-BW - 10, bodyTop - 10, 2 * BW + 20, BH + 20);
   g.restore();
   inkRing(g, pill, 11 * weight, 0.35, Math.PI * 0.5, FC);
+  if (o.skirt && pose !== "sit") { const c = o.skirt, y0 = bodyTop + BH * 0.52, y1 = -26, wd = o.skirtW ?? 150, sw = opts.walk != null ? Math.sin(opts.walk * 6.283) * 12 : 0;   // a long period gown: bell to the floor, its own silhouette
+    const sk = [[-BW - 6, y0], ...qc([-BW - 6, y0], [-wd * 0.86, y0 + (y1 - y0) * 0.4], [-wd + sw, y1]), ...qc([-wd + sw, y1], [0, y1 + 30], [wd + sw, y1]), ...qc([wd + sw, y1], [wd * 0.86, y0 + (y1 - y0) * 0.4], [BW + 6, y0]), ...qc([BW + 6, y0], [0, y0 + 20], [-BW - 6, y0])];
+    softShade(g, sk, 0, (y0 + y1) / 2, 170, c, mulc(c, 0.66)); clip(g, sk, () => { for (let i = -3; i <= 3; i++) line(g, qc([i * 16, y0 + 10], [i * wd * 0.2, (y0 + y1) / 2], [i * wd * 0.3 + sw, y1 + 20]), 3.5, mulc(c, 0.74)); if (o.hem) line(g, qc([-wd + sw - 6, y1 - 20], [0, y1 + 10], [wd + sw + 6, y1 - 20]), 15, o.hem); });
+    inkRing(g, sk, 10 * weight, 0.35, Math.PI * 0.5, FC); if (o.hem || o.sashCol) line(g, qc([-BW - 6, y0 + 2], [0, y0 + 20], [BW + 6, y0 + 2]), 13, o.sashCol ?? o.hem); }
   [[-1, L, propL], [1, R, propR]].forEach(([s, p, pr]) => { if (front.has(pname(p))) drawArm(s, p, pr); });
+  const load = (up) => { const a = armPts(-1, L)[2], b_ = armPts(1, R)[2], ps = opts.propS ?? 1;   // a load held with both hands, centred between them
+    g.save(); g.translate((a[0] + b_[0]) / 2, (a[1] + b_[1]) / 2 - (up ? 16 : 0)); g.scale(ps, ps); PROPS[opts.propB](g, 0, 0); g.restore(); for (const h of [a, b_]) ell(g, h[0], h[1], 11.5 * weight, 11.5 * weight, FC, 0); }, loadUp = pname(L) === 'overhead' || pname(R) === 'overhead';
+  if (opts.propB && PROPS[opts.propB] && !loadUp) load(false);
   // head
   g.save(); if (headTilt) { g.translate(hcx, hcy + 90); g.rotate(headTilt * D2R); g.translate(-hcx, -(hcy + 90)); }
   if (HAIR_BEHIND[o.hairStyle] && !["hardhat", "pilot"].includes(o.hat)) HAIR_BEHIND[o.hairStyle](g, hcx, hcy, o);
   const hp = sup(hcx, hcy, 102, 95, 2.05, 2.25, 80);
   softShade(g, hp, hcx, hcy, 100, HEAD, HEAD_SH); inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
+  const turn = RG ? RG.u : 0; if (turn) g.translate(turn * 7, 0);   // the head turns: the face slides over the ball of the head
   if (o.beard) { const bc = o.beard, top = hcy + 62;
     const bp = [[hcx - 72, top - 18], ...qc([hcx - 72, top - 18], [hcx - 92, top + 70], [hcx - 40, top + 104]), ...qc([hcx - 40, top + 104], [hcx - 20, top + 92], [hcx, top + 118]), ...qc([hcx, top + 118], [hcx + 20, top + 92], [hcx + 40, top + 104]), ...qc([hcx + 40, top + 104], [hcx + 92, top + 70], [hcx + 72, top - 18]), ...qc([hcx + 72, top - 18], [hcx, top + 20], [hcx - 72, top - 18])];
     softShade(g, bp, hcx, top + 40, 90, bc, mulc(bc, 0.82)); inkRing(g, bp, 9 * weight, 0.3, Math.PI * 0.5, FC);
     for (const dx of [-36, -12, 12, 36]) line(g, qc([hcx + dx, top + 34], [hcx + dx * 1.15, top + 62], [hcx + dx * 0.9, top + 88]), 3, mulc(bc, 0.78)); }
   g.save(); g.translate(hcx, hcy - 8); g.scale(1.2, 1.2); g.translate(-hcx, -(hcy - 8));
-  face(g, hcx, hcy, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, goatee: o.goatee, browCol: o.beard && o.hairStyle === "bald" ? "#9a958c" : LINE });
+  face(g, hcx + turn * 13, hcy, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, goatee: o.goatee, browCol: o.beard && o.hairStyle === "bald" ? "#9a958c" : LINE });
   g.restore();
   
+  if (turn) g.translate(turn * 13, 0);
   if (o.glasses === "goggles") { line(g, [[hcx - 100, hcy + 6], [hcx + 100, hcy + 6]], 9, "#3b3f52"); for (const s of [-1, 1]) ell(g, hcx + s * 30, hcy + 10, 22, 20, "rgba(190,232,255,0.55)", 5); }
   else if (o.glasses === "aviator") { for (const s of [-1, 1]) { P(g, [[hcx + s * 6, hcy - 4], [hcx + s * 54, hcy - 6], [hcx + s * 50, hcy + 20], [hcx + s * 30, hcy + 28], [hcx + s * 10, hcy + 16]]); fillLine(g, "#2a2f3a", 3.5); } line(g, [[hcx - 6, hcy - 2], [hcx + 6, hcy - 2]], 3.5); }
   else if (o.glasses === "round") { for (const s of [-1, 1]) ell(g, hcx + s * 30, hcy + 10, 20, 18, "rgba(255,255,255,0.25)", 4); line(g, [[hcx - 10, hcy + 8], [hcx + 10, hcy + 8]], 4); }
+  if (turn) g.translate(-turn * 18, 0);
   const hk = o.hat ?? o.hairStyle ?? (o.hair ? "hair" : null);
   const FIT = { cap: [14, 1], fedora: [30, 0.9], hardhat: [28, 0.84], straw: [30, 0.95], pilot: [16, 0.86], beanie: [26, 0.84], tophat: [24, 0.95], hair: [10, 1], bun: [10, 1], long: [10, 1], pigtails: [10, 1], spiky: [6, 1], curly: [10, 1] };
   if (hk && HATS[hk]) { const [dy, sx] = FIT[hk] ?? [0, 1]; g.save(); g.translate(hcx, hcy - dy); g.scale(sx, 1); HATS[hk](g, 0, 0, o); g.restore(); }
   if (o.laurel) HATS.laurel(g, hcx, hcy, o);
   if (propL === "pipe" || propR === "pipe") PROPS.pipe(g, hcx + 30, hcy + 30);
   g.restore();
+  if (opts.propB && PROPS[opts.propB] && loadUp) load(true);   // carried overhead: in front of the hat, never hidden by it
+  if (RG) g.restore();
 };
 export const SIT_LIFT = (kid) => 0; // in pose "sit" the origin is the seat (bottom of the body)
 
 // squash & stretch around the feet; everything else lives in rickBody
-export const rick = (g, o, opts = {}) => { const q = opts.squash || 0; if (!q) return rickBody(g, o, opts); g.save(); g.scale(1 + q, 1 - q); rickBody(g, o, opts); g.restore(); };
+// lean: degrees, the whole body tips about the feet (running, hauling, falling)
+export const rick = (g, o, opts = {}) => { const q = opts.squash || 0; if (!q && !opts.lean) return rickBody(g, o, opts); g.save(); if (opts.lean) g.rotate(opts.lean * D2R); g.scale(1 + q, 1 - q); rickBody(g, o, opts); g.restore(); };

@@ -72,6 +72,13 @@ export const buildDof = (SEG, camAt) => (f) => { const s = SEG[segAt(SEG, f)], C
 // ---------- light presets (copy and tweak per set) ----------
 const W = { skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' };
 export const LIGHT = {
+  // second batch: each set has its own palette (office sea green + oak, control blue-green + orange, battleship grey + red, bank green marble + gold, gallery plum + gold, parlour blue + coral)
+  office: { az: 270, el: 50, sky: '#f4faf6', ground: '#b8a07a', hemi: 1.4, sun: '#fff0d0', sunI: 1.45, fog: '#dcece4', fogNear: 18, fogFar: 80, sat: 1.16, vig: 0.2, shadowExt: 10, atmo: 'motes', atmoAmt: 0.4, bloom: 0.35, skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff', wind: 0.1 },
+  control: { az: 180, el: 62, sky: '#bfeef4', ground: '#8fb8c0', hemi: 1.55, sun: '#dff6ff', sunI: 1.3, fog: '#5f94a4', fogNear: 14, fogFar: 60, sat: 1.22, vig: 0.28, shadowExt: 11, atmo: 'haze', atmoAmt: 0.25, bloom: 0.25, skyTop: '#1f3a4a', skyHor: '#2f5a6a', waterDeep: '#1f4a5a', waterShal: '#3f8a9a', glint: '#c8fff4', wind: 0 },
+  battleship: { waves: 1.0, wet: 0.35, clouds: 0.6, wind: 1.2, az: 215, el: 38, sky: '#e4f2ff', ground: '#7f98a8', hemi: 1.3, sun: '#fff2d4', sunI: 1.75, fog: '#cfe2ee', fogNear: 45, fogFar: 260, sat: 1.18, vig: 0.18, shadowExt: 22, atmo: 'haze', atmoAmt: 0.3, bloom: 0.45, skyTop: '#4f9fe0', skyHor: '#dceef8', waterDeep: '#1f6a8a', waterShal: '#46a6b8', glint: '#f4fbff', reflect: -2.15 },
+  bank: { az: 180, el: 58, sky: '#fffaf0', ground: '#a8b89a', hemi: 1.4, sun: '#fff0d0', sunI: 1.4, fog: '#eef0e0', fogNear: 20, fogFar: 90, sat: 1.16, vig: 0.2, shadowExt: 12, atmo: 'motes', atmoAmt: 0.35, bloom: 0.5, skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff', wind: 0.1 },
+  gallery: { az: 180, el: 72, sky: '#f4f8ff', ground: '#c89a8a', hemi: 1.4, sun: '#ffffff', sunI: 1.4, fog: '#e8d4d4', fogNear: 20, fogFar: 90, sat: 1.18, vig: 0.22, shadowExt: 12, atmo: 'motes', atmoAmt: 0.4, bloom: 0.4, skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff', wind: 0.1 },
+  parlour2: { az: 270, el: 48, sky: '#fffaf2', ground: '#c8a07a', hemi: 1.4, sun: '#ffeccc', sunI: 1.5, fog: '#e4e8ec', fogNear: 18, fogFar: 80, sat: 1.18, vig: 0.2, shadowExt: 10, atmo: 'motes', atmoAmt: 0.4, bloom: 0.5, skyTop: '#7fb8ea', skyHor: '#d8ecf8', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff', wind: 0.1, fireShadow: true },
   camp: { az: 230, el: 32, sky: '#e8dcc8', ground: '#8a8060', hemi: 1.2, sun: '#ffe0b0', sunI: 1.45, fog: '#d8ccb4', fogNear: 25, fogFar: 140, sat: 1.08, vig: 0.26, shadowExt: 16, atmo: 'haze', atmoAmt: 0.35, hfog: 0.12, hfogCol: '#d8ccb4', bloom: 0.5, skyTop: '#8fa8c8', skyHor: '#ecdcc0', waterDeep: '#2f6f8f', waterShal: '#5fa8bf', glint: '#f0fbff' , wet: 0.35, clouds: 0.6, wind: 1.2 , fireShadow: true },
   desert: { az: 160, el: 62, sky: '#fff4dc', ground: '#e8c88a', hemi: 1.3, sun: '#fff0cc', sunI: 1.9, fog: '#f4e4c4', fogNear: 40, fogFar: 200, sat: 1.18, vig: 0.18, shadowExt: 20, atmo: 'dust', atmoAmt: 0.5, bloom: 0.6, shafts: 0.5, skyTop: '#6fa8e0', skyHor: '#f4e8d0', waterDeep: '#2f86a8', waterShal: '#6fd0e0', glint: '#f0fbff' , atmo: 'sand', atmoAmt: 0.7, clouds: 0.25, wind: 1.3, wear: 1.3 , sat: 1.04, clouds: 0.3, cloudCol: '#fffaf0' },
   castle: { az: 140, el: 45, sky: '#e4eef8', ground: '#8fae6a', hemi: 1.25, sun: '#fff2dc', sunI: 1.6, fog: '#dce6ee', fogNear: 30, fogFar: 160, sat: 1.12, vig: 0.22, shadowExt: 20, atmo: 'haze', atmoAmt: 0.4, bloom: 0.4, skyTop: '#6f9fd8', skyHor: '#e0ecf4', waterDeep: '#2f5f6a', waterShal: '#4f8a8a', glint: '#e8f4f8' , moss: 0.55, clouds: 0.6, wind: 1.1, waves: 0.3 , reflect: -0.15 , reflect: -0.45 , sat: 1.0 },
@@ -129,6 +136,25 @@ export const buildLightFor = (SEG, LIGHTS, fade = 24) => (S, f) => { const i = S
 // ---------- ready-made scenes (built in world.js by setStreet / setShipDeck / setCourt / setThrone ...; see docs/10_SCENES.md) ----------
 // Local coordinates: +z faces the camera side, y is the floor height at that spot. Cameras are [pos, look] pairs.
 export const SCENE_LAYOUT = {
+  // second batch (engine/parts/38_scenes2.js). 'low' cameras sit under eye level with a prop near the lens; 'front' cameras look back at the faces
+  office: () => ({ bounds: [-5.0, 5.0, -3.4, 4.0, 3.5], light: 'office',
+    spots: { clerk: [-0.6, 0, -2.75], counter: [-0.8, 0, -1.0], counterR: [0.9, 0, -0.9], deskR: [2.75, 0, 2.0], deskL: [-3.4, 0, 2.1], files: [4.1, 0, -1.9], centre: [0, 0, 1.2], door: [0, 0, 3.5], window: [-4.2, 0, -0.4], drawers: [1.9, 0, -2.9] },
+    cams: { wide: [[1.6, 1.5, 3.9], [-0.6, 1.7, -2.4]], counter: [[1.4, 1.5, 0.9], [-0.7, 1.5, -2.2]], low: [[-1.9, 0.9, 3.4], [0.2, 1.6, -2.4]], desk: [[1.2, 1.35, 3.6], [2.8, 1.1, 1.0]], files: [[1.8, 1.5, -0.2], [4.6, 1.2, -2.6]], high: [[-4.0, 3.3, 3.6], [0.6, 0.6, -1.4]] } }),
+  control: () => ({ bounds: [-6.4, 6.4, -5.2, 5.4, 5.0], light: 'control',
+    spots: { chief: [-1.65, 0, 0.2], chiefR: [1.65, 0, 0.2], map: [-1.6, 0, -3.2], mapR: [1.8, 0, -3.2], opL: [-3.3, 0, -0.1], opC: [0, 0, -0.1], opR: [3.3, 0, -0.1], backL: [-3.3, 0.36, 3.2], backC: [0, 0.36, 3.2], backR: [3.3, 0.36, 3.2], door: [0, 0, 5.0], aisleL: [-5.3, 0, 0.6], aisleR: [5.0, 0, 1.2] },
+    cams: { wide: [[0.8, 1.9, 5.2], [0, 2.5, -5]], front: [[0.9, 2.35, -4.4], [-0.2, 1.35, 0.3]], map: [[-1.4, 1.2, 1.2], [0.2, 2.9, -5.6]], low: [[-4.8, 0.8, 1.8], [0.6, 2.4, -4.4]], phone: [[1.7, 1.9, 1.0], [0.3, 1.6, 2.9]], high: [[4.6, 4.6, 4.4], [-0.6, 1.0, -2.2]], alarm: [[3.4, 1.4, -1.8], [5.0, 3.2, -5.7]] } }),
+  battleship: () => ({ bounds: [-45, 45, -40, 40, 25], floor: [-13.5, 14, -3.2, 3.4], light: 'battleship',
+    spots: { bow: [-11.4, 0, 1.4], gunA: [-9.2, 0, 2.2], gunAL: [-6.4, 0, 2.6], waist: [-3.2, 0, 2.3], waistC: [-1.2, 0, 2.5], waistR: [1.2, 0, 2.6], door: [5.6, 0, 2.2], gunB: [12.6, 0, 2.6], aft: [14, 0, 2.7], bridge: [-1.6, 3.93, 1.4], bridgeL: [-1.5, 3.93, -3.4] },
+    cams: { wide: [[-12, 5.0, 19], [-1, 2.8, 0]], beam: [[-3, 2.0, 24], [0.5, 3.4, 0]], guns: [[-12.6, 1.5, 6.0], [-7.2, 1.4, 0.6]], muzzle: [[-14.8, 1.3, 2.4], [-7.0, 1.5, 0.2]], waist: [[-4.4, 1.5, 7.4], [-0.6, 1.6, 1.4]], low: [[-15.5, -0.6, 8.5], [-3, 3.6, 0]], bridge: [[-5.6, 5.4, 4.2], [-0.8, 4.9, 0]], high: [[-16, 12, 14], [0, 0, 0]] } }),
+  bank: () => ({ bounds: [-6.0, 6.0, -4.6, 5.0, 5.2], light: 'bank',
+    spots: { teller1: [-4.0, 0, -3.5], teller2: [-2.4, 0, -3.5], teller3: [-0.9, 0, -3.5], window1: [-4.1, 0, -1.5], window2: [-2.5, 0, -1.5], window3: [-0.9, 0, -1.5], vault: [2.9, 0, -3.6], vaultR: [4.6, 0, -2.4], manager: [2.0, 0, -1.8], desk: [0.6, 0, 0.9], centre: [1.9, 0, 0.6], door: [0.6, 0, 4.4], queue: [-2.6, 0, 0.6] },
+    cams: { wide: [[-0.8, 1.6, 4.9], [0.9, 2.1, -4]], teller: [[-0.4, 1.5, 0.9], [-2.6, 1.6, -2.8]], vault: [[1.4, 1.3, 0.8], [3.6, 1.8, -5]], low: [[-3.5, 0.8, 3.7], [1.4, 2.1, -4]], desk: [[2.6, 1.45, 3.2], [0.5, 1.35, 0.7]], high: [[5.2, 4.7, 4.6], [-0.6, 0.6, -2.2]] } }),
+  gallery: () => ({ bounds: [-6.0, 6.0, -4.7, 5.0, 5.0], light: 'gallery',
+    spots: { easelL: [-1.35, 0, -1.7], easelR: [1.35, 0, -1.7], front: [0.1, 0, 0.5], frontL: [-1.2, 0, 0.6], frontR: [1.3, 0, 0.6], bench: [-2.3, 0, 2.7], left: [-3.6, 0, -2.2], right: [3.4, 0, -2.0], door: [0, 0, 4.4], table: [3.4, 0, 1.0] },
+    cams: { wide: [[1.0, 1.5, 4.9], [0, 2.1, -3.6]], easel: [[0.5, 1.5, 1.3], [0, 1.75, -1.7]], back: [[-3.2, 1.6, -3.6], [0.4, 1.4, 0.8]], low: [[-4.2, 0.8, 3.4], [0.5, 2.1, -2.6]], side: [[3.6, 1.5, 0.6], [-0.8, 1.6, -2.0]], high: [[4.6, 4.5, 4.4], [-0.4, 0.8, -1.8]] } }),
+  parlour: () => ({ bounds: [-4.5, 4.5, -3.6, 4.0, 3.7], light: 'parlour2',
+    spots: { hearth: [-0.7, 0, -2.9], hearthR: [0.9, 0, -2.9], tea: [0.2, 0, 0.6], teaL: [-1.6, 0, 1.5], window: [-3.9, 0, 1.9], piano: [2.5, 0, -2.4], door: [3.9, 0, -2.6], centre: [0.9, 0, 1.3], front: [0, 0, 3.4], sofa: [-2.5, 0.42, 0.2], clock: [-2.6, 0, -3.0] },
+    cams: { wide: [[1.8, 1.45, 3.9], [-0.4, 1.7, -3]], hearth: [[0.9, 1.4, 0.3], [-0.1, 1.6, -3.6]], tea: [[0.8, 1.2, 3.0], [-0.8, 1.1, 0.2]], window: [[-0.6, 1.5, 2.6], [-4.4, 1.8, 1.2]], door: [[0.4, 1.5, 0.4], [4.0, 1.5, -2.8]], low: [[-3.6, 0.8, 3.6], [1.0, 1.8, -2.6]], high: [[4.0, 3.5, 3.7], [-0.8, 0.5, -0.8]] } }),
   street: (o = {}) => { const L = o.length || 26; return { bounds: [-15, 15, -1.3, 12, 9], light: o.night ? 'streetNight' : 'street',
     spots: { centre: [0, 0, 1.5], road: [0, 0, 2.4], cart: [5.4, 0, -0.4], pavementL: [-6, 0.15, -2.6], pavementC: [0, 0.15, -2.6], pavementR: [8, 0.15, -2.6], doorway: [0, 0.15, -3.5] },
     cams: { wide: [[0, 1.7, 9], [0, 2.4, -3.5]], low: [[-7, 0.7, 2.2], [4, 1.6, -2.6]], high: [[2, 6.5, 10], [0, 0.5, -1.5]], pavement: [[-7, 1.6, 1.4], [1, 1.5, -2.6]], close: [[1.2, 1.6, 1.2], [0, 1.6, -2.6]] } }; },
@@ -177,6 +203,29 @@ export const place = (name, x, z, o = {}) => { const LY = SCENE_LAYOUT[name](o),
   return { ...LY, bounds, floor, x, z, at: (k, dx = 0, dz = 0) => { const p = w(Array.isArray(k) ? k : LY.spots[k]); return [p[0] + dx, p[1], p[2] + dz]; }, cam,
     shot: (a, b = a, fov = 40, roll = 0) => { const A = cam(a), B = cam(b); return move(A[0], B[0], A[1], B[1], fov, roll); } }; };
 
+// ---------- full-body acting: act: 'hammer' in a cast entry (castAt fills arms, stance, lean, prop angle for every frame) ----------
+// act: name | { name, prop, per (frames per cycle), f0 (story frame the action starts, for fall / jump / reveal) }. Anything set on the entry itself wins.
+const saw_ = (t) => (t < 0.62 ? smooth(t / 0.62) : 1 - smooth((t - 0.62) / 0.16));   // slow lift, fast strike, a short hold
+export const ACTS = {
+  hammer: (f, i, a) => { const u = saw_(((f + i * 9) % (a.per || 26)) / (a.per || 26)); return { R: arm('swingDown', 'swingUp', u), L: 'hip', stance: 'wide', propR: a.prop || 'sledge', angR: q2(lerp(118, -24, u)), lean: q2(lerp(7, -5, u)) }; },
+  saw: (f, i, a) => { const u = 0.5 + 0.5 * Math.sin((f + i * 5) * 0.45); return { R: arm('hold', 'reach', u), L: 'hip', stance: 'wide', propR: a.prop || 'saw', lean: q2(2 + u * 7) }; },
+  dig: (f, i, a) => { const u = saw_(((f + i * 9) % (a.per || 34)) / (a.per || 34)); return { R: arm('reachDown', 'holdUp', u), L: 'hold', stance: 'crouch', propR: a.prop || 'shovel', angR: q2(lerp(-18, -78, u)), lean: q2(lerp(10, -3, u)) }; },
+  paint: (f, i, a) => { const u = 0.5 + 0.5 * Math.sin((f + i * 5) * 0.3); return { R: arm('reach', 'swingUp', u), L: 'hold', propL: a.prop || 'palette', propR: 'brush', angR: q2(lerp(62, 14, u)), lean: q2(4 * Math.sin(f * 0.15)) }; },
+  write: (f, i, a) => ({ R: 'write', L: 'hold', propR: a.prop || 'quill', angR: q2(9 * Math.sin((f + i * 3) * 0.7)), lean: 3 }),
+  run: (f, i, a) => { const w = q2(((f + i * 4) / (a.per || 15)) % 1), u = 0.5 + 0.5 * Math.sin(w * 6.283); return { stance: 'run', walk: w, R: arm('swingDown', 'holdUp', u), L: arm('holdUp', 'swingDown', u), lean: 11 }; },
+  carry: (f, i, a) => ({ R: 'overhead', L: 'overhead', propB: a.prop || 'crate', walk: walkPh(f, 0.08, i * 0.3), lean: q2(3 * Math.sin(f * 0.25 + i)) }),
+  hold: (f, i, a) => ({ R: 'hug', L: 'hug', propB: a.prop || 'canvas', lean: q2(2 * Math.sin(f * 0.12 + i)) }),
+  push: (f, i, a) => { const u = Math.sin((f + i * 5) * 0.35); return { R: 'push', L: 'push', stance: 'run', walk: q2(((f + i * 4) / 26) % 1), lean: q2(15 + u * 2) }; },
+  phone: (f, i, a) => ({ R: 'ear', propR: a.prop || 'receiver', L: f % 54 < 27 ? 'point' : 'hip', lean: q2(3 * Math.sin(f * 0.2 + i)) }),
+  shout: (f, i, a) => ({ R: 'cup', L: 'cup', stance: 'wide', lean: q2(-3 + 5 * Math.abs(Math.sin(f * 0.22 + i))) }),
+  cheer: (f, i, a) => { const u = 0.5 + 0.5 * Math.sin((f + i * 6) * 0.42); return { R: arm('swingUp', 'overhead', u), L: arm('overhead', 'swingUp', u), stance: 'wide', hop: q(Math.abs(Math.sin((f + i * 6) * 0.21)) * 0.14, 3), squash: q2(-0.03 * u) }; },
+  shiver: (f, i, a) => ({ R: 'cross', L: 'cross', stance: 'crouch', lean: q2(2.4 * Math.sin(f * 1.6 + i)) }),
+  kneel: (f, i, a) => ({ stance: 'kneel', R: 'reach', L: 'hip', lean: q2(3 * Math.sin(f * 0.1)) }),
+  fall: (f, i, a) => { const u = smooth(ramp(f, a.f0 || 0, (a.f0 || 0) + 13)), b = f > (a.f0 || 0) + 13 ? 5 * Math.exp(-(f - (a.f0 || 0) - 13) / 6) * Math.sin((f - (a.f0 || 0)) * 0.9) : 0; return { stance: u > 0.2 ? 'run' : 'stand', walk: 0.1, R: 'overhead', L: 'swingUp', hop: q(0.3 * u, 3), roll: q((84 * u - b) * Math.PI / 180, 3) }; },
+  jump: (f, i, a) => { const u = ramp(f, a.f0 || 0, (a.f0 || 0) + 16); return { stance: u > 0 && u < 1 ? 'crouch' : 'stand', R: 'swingUp', L: 'swingUp', hop: q(Math.sin(Math.PI * u) * 0.45, 3), squash: q2(u >= 1 ? 0.12 * Math.exp(-(f - (a.f0 || 0) - 16) / 4) : 0) }; },
+};
+const actOf = (c, f, i) => { if (!c.act) return null; const a = typeof c.act === 'string' ? { name: c.act } : c.act; return ACTS[a.name](f, i, a); };
+
 // ---------- director: a beat list becomes shots, close-ups and staging (ready-made scenes) ----------
 // beats: [{ f, id, set: LIGHTS key, pl: place handle, cams: [['wide', 'low'], ['high', 'pavement'], ...] or custom [[pos0, look0], [pos1, look1]] pairs,
 //          cut, fov: [a, b], focus: 'who' (sub-shots after the first close in on this actor), keep (inherit the previous beat's cast),
@@ -201,7 +250,7 @@ export const direct = (beats, total, o = {}) => {
       const t = (f - snap[i]) / Math.max(1, snap[n] - snap[i]); return orig[i] + t * (orig[n] - orig[i]); } return f; };
   const unwarp = (g) => { for (let i = orig.length - 1; i >= 0; i--) if (g >= orig[i]) { const n = i + 1 < orig.length ? i + 1 : -1; if (n < 0) return snap[i] + (g - orig[i]);
       const t = (g - orig[i]) / Math.max(1, orig[n] - orig[i]); return snap[i] + t * (snap[n] - snap[i]); } return g; };
-  beats.forEach((b) => { for (const c of Object.values(b.cast || {})) if (c.at && c.at.from) { c.at = { ...c.at, f0: unwarp(c.at.f0), f1: unwarp(c.at.f1) }; } });
+  beats.forEach((b) => { for (const c of Object.values(b.cast || {})) if (c.at && c.at.from) { c.at = { ...c.at, f0: unwarp(c.at.f0), f1: unwarp(c.at.f1) }; } for (const c of Object.values(b.cast || {})) if (c.act && c.act.f0 != null) c.act = { ...c.act, f0: unwarp(c.act.f0) }; });
   // full cast per beat (keep: inherit)
   beats.forEach((b, i) => { if (b.keep && i > 0) b.cast = { ...beats[i - 1].cast, ...(b.cast || {}) }; b.cast ||= {}; b.end = (beats[i + 1]?.f ?? total) - 1; });
   const R3 = (pl, x) => (Array.isArray(x) ? x : pl.at(x));
@@ -278,13 +327,15 @@ export const direct = (beats, total, o = {}) => {
   const segOf = (f) => { let r = SEG[0]; for (const sg of SEG) if (f >= sg.a) r = sg; return r; };
   const beatAt = (f) => { let r = beats[0]; for (const b of beats) if (f >= b.f) r = b; return r; };
   const castAt = (f) => { const b = beatAt(f), out = []; let i = 0;
-    for (const [who, c] of Object.entries(b.cast)) { i++; const pos = [...posOf(b, c, f)], moving = c.at && c.at.from && f > c.at.f0 && f < c.at.f1;
+    for (const [who, c] of Object.entries(b.cast)) { i++; const pos = [...posOf(b, c, f)], base = pos[1], moving = c.at && c.at.from && f > c.at.f0 && f < c.at.f1;
       const ex = Array.isArray(c.expr) ? cyc(f, i, c.expr, c.per || 18) : c.expr || cyc(f, i, ['smile', 'think', 'grin'], 24);
       const opts = { expr: ex, R: c.R ?? (c.still ? 'hang' : cyc(f, i * 3, GEST_R, 26)), L: c.L ?? (c.still ? 'hang' : cyc(f, i * 5 + 2, GEST_L, 30)) };
       if (!c.still && c.L != null && c.R != null && !moving) opts.look = c.look ?? look(f, i * 3, 0.5);   // posed arms: the eyes keep moving
-      if (c.propR) opts.propR = c.propR; if (c.propL) opts.propL = c.propL; if (moving) opts.walk = walkPh(f, 0.09, i * 0.3); if (c.pose) opts.pose = c.pose; if (c.look != null) opts.look = c.look;
+      let acRoll; const ac = actOf(c, f, i); if (ac) { const { hop, roll, ...rest } = ac; Object.assign(opts, rest); if (c.R != null) opts.R = c.R; if (c.L != null) opts.L = c.L; if (hop) pos[1] += hop; acRoll = roll; }
+      for (const k of ['propS', 'propB', 'stance', 'lean', 'angR', 'angL', 'talk', 'headTilt']) if (c[k] != null) opts[k] = typeof c[k] === 'function' ? c[k](f) : c[k];
+      if (c.propR) opts.propR = c.propR; if (c.propL) opts.propL = c.propL; if (moving && !(ac && ac.walk != null)) opts.walk = walkPh(f, 0.09, i * 0.3); if (c.pose) opts.pose = c.pose; if (c.look != null) opts.look = c.look;
       const sh = segOf(f).shift?.[who]; if (sh) { pos[0] += sh[0]; pos[2] += sh[1]; }
-      out.push({ who, fixed: !!(c.fixed || c.still || pos[1] > 0.25 || c.check === false), pos: [pos[0], pos[1] + (c.y || 0), pos[2]], opts, extra: { ...(c.s ? { s: c.s } : {}), ...(c.flip ? { flip: true } : {}), ...(c.check === false ? { check: false } : {}) } }); }
+      out.push({ who, fixed: !!(c.fixed || c.still || base > 0.25 || c.check === false), pos: [pos[0], pos[1] + (c.y || 0), pos[2]], opts, extra: { ...(acRoll ? { roll: acRoll } : {}), ...(c.s ? { s: c.s } : {}), ...(c.flip ? { flip: true } : {}), ...(c.check === false ? { check: false } : {}) } }); }
     return out; };
   return { SEG, castAt, beatAt, warp, unwarp };
 };

@@ -123,5 +123,6 @@ const placeSunShafts = (L) => { sDir.copy(LKU.lkSun.value).normalize().negate();
     s.m.position.copy(s.a).addScaledVector(sDir, s.len / 2); s.m.quaternion.setFromUnitVectors(V3(0, 1, 0), sDir.clone().negate()); s.m.material.uniforms.a.value = s.alpha * Math.min(1, face * 1.6) * k; } };
 anim((W, f) => { updateCloth(f); updateSway(f); updateRopes(f); });
 /** per frame, once the camera is placed: emitter clock, point scale, wind vector, fire lights */
+const setWind = (L) => { WIND.k = L.wind ?? 1; const a = rx(L.windDir ?? 15); WIND.dir.set(Math.cos(a), 0, Math.sin(a)); };   // before the world moves: cloth and ropes read it
 const placeLife = (L, f) => { EMU.t.value = f / 30; EMU.pxScale.value = H / (2 * Math.tan(rx(camera.fov) / 2));
-  WIND.k = L.wind ?? 1; const a = rx(L.windDir ?? 15); WIND.dir.set(Math.cos(a), 0, Math.sin(a)); EMU.wind.value.copy(WIND.dir).multiplyScalar(WIND.k * gust(f / 30) * 1.6); placeFires(f, L); placeSunShafts(L); };
+  setWind(L); EMU.wind.value.copy(WIND.dir).multiplyScalar(WIND.k * gust(f / 30) * 1.6); placeFires(f, L); placeSunShafts(L); };

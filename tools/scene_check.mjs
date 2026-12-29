@@ -6,16 +6,20 @@ const root = path.resolve('web');
 const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': p.endsWith('.js') ? 'text/javascript' : 'text/html' }); fs.createReadStream(p).pipe(s); }).listen(0);
 await new Promise((r) => srv.on('listening', r));
 const br = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
-const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
-pg.on('pageerror', (e) => console.log('ERR', e.message));
-await pg.goto(`http://localhost:${srv.address().port}/index.html`);
-await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
+const page = async (b_) => { const pg = await b_.newPage({ viewport: { width: 1080, height: 1920 } });
+  pg.on('pageerror', (e) => console.log('ERR', e.message));
+  await pg.goto(`http://localhost:${srv.address().port}/index.html`);
+  await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 }); return pg; };
+const pg = await page(br);
 const [total, tempo] = await pg.evaluate(() => [window.TOTAL, window.TEMPO]);
 const [a, b] = range ? range.split('-').map(Number) : [0, total - 1];
 const frames = []; for (let F = a; F <= b; F += every) frames.push(F);
 const open = new Map(), runs = [];
-for (let k = 0; k < frames.length; k += 40) {
-  const res = await pg.evaluate((fs_) => fs_.map((F) => [F, window.checkFrame(F)]), frames.slice(k, k + 40));
+const parts = [], WORKERS = Math.min(4, Math.ceil(frames.length / 80)); let next = 0;   // several browsers check stretches of 40; results are read back in frame order
+const work = async (p) => { for (let k; (k = next) * 40 < frames.length;) { next++; parts[k] = await p.evaluate((fs_) => fs_.map((F) => [F, window.checkFrame(F)]), frames.slice(k * 40, k * 40 + 40)); } };
+const more = Array.from({ length: Math.max(0, WORKERS - 1) }, async () => { const b2 = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] }); try { await work(await page(b2)); } finally { await b2.close(); } });
+await Promise.all([work(pg), ...more]);
+for (const res of parts) {
   for (const [F, list] of res) for (const it of list) { const key = `${it.type}|${it.a}|${it.b}`, r = open.get(key);
     if (r && F - r.to <= every * 3) { r.to = F; r.n++; } else { const nr = { ...it, from: F, to: F, n: 1 }; open.set(key, nr); runs.push(nr); } }
 }

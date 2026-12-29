@@ -24,7 +24,8 @@ Examples:  python tools/make_video.py my_video voice            (shows the cost)
            python tools/make_video.py my_video stills --frames 120,480
            python tools/make_video.py my_video mix final        (re-mix only)
 """
-import math, sys, os, re, json, subprocess, shutil, glob, time
+import math, sys, os, re, json, subprocess, shutil, glob, time, tempfile
+from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools'); PARTS = os.path.join(ROOT, 'engine', 'parts')
 PY = os.path.join(ROOT, '.venv', 'Scripts', 'python.exe') if os.name == 'nt' else os.path.join(ROOT, '.venv', 'bin', 'python')
@@ -52,6 +53,9 @@ def next_dir(base, prefix):
 def step_voice(P, cfg, a):
     cmd = [PY, os.path.join(TOOLS, 'tts.py'), 'script.txt', 'Raw/voice.mp3', '--voice', cfg['voice_id']]
     if os.path.exists(os.path.join(P, 'Raw', 'voice.mp3')) and '--yes' in a: sys.exit('Raw/voice.mp3 already exists: one take per video. Delete it yourself only if the operator asked for a new take.')
+    if '--force-script' not in a:   # RULEBOOK 68: no voice is paid for a script that fails the gate
+        r = subprocess.run([PY, os.path.join(TOOLS, 'script_check.py'), os.path.basename(os.path.normpath(P))], stdin=subprocess.DEVNULL)
+        if r.returncode: sys.exit('script_check did NOT pass: fix script.txt first (RULEBOOK 65-68)')
     os.makedirs(os.path.join(P, 'Raw'), exist_ok=True)
     run(cmd + (['--yes'] if '--yes' in a else []), cwd=P, check=False)
     if '--yes' not in a: print('\n  Voice NOT generated. Tell the operator the cost above, wait for the OK, then re-run with: voice --yes'); sys.exit(0)
@@ -61,9 +65,15 @@ def step_tighten(P, cfg, a):
     for k in ('thr', 'keep', 'speed'):
         if k in t: cmd += [f'--{k}', t[k]]
     run(cmd, cwd=P)
+    if t.get('cut'):   # video.json tighten.cut: [[a, b]] seconds of the tightened voice taken out (whole sentences, silence on both sides)
+        import soundfile as sf, numpy as np
+        f = os.path.join(P, 'Raw', 'voice_tight.wav'); y, sr = sf.read(f)
+        for x, z in sorted(t['cut'], reverse=True): y = np.concatenate([y[:int(x * sr)], y[int(z * sr):]])
+        sf.write(f, y, sr)
 
 def step_timing(P, cfg, a):
     run([PY, os.path.join(TOOLS, 'timing.py'), 'Raw/voice_tight.wav', 'script.txt', '--out', 'work'], cwd=P)
+    run([PY, os.path.join(TOOLS, 'align_words.py'), P])   # script spelling on the measured times
     w = json.load(open(os.path.join(P, 'work', 'words.json'), encoding='utf-8'))
     end = w[-1]['e']; total = int(round((end + 0.3) * 30))
     print(f'\n  {len(w)} words, last word ends {end:.2f} s -> TOTAL = {total} frames ({total / 30:.1f} s; floor for uploads is 61 s)')
@@ -88,7 +98,8 @@ def step_build(P, cfg, a):
     W_ = json.load(open(wj, encoding='utf-8')) if os.path.exists(wj) else []
     open(os.path.join(P, 'web', 'words.js'), 'w', encoding='utf-8').write('export const WORDS = ' + json.dumps([[w['w'], round(w['s'] * 30, 1), round(w['e'] * 30, 1)] for w in W_]) + ';\n')
     shutil.copy(os.path.join(ROOT, 'engine', 'web', 'storykit.js'), os.path.join(P, 'web', 'storykit.js'))
-    pieces = [os.path.join(PARTS, '00_head.js'), os.path.join(PARTS, '08_look.js'), os.path.join(PARTS, '10_mats.js'), os.path.join(PARTS, '20_core.js'), os.path.join(PARTS, '30_lib.js'), os.path.join(PARTS, '35_sets.js'), os.path.join(PARTS, '35_life.js'), os.path.join(PARTS, '36_map.js'), os.path.join(PARTS, '37_scenes.js'),
+    shutil.copy(os.path.join(ROOT, 'engine', 'web', 'acting.js'), os.path.join(P, 'web', 'acting.js'))
+    pieces = [os.path.join(PARTS, '00_head.js'), os.path.join(PARTS, '08_look.js'), os.path.join(PARTS, '10_mats.js'), os.path.join(PARTS, '20_core.js'), os.path.join(PARTS, '30_lib.js'), os.path.join(PARTS, '35_sets.js'), os.path.join(PARTS, '35_life.js'), os.path.join(PARTS, '36_map.js'), os.path.join(PARTS, '37_scenes.js'), os.path.join(PARTS, '38_scenes2.js'),
               os.path.join(P, 'src', 'world.js'), os.path.join(PARTS, '40_post.js'), os.path.join(P, 'src', 'state.js'), os.path.join(PARTS, '50_tail.js'), os.path.join(PARTS, '55_check.js')]
     js = ''.join(open(f, encoding='utf-8').read().rstrip('\n') + '\n' for f in pieces)
     js = js.replace('__TEMPO__', repr(float(cfg.get('tempo', 1))))   # video.json "tempo": 0.75 = 25% slower
@@ -120,9 +131,30 @@ def step_render(P, cfg, a):
     if r.returncode: sys.exit('render failed')
     print(f'  {total} frames in {time.time() - t:.0f} s')
 
+def encode_parts(P, vf, enc, dst, parts):
+    """frames/ -> dst (video only): JPEG reading and filters are single-threaded in ffmpeg, so `parts` stretches run at once and are joined without re-encoding.
+    vf may hold {t}: the start second of the stretch (captions need the real clock)"""
+    n = 0
+    while os.path.exists(os.path.join(P, 'frames', f'f{n:04d}.jpg')): n += 1
+    if not n: sys.exit('no frames to encode: run render first')
+    cuts = [n * i // parts for i in range(parts + 1)]; tmp = tempfile.mkdtemp(prefix='parts_', dir=os.path.join(P, 'work'))
+    def one(i):
+        return subprocess.run([str(x) for x in ['ffmpeg', '-y', '-v', 'error', '-framerate', 30, '-start_number', cuts[i], '-i', 'frames/f%04d.jpg', '-filter_complex', vf.replace('{t}', f'{cuts[i] / 30:.6f}'), '-map', '[v]',
+                               '-frames:v', cuts[i + 1] - cuts[i], *enc, os.path.join(tmp, f'{i}.mp4')]], cwd=P, capture_output=True, text=True, errors='replace')
+    try:
+        with ThreadPoolExecutor(parts) as ex: rs = list(ex.map(one, range(parts)))
+        bad = next((r.stderr[-800:] for r in rs if r.returncode), None)
+        if bad is None:
+            open(os.path.join(tmp, 'list.txt'), 'w').write(''.join(f"file '{i}.mp4'\n" for i in range(parts)))
+            r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, 'list.txt'), '-c', 'copy', os.path.join(P, dst)], capture_output=True, text=True, errors='replace')
+            if r.returncode: bad = r.stderr[-800:]
+        return bad
+    finally: shutil.rmtree(tmp, ignore_errors=True)
+
 def step_qa(P, cfg, a):
     os.makedirs(os.path.join(P, 'work'), exist_ok=True)
-    run(['ffmpeg', '-y', '-v', 'error', '-framerate', 30, '-i', 'frames/f%04d.jpg', '-vf', 'scale=540:960', '-c:v', 'libx264', '-crf', 22, '-pix_fmt', 'yuv420p', 'work/preview.mp4'], cwd=P)
+    bad = encode_parts(P, '[0:v]scale=540:960[v]', ['-c:v', 'libx264', '-crf', 22, '-pix_fmt', 'yuv420p', '-threads', 3], 'work/preview.mp4', 6)
+    if bad: sys.exit('preview failed: ' + bad)
     r = out([PY, os.path.join(TOOLS, 'study', 'qa_motion.py'), 'work/preview.mp4'], cwd=P); print(r.stdout[-2500:], r.stderr[-800:])
     if 'RESULT: PASS' not in r.stdout: print('  QA did NOT pass: add story actions, reactors, background life or faster composition changes (not just more camera).')
 
@@ -141,10 +173,16 @@ def step_final(P, cfg, a):
     os.makedirs(os.path.join(P, 'Rendered'), exist_ok=True)
     name = cfg.get('name', os.path.basename(P)); dst = os.path.join('Rendered', f'{name}.mp4'); k = 2
     while os.path.exists(os.path.join(P, dst)): dst = os.path.join('Rendered', f'{name}_v{k}.mp4'); k += 1
-    vf = "[0:v]format=gbrp,split[a][b];[b]curves=all='0/0 0.5/0 1/1',gblur=sigma=20[g];[a][g]blend=all_mode=screen:all_opacity=0.4,format=yuv420p,ass=captions.ass:fontsdir=fonts[v]"
-    run(['ffmpeg', '-y', '-v', 'error', '-framerate', 30, '-i', 'frames/f%04d.jpg', '-i', 'mix.wav', '-filter_complex', vf, '-map', '[v]', '-map', '1:a',
-         '-c:v', 'libx264', '-preset', 'medium', '-crf', 18, '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', dst], cwd=P)
-    r = out(['ffmpeg', '-hide_banner', '-i', dst, '-af', 'ebur128=peak=true', '-f', 'null', '-'], cwd=P)
+    vf = "[0:v]format=gbrp,split[a][b];[b]curves=all='0/0 0.5/0 1/1',gblur=sigma=20[g];[a][g]blend=all_mode=screen:all_opacity=0.4,format=yuv420p,setpts=PTS+{t}/TB,ass=captions.ass:fontsdir=fonts,setpts=PTS-STARTPTS[v]"
+    # the graphics card encodes (VMAF 99.7 against 99.5 for x264 crf 18, file about 25% bigger); without NVENC, x264 as before
+    nv = ['-c:v', 'h264_nvenc', '-preset', 'p7', '-tune', 'hq', '-rc', 'vbr', '-b:v', 0, '-cq', 23, '-profile:v', 'high', '-spatial-aq', 1, '-temporal-aq', 1, '-rc-lookahead', 32, '-bf', 3, '-b_ref_mode', 'middle']
+    bad = encode_parts(P, vf, nv, 'work/video.mp4', 4)
+    if bad:
+        print('  NVENC not available, using x264'); bad = encode_parts(P, vf, ['-c:v', 'libx264', '-preset', 'medium', '-crf', 18], 'work/video.mp4', 1)
+        if bad: sys.exit('final video failed: ' + bad)
+    run(['ffmpeg', '-y', '-v', 'error', '-i', 'work/video.mp4', '-i', 'mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', dst], cwd=P)
+    os.remove(os.path.join(P, 'work', 'video.mp4'))
+    r = out(['ffmpeg', '-hide_banner', '-i', dst, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], cwd=P)
     I = re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr); pk = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r.stderr)
     print(f'  -> {dst}   loudness {I[-1] if I else "?"} LUFS (target -14), true peak {pk[-1] if pk else "?"} dBTP (max -2)')
 
@@ -160,9 +198,15 @@ def main():
         if s not in STEPS and s not in PRE: sys.exit(f'unknown step "{s}". Steps: {" ".join(STEPS)}; shortcuts: audio look finish')
     steps = {t for s in words for t in PRE.get(s, [s])}
     if not steps: sys.exit(__doc__)
+    qa = None   # QA only reports (it never stops the video), so it runs beside mix and final
     for s in STEPS:
-        if s in steps:
-            print(f'\n== {s}'); globals()[f'step_{s}'](P, cfg, a)
+        if s == 'qa' and 'qa' in steps and steps & {'mix', 'final'}:
+            qa = subprocess.Popen([PY, os.path.abspath(__file__), P, 'qa'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
+        elif s in steps:
+            print(f'\n== {s}', flush=True); globals()[f'step_{s}'](P, cfg, a)
+    if qa:
+        print(qa.communicate()[0].decode('utf-8', 'replace').replace('\nall done.', '').rstrip())
+        if qa.returncode: sys.exit('QA could not run (see above); the video itself is done')
     print('\nall done.')
 
 if __name__ == '__main__':

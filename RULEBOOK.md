@@ -234,3 +234,24 @@ shade), rim (edge light against the sun), cloudShadow (clouds drifting over the 
 sunShaft() through windows and between roofs). Big stone work is real geometry (mergeBoxes: pyramid courses, obelisk blocks, castle
 stones); stones that only stand out of a wall use flatNd so they catch light without filling the wall with ink.
 
+## 65. The hook is an impossible action, never a date (measured, 22 Dec 2026)
+Mean retention of our first six videos in this style: 116% at 3 s, 110% at 5 s, 89% at 10 s, 70% at 20 s, 63% at 30 s, 38% at the end.
+All of them opened with "In [year]". The first sentence is now somebody doing something, plus the part that cannot be true.
+The year comes later, once. The story object is on screen at frame 0, large.
+
+## 66. Seconds 5 to 20: a second surprise, not a biography
+This is where most viewers leave. The second sentence adds a new surprise. By 10 s something goes wrong or somebody doubts the hero.
+Who the person was is told in half a sentence, attached to an action.
+
+## 67. Pace, dialogue and jokes
+About 3.5 words per second: few full stops, at most 9 written pauses. At least one spoken line (better two or three) and a joke about every 10 s.
+A spoken line is a documented quote, or the question the viewer is asking. Never invent words for a real, named person.
+
+## 68. No mould
+Do not repeat "You see", "Wait" and "Today" from video to video (one at most). Change the structure between neighbours, and make the last line
+send the viewer back to the first. **`python tools/script_check.py <slug>` must pass before any voice is paid for** (`make_video.py <slug> voice` runs it).
+
+## 69. Bodies act, silhouettes differ
+Use `act` (docs/10_SCENES.md) so people hammer, carry, run, kneel or phone instead of standing with an arm up. The story object is drawn about
+1.5 times larger than life (`propS`). The lead has a colour and a silhouette nobody else has (`build`, `cape`, `skirt`, hat). Props fit the period.
+Run `node tools/cast_sheet.mjs <slug>` and show the sheet before building. Do not use the same set in two neighbouring videos.
