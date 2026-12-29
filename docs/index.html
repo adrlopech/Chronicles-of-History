@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Chronicles of History | True stories, drawn alive</title>
-<meta name="description" content="One-minute true history stories: real people, real tricks, real twists. 2D bean-headed characters acting inside inked 3D sets, narrated in one continuous camera flight. New every Monday, Wednesday and Friday on YouTube and TikTok.">
-<meta name="theme-color" content="#140B04">
+<meta name="description" content="One-minute true history stories: real people, real tricks, real twists. bean-headed characters in inked 3D sets. New every Monday, Wednesday and Friday on YouTube and TikTok.">
+<meta name="theme-color" content="#140b04">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://adrlopech.github.io/Chronicles-of-History/">
@@ -22,402 +22,92 @@
 <meta name="twitter:image" content="https://adrlopech.github.io/Chronicles-of-History/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"The Chronicles of History","url":"https://adrlopech.github.io/Chronicles-of-History/","logo":"https://adrlopech.github.io/Chronicles-of-History/logo.png","description":"One-minute true history stories, drawn alive.","sameAs":["https://www.youtube.com/@chroniclesofhistorytv","https://www.tiktok.com/@chroniclesofhistorytv","https://github.com/adrlopech/Chronicles-of-History"]}</script>
 <link rel="preload" href="assets/fonts/LilitaOne.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="v2.css?v=5">
-<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<link rel="preload" href="assets/planet.webp" as="image">
+<link rel="stylesheet" href="home.css?v=8">
+<noscript><style>.wk-head, .time, .season, .wk-tabs, .wk-list, .count { display: none; }</style></noscript>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#time">Skip to the stories</a>
 
 <header class="top">
   <nav aria-label="Main">
-    <a href="#" class="brand">
-      <img src="logo.png" alt="" width="42" height="42">
-      <span>The Chronicles <b>of History</b></span>
-    </a>
+    <a href="#top" class="brand"><img src="logo.png" alt="" width="40" height="40"><span>The Chronicles <b>of History</b></span></a>
     <ul id="menu">
-      <li><a href="#week">This week</a></li>
-      <li><a href="#cast">The Cast</a></li>
-      <li><a href="#made">How it's made</a></li>
-      <li><a href="#episodes">Archive</a></li>
+      <li><a href="#time">Stories</a></li>
+      <li><a href="#made">How it’s made</a></li>
+      <li><a href="#week">Schedule</a></li>
+      <li><a href="#episodes">First season</a></li>
       <li><a href="presskit.html">Press kit</a></li>
     </ul>
-    <div class="nav-actions">
-      <a class="btn sm red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">▶ Watch</a>
-      <button class="burger" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
-    </div>
+    <a class="btn red sm" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener">Watch</a>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
   </nav>
 </header>
 
+<!-- The scroll drives everything (home.js). Without JavaScript or with reduced motion every scene is a plain, readable page. Images: tools/site_assets.py -->
 <main id="main">
-  <!-- HERO: YouTube Banner Gilt Frame + Historical Skyline + V2 Cover Lockup & Sticker Parade -->
-  <section class="hero">
-    <div class="rays" aria-hidden="true"></div>
-    <div class="hero-sun" aria-hidden="true"></div>
-    <div class="gilt-frame" aria-hidden="true"></div>
-    <span class="gilt-corner tl" aria-hidden="true"></span>
-    <span class="gilt-corner tr" aria-hidden="true"></span>
-    <span class="gilt-corner bl" aria-hidden="true"></span>
-    <span class="gilt-corner br" aria-hidden="true"></span>
-
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <a class="next-pill" href="#week">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="next-pill-text"><b>6 new V2 stories</b> · Mon / Wed / Fri</span>
-        </a>
-
-        <div class="hero-brand-row">
-          <div class="medallion">
-            <img src="logo.png" alt="The Chronicler emblem" width="76" height="76">
-          </div>
-          <p class="kicker">Real people · <span>Real tricks</span> · Real twists</p>
-        </div>
-
-        <h1>
-          <span class="line-top">True history,</span>
-          <span class="cover-pill">Drawn alive.</span>
-        </h1>
-
-        <p class="scroll-note">
-          One-minute stories from the past that sound made up and aren't.
-          <strong>2D bean-headed characters</strong> act inside <strong>inked 3D sets</strong> in one continuous camera flight—narrated, bold-captioned, and fact-checked.
-        </p>
-
-        <div class="ctas">
-          <a class="btn red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">▶ Watch on YouTube</a>
-          <a class="btn gold" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener">♪ Follow on TikTok</a>
-          <a class="btn ghost" href="chronicles.ics">↓ Calendar (.ics)</a>
-        </div>
-
-        <p class="rhythm-line">
-          <span class="rhythm-badge">V2 SEASON</span>
-          Every Monday, Wednesday &amp; Friday · 16:00 &amp; 22:00 UTC · 6 stories a week
-        </p>
-      </div>
-
-      <div class="hero-deck">
-        <div class="deck-stage" id="deck" aria-label="Featured V2 episode covers"></div>
-      </div>
-    </div>
-
-    <div class="hero-stage-floor">
-      <!-- Inked historical skyline inspired by the @chroniclesofhistorytv YouTube banner -->
-      <div class="skyline" aria-hidden="true">
-        <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <g stroke="#140b04" stroke-width="2.5" stroke-linejoin="round">
-            <!-- Distant silhouette hills / ruins -->
-            <polygon points="110,232 195,120 280,232" fill="#7c562c" opacity=".55"/>
-            <polygon points="215,232 275,152 335,232" fill="#6b4822" opacity=".5"/>
-            <!-- Egyptian Obelisk -->
-            <polygon points="34,232 42,48 56,28 70,48 78,232" fill="#b48a52"/>
-            <polygon points="42,48 56,28 70,48" fill="#e6b856"/>
-            <!-- Greek Parthenon -->
-            <polygon points="190,118 335,72 480,118" fill="#d9b478"/>
-            <polygon points="212,114 335,81 458,114" fill="#a86d42"/>
-            <rect x="200" y="118" width="270" height="14" fill="#c79e60"/>
-            <rect x="210" y="132" width="24" height="90" fill="#dfc18a"/>
-            <rect x="255" y="132" width="24" height="90" fill="#dfc18a"/>
-            <rect x="300" y="132" width="24" height="90" fill="#dfc18a"/>
-            <rect x="345" y="132" width="24" height="90" fill="#dfc18a"/>
-            <rect x="390" y="132" width="24" height="90" fill="#dfc18a"/>
-            <rect x="435" y="132" width="24" height="90" fill="#dfc18a"/>
-            <rect x="192" y="222" width="286" height="12" fill="#9c733d"/>
-            <!-- Roman Colosseum -->
-            <rect x="520" y="146" width="270" height="86" rx="4" fill="#be955c"/>
-            <g fill="#2b180a">
-              <rect x="536" y="158" width="18" height="24" rx="9"/><rect x="568" y="158" width="18" height="24" rx="9"/>
-              <rect x="600" y="158" width="18" height="24" rx="9"/><rect x="632" y="158" width="18" height="24" rx="9"/>
-              <rect x="664" y="158" width="18" height="24" rx="9"/><rect x="696" y="158" width="18" height="24" rx="9"/>
-              <rect x="728" y="158" width="18" height="24" rx="9"/><rect x="760" y="158" width="18" height="24" rx="9"/>
-              <rect x="536" y="196" width="18" height="26" rx="9"/><rect x="568" y="196" width="18" height="26" rx="9"/>
-              <rect x="600" y="196" width="18" height="26" rx="9"/><rect x="632" y="196" width="18" height="26" rx="9"/>
-              <rect x="664" y="196" width="18" height="26" rx="9"/><rect x="696" y="196" width="18" height="26" rx="9"/>
-              <rect x="728" y="196" width="18" height="26" rx="9"/><rect x="760" y="196" width="18" height="26" rx="9"/>
-            </g>
-            <!-- Clock Tower -->
-            <rect x="752" y="102" width="52" height="130" fill="#a87c45"/>
-            <polygon points="746,102 778,64 810,102" fill="#8b4d24"/>
-            <circle cx="778" cy="128" r="16" fill="#f3e6c8"/>
-            <line x1="778" y1="128" x2="778" y2="117" stroke-width="2.5"/>
-            <line x1="778" y1="128" x2="786" y2="132" stroke-width="2.5"/>
-            <!-- Medieval Cathedral -->
-            <rect x="845" y="128" width="144" height="104" fill="#9c7344"/>
-            <polygon points="845,128 872,66 899,128" fill="#7c3f1c"/>
-            <polygon points="935,128 962,66 989,128" fill="#7c3f1c"/>
-            <polygon points="894,148 917,112 940,148" fill="#8b4d24"/>
-            <circle cx="917" cy="166" r="17" fill="#c7472f"/>
-            <path d="M902,232 L902,202 A15,15 0 0 1 932,202 L932,232 Z" fill="#2b180a"/>
-            <!-- Dutch Windmill with rotating sails -->
-            <polygon points="1032,232 1048,144 1084,144 1100,232" fill="#6b3e1d"/>
-            <g class="blades">
-              <rect x="1062" y="92" width="8" height="104" rx="2" fill="#ead8b0"/>
-              <rect x="1014" y="140" width="104" height="8" rx="2" fill="#ead8b0"/>
-              <circle cx="1066" cy="144" r="7" fill="#d9a441"/>
-            </g>
-            <!-- Striped Lighthouse -->
-            <polygon points="1164,232 1174,116 1196,116 1206,232" fill="#ead8b0"/>
-            <polygon points="1171,148 1199,148 1201,172 1169,172" fill="#c7472f"/>
-            <polygon points="1167,194 1203,194 1205,214 1165,214" fill="#c7472f"/>
-            <polygon points="1168,116 1185,84 1202,116" fill="#2b180a"/>
-            <!-- Japanese Pagoda -->
-            <rect x="1286" y="106" width="76" height="126" fill="#6b351b"/>
-            <polygon points="1248,200 1324,180 1400,200" fill="#8d4123"/>
-            <polygon points="1256,166 1324,148 1392,166" fill="#8d4123"/>
-            <polygon points="1264,134 1324,116 1384,134" fill="#8d4123"/>
-            <polygon points="1274,102 1324,78 1374,102" fill="#8d4123"/>
-            <line x1="1324" y1="78" x2="1324" y2="48" stroke="#e6b856" stroke-width="3.5"/>
-            <!-- Ground rule -->
-            <rect x="0" y="228" width="1440" height="14" fill="#140b04"/>
-          </g>
-        </svg>
-      </div>
-      <div class="parade" id="parade" aria-label="V2 episode characters — click any character to inspect"></div>
-    </div>
-  </section>
-
-  <!-- COMIC MARQUEE RIBBON -->
-  <div class="ribbon" aria-hidden="true">
-    <div class="ribbon-track">
-      <span>
-        <b>★</b> 1822 GREGOR MACGREGOR · HE SOLD A FAKE COUNTRY <b>★</b> 1904 CLEVER HANS · THE GENIUS HORSE? <b>★</b> 1770 THE MECHANICAL TURK · THIS ROBOT BEAT NAPOLEON <b>★</b> 1835 THE MOON BAT-MAN · NEWSPAPER FOUND BAT-MEN <b>★</b> 1961 VEGAS PROFESSORS · A SECRET COMPUTER VS ROULETTE <b>★</b> 1917 COTTINGLEY COUSINS · TWO GIRLS PHOTOGRAPHED FAIRIES <b>★</b> 1955 COLONEL HARRY SHOUP · A WRONG NUMBER MADE THE MILITARY <b>★</b> 1939 RUDOLPH · RUDOLPH WAS INVENTED TO SAVE <b>★</b> 1843 CHARLES DICKENS · DICKENS WAS BROKE WHEN HE WROTE <b>★</b> 1843 HENRY COLE · THE FIRST CHRISTMAS CARD <b>★</b> 1965 THE GEMINI 6 CREW · ASTRONAUTS REPORTED AN OBJECT FROM <b>★</b> 1647 THE PURITAN PARLIAMENT · THE YEAR ENGLAND BANNED <b>★</b> 1906 WILHELM VOIGT · A SHOEMAKER ARRESTED A MAYOR <b>★</b> 1671 COLONEL THOMAS BLOOD · HE STOLE THE CROWN JEWELS <b>★</b> 1925 ALVES REIS · HE ORDERED REAL MONEY <b>★</b> 1910 THE "PRINCE OF ABYSSINIA" · FAKE PRINCES FOOLED THE NAVY <b>★</b> 1872 ARNOLD & SLACK · A BAG OF FAKE DIAMOND FIELDS <b>★</b> 1869 GEORGE HULL · A 10-FOOT STONE GIANT
-      </span>
-      <span>
-        <b>★</b> 1822 GREGOR MACGREGOR · HE SOLD A FAKE COUNTRY <b>★</b> 1904 CLEVER HANS · THE GENIUS HORSE? <b>★</b> 1770 THE MECHANICAL TURK · THIS ROBOT BEAT NAPOLEON <b>★</b> 1835 THE MOON BAT-MAN · NEWSPAPER FOUND BAT-MEN <b>★</b> 1961 VEGAS PROFESSORS · A SECRET COMPUTER VS ROULETTE <b>★</b> 1917 COTTINGLEY COUSINS · TWO GIRLS PHOTOGRAPHED FAIRIES <b>★</b> 1955 COLONEL HARRY SHOUP · A WRONG NUMBER MADE THE MILITARY <b>★</b> 1939 RUDOLPH · RUDOLPH WAS INVENTED TO SAVE <b>★</b> 1843 CHARLES DICKENS · DICKENS WAS BROKE WHEN HE WROTE <b>★</b> 1843 HENRY COLE · THE FIRST CHRISTMAS CARD <b>★</b> 1965 THE GEMINI 6 CREW · ASTRONAUTS REPORTED AN OBJECT FROM <b>★</b> 1647 THE PURITAN PARLIAMENT · THE YEAR ENGLAND BANNED <b>★</b> 1906 WILHELM VOIGT · A SHOEMAKER ARRESTED A MAYOR <b>★</b> 1671 COLONEL THOMAS BLOOD · HE STOLE THE CROWN JEWELS <b>★</b> 1925 ALVES REIS · HE ORDERED REAL MONEY <b>★</b> 1910 THE "PRINCE OF ABYSSINIA" · FAKE PRINCES FOOLED THE NAVY <b>★</b> 1872 ARNOLD & SLACK · A BAG OF FAKE DIAMOND FIELDS <b>★</b> 1869 GEORGE HULL · A 10-FOOT STONE GIANT
-      </span>
-    </div>
-  </div>
-
-  <!-- SECTION 1: THIS WEEK -->
-  <section id="week" class="band parchment">
-    <div class="wrap">
-      <div class="week-top rv">
-        <div>
-          <div class="tag-row">
-            <span class="eyebrow">Release calendar</span>
-            <h2 class="tag blue">This week</h2>
-          </div>
-          <p class="sub" style="margin-bottom:0">Two new V2 stories every Monday, Wednesday and Friday, with comic-sticker covers and continuous 3D camera flights. Every release time converts automatically to your time zone.</p>
-        </div>
-
-        <div class="drop-card" aria-live="polite">
-          <div class="drop-head">
-            <span>Next episode countdown</span>
-            <span class="drop-tz" id="drop-tz">Local time</span>
-          </div>
-          <div class="cd-grid">
-            <div class="cd-box"><b id="cd-d">00</b><span>Days</span></div>
-            <div class="cd-box"><b id="cd-h">00</b><span>Hours</span></div>
-            <div class="cd-box"><b id="cd-m">00</b><span>Mins</span></div>
-            <div class="cd-box"><b id="cd-s">00</b><span>Secs</span></div>
-          </div>
-          <p class="cd-next" id="cd-next">Loading schedule…</p>
-        </div>
-      </div>
-
-      <div class="week-strip rv" id="week-strip" aria-label="Weekly release rhythm"></div>
-      <div class="filters week-tabs rv" id="week-tabs" aria-label="Choose a week"></div>
-      <div class="covers rv" id="covers"></div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: INTERACTIVE V2 CAST STAGE -->
-  <section id="cast" class="band dark">
-    <div class="wrap">
-      <div class="tag-row center rv">
-        <span class="eyebrow">New V2 cast &amp; cover look</span>
-        <h2 class="tag purple">Meet the cast</h2>
-      </div>
-      <p class="sub center rv">Click any character below to preview their comic sunburst palette, die-cut sticker hero, year stamp, and cover art.</p>
-
-      <div class="cast-stage rv" id="cast-stage">
-        <div class="cast-rays" aria-hidden="true"></div>
-        <div class="cast-glow" aria-hidden="true"></div>
-
-        <div class="cast-inner">
-          <div class="cast-hero-box" id="cast-hero-box">
-            <img id="cast-char-img" src="assets/cast/poyais.webp" alt="Gregor MacGregor">
-            <div class="stage-star" id="cast-star"></div>
-          </div>
-
-          <div class="cast-info">
-            <p class="cast-top" id="cast-top">HE SOLD A</p>
-            <h3 class="cast-banner" id="cast-banner">FAKE COUNTRY</h3>
-            <p class="cast-sub" id="cast-sub">AND 250 PEOPLE SAILED THERE</p>
-            <p class="cast-desc" id="cast-desc">A Scottish adventurer invented the imaginary kingdom of Poyais, sold its government bonds in London, and sent 250 settlers sailing toward a paradise that did not exist.</p>
-            <div class="cast-meta">
-              <a class="btn gold" id="cast-watch" href="https://youtu.be/p2jIZhYD9JA" target="_blank" rel="noopener">▶ Watch Episode</a>
-              <span class="rhythm-line" id="cast-when" style="margin:0">Scheduled this week</span>
-            </div>
-          </div>
-
-          <a class="cast-cover-thumb" id="cast-thumb" href="https://youtu.be/p2jIZhYD9JA" target="_blank" rel="noopener" aria-label="Open episode cover on YouTube">
-            <img id="cast-thumb-img" src="assets/week/poyais.jpg" alt="Poyais cover" width="540" height="960">
-          </a>
-        </div>
-
-        <div class="cast-tabs" id="cast-tabs" role="tablist" aria-label="Select a character"></div>
+  <!-- 1 The Chronicler walks round the planet of history, reaches the Tower, and the picture opens into the Short -->
+  <section id="top" class="planet" aria-label="The Chronicles of History">
+    <div class="pin">
+      <div class="sky" aria-hidden="true"><div class="stars"><i class="shoot"></i><i class="shoot"></i><i class="shoot"></i></div><div class="burst"></div><div class="orb"></div><i class="cloud k0"><svg viewBox="0 0 220 90" aria-hidden="true"><path d="M30 80Q4 78 8 56 12 36 36 40 40 10 74 12 98 14 104 32 122 14 146 24 164 32 162 48 200 42 208 62 210 80 186 80Z"/></svg></i><i class="cloud k1"><svg viewBox="0 0 220 90" aria-hidden="true"><path d="M30 80Q4 78 8 56 12 36 36 40 40 10 74 12 98 14 104 32 122 14 146 24 164 32 162 48 200 42 208 62 210 80 186 80Z"/></svg></i><i class="cloud k2"><svg viewBox="0 0 220 90" aria-hidden="true"><path d="M30 80Q4 78 8 56 12 36 36 40 40 10 74 12 98 14 104 32 122 14 146 24 164 32 162 48 200 42 208 62 210 80 186 80Z"/></svg></i><i class="cloud k3"><svg viewBox="0 0 220 90" aria-hidden="true"><path d="M30 80Q4 78 8 56 12 36 36 40 40 10 74 12 98 14 104 32 122 14 146 24 164 32 162 48 200 42 208 62 210 80 186 80Z"/></svg></i></div>
+      <div class="hero-copy"><h1><span>True history,</span> <mark>drawn alive</mark></h1></div>
+      <ol class="eras" aria-label="Some of the stories"><li class="lock" data-a="30"><b class="yr">1810</b><p class="l1">ONE PRANK</p><p class="l2">JAMMED LONDON</p><p class="l3">4,000 LETTERS FOR ONE COIN</p></li><li class="lock" data-a="60"><b class="yr">1647</b><p class="l1">THE YEAR</p><p class="l2">ENGLAND BANNED</p><p class="l3">CHRISTMAS</p></li><li class="lock" data-a="90"><b class="yr">1869</b><p class="l1">A 10-FOOT</p><p class="l2">STONE GIANT</p><p class="l3">WAS BURIED ON A FARM ON PURPOSE</p></li><li class="lock" data-a="120"><b class="yr">1910</b><p class="l1">FAKE PRINCES</p><p class="l2">FOOLED THE NAVY</p><p class="l3">AND ONE WAS VIRGINIA WOOLF</p></li><li class="lock" data-a="150"><b class="yr">1915</b><p class="l1">THE NAVY BUILT</p><p class="l2">A WOODEN WARSHIP</p><p class="l3">AND A U-BOAT FELL FOR IT</p></li><li class="lock" data-a="180"><b class="yr">1965</b><p class="l1">ASTRONAUTS REPORTED</p><p class="l2">AN OBJECT FROM</p><p class="l3">THE NORTH POLE</p></li><li class="lock" data-a="210"><b class="yr">1960</b><p class="l1">MISSILE ALERT!</p><p class="l2">IT WAS THE MOON</p><p class="l3">99.9% SURE OF AN ATTACK</p></li><li class="lock" data-a="240"><b class="yr">1843</b><p class="l1">DICKENS WAS BROKE</p><p class="l2">WHEN HE WROTE</p><p class="l3">A CHRISTMAS CAROL</p></li><li class="lock" data-a="270"><b class="yr">1822</b><p class="l1">HE SOLD A</p><p class="l2">FAKE COUNTRY</p><p class="l3">AND 250 PEOPLE SAILED THERE</p></li><li class="lock" data-a="300"><b class="yr">1770</b><p class="l1">THIS ROBOT BEAT</p><p class="l2">NAPOLEON</p><p class="l3">...BUT A MAN WAS INSIDE</p></li><li class="lock" data-a="330"><b class="yr">1927</b><p class="l1">HE GOT A DEGREE</p><p class="l2">HE NEVER EXISTED</p><p class="l3">AND THEN HE WENT TO WAR</p></li><li class="lock" data-a="360"><b class="yr">1671</b><p class="l1">HE STOLE</p><p class="l2">THE CROWN JEWELS</p><p class="l3">AND THE KING GAVE HIM LAND</p></li></ol>
+      <div class="lens" aria-hidden="true"><div class="globe"><img class="ball" src="assets/planet.webp" alt="" width="2200" height="2200" fetchpriority="high"><span class="who" style="--a:43deg"><img src="assets/cast/berners_street.webp" alt="" width="270" height="640" decoding="async"></span><span class="who" style="--a:73deg"><img src="assets/cast/christmas_ban.webp" alt="" width="231" height="640" decoding="async"></span><span class="who" style="--a:104deg"><img src="assets/cast/diamond_hoax.webp" alt="" width="297" height="640" decoding="async"></span><span class="who" style="--a:136deg"><img src="assets/cast/dreadnought_hoax.webp" alt="" width="213" height="640" decoding="async"></span><span class="who" style="--a:167deg"><img src="assets/cast/fake_warship.webp" alt="" width="366" height="640" decoding="async"></span><span class="who" style="--a:195deg"><img src="assets/cast/norad_santa.webp" alt="" width="317" height="640" decoding="async"></span><span class="who" style="--a:224deg"><img src="assets/cast/moon_alarm.webp" alt="" width="258" height="640" decoding="async"></span><span class="who" style="--a:255deg"><img src="assets/cast/rudolph.webp" alt="" width="560" height="640" decoding="async"></span><span class="who" style="--a:285deg"><img src="assets/cast/poyais.webp" alt="" width="251" height="520" decoding="async"></span><span class="who" style="--a:315deg"><img src="assets/cast/koepenick.webp" alt="" width="261" height="640" decoding="async"></span><span class="who" style="--a:345deg"><img src="assets/cast/clever_hans.webp" alt="" width="425" height="520" decoding="async"></span><span class="who" style="--a:374deg"><img src="assets/cast/crown_jewels.webp" alt="" width="222" height="640" decoding="async"></span></div><div class="chron"></div></div>
+      <div class="hero-foot"><div class="btns"><a class="btn red" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn ink" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener">Follow on TikTok</a></div><a class="next" href="#week" data-next>New stories every Mon, Wed and Fri</a></div>
+      <div class="film">
+        <h2 class="sr">He stole the Crown Jewels: the Short, played by your scroll</h2>
+        <canvas aria-hidden="true"></canvas>
+        <ol class="beats">
+          <li class="beat"><picture><source media="(max-width: 700px)" srcset="assets/film/p0.webp"><img src="assets/film/w0.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><h3 class="lock"><span class="l1">Tower of London, 1671</span> <span class="l2">A thief</span> <span class="l3">dressed as a priest</span></h3></li>
+          <li class="beat"><picture><source media="(max-width: 700px)" srcset="assets/film/p1.webp"><img src="assets/film/w1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><h3 class="lock"><span class="l1">He brings</span> <span class="l2">white gloves</span> <span class="l3">for the jewel keeper’s wife</span></h3></li>
+          <li class="beat"><picture><source media="(max-width: 700px)" srcset="assets/film/p2.webp"><img src="assets/film/w2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><h3 class="lock"><span class="l1">Then he brings</span> <span class="l2">a mallet</span> <span class="l3">and flattens the crown</span></h3></li>
+          <li class="beat"><picture><source media="(max-width: 700px)" srcset="assets/film/p3.webp"><img src="assets/film/w3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><h3 class="lock"><span class="l1">The alarm!</span> <span class="l2">Run</span> <span class="l3">the crown falls out at the gate</span></h3></li>
+          <li class="beat"><picture><source media="(max-width: 700px)" srcset="assets/film/p4.webp"><img src="assets/film/w4.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><h3 class="lock"><span class="l1">King Charles II</span> <span class="l2">wants to see him</span> <span class="l3">in person</span></h3></li>
+          <li class="beat"><picture><source media="(max-width: 700px)" srcset="assets/film/p5.webp"><img src="assets/film/w5.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><h3 class="lock"><span class="l1">His punishment?</span> <span class="l2">Land in Ireland</span> <span class="l3">worth £500 a year</span></h3></li>
+        </ol>
+        <a class="story-link" href="https://youtu.be/brD8RoJ5uNk" target="_blank" rel="noopener">Watch it with sound</a>
+        <div class="reel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: HOW V2 IS MADE -->
-  <section id="made" class="band parchment">
-    <div class="wrap">
-      <div class="tag-row rv">
-        <span class="eyebrow">The V2 video engine</span>
-        <h2 class="tag red">How it's made</h2>
-      </div>
-      <p class="sub rv">Every V2 episode runs through one open-source pipeline on a single home PC—combining hand-coded 2D cartoon acting with inked 3D camera worlds.</p>
+  <!-- 2 A giant comic strip: every story in its own world, in the order they happened. Filled from data/schedule.json -->
+  <section id="time" class="time" aria-labelledby="time-h">
+    <div class="pin"><h2 id="time-h" class="sr">Every story, in the order it happened</h2><div class="walk"><ol class="track"></ol></div><div class="jumps" role="group" aria-label="Jump to a century"></div></div>
+  </section>
 
-      <ol class="steps rv">
-        <li>
-          <span class="step-num" style="--s-bg:var(--pop-red);--s-fg:#fff">1</span>
-          <h3>A checked true story</h3>
-          <p>Real people, real tricks, real twists. Every date, name, and claim is verified against sources before a single line is written. Zero invented quotes.</p>
-          <span class="step-pill">Facts first · 62–80 s script</span>
-        </li>
-        <li>
-          <span class="step-num" style="--s-bg:var(--pop-blue);--s-fg:#fff">2</span>
-          <h3>One voice, word-timed</h3>
-          <p>Recorded in a single narrated take, tightened for pace, and aligned word-by-word with Whisper so every gag, caption, and camera beat lands on the exact word.</p>
-          <span class="step-pill">ElevenLabs + Whisper sync</span>
-        </li>
-        <li>
-          <span class="step-num" style="--s-bg:var(--pop-yellow);--s-fg:var(--ink)">3</span>
-          <h3>2D cast in inked 3D sets</h3>
-          <p>Bean-headed 2D characters in period costumes act inside inked three.js &amp; Blender EEVEE sets. The camera glides through doors and lenses instead of cutting.</p>
-          <span class="step-pill">≤ 2 hard cuts · continuous flight</span>
-        </li>
-        <li>
-          <span class="step-num" style="--s-bg:var(--pop-green);--s-fg:var(--ink)">4</span>
-          <h3>QA, mix &amp; comic cover</h3>
-          <p>Automated motion checks catch frozen beats, audio mixes to −14 LUFS with big 1–2 word captions, and the cover engine stamps the sunburst, sticker hero, and year badge.</p>
-          <span class="step-pill">−14 LUFS · 1080×1920 30 fps</span>
-        </li>
-      </ol>
-
-      <ul class="stats rv" aria-label="V2 episode specifications">
-        <li><b>62–80 s</b><span>Episode length</span></li>
-        <li><b>≤ 2</b><span>Hard cuts max</span></li>
-        <li><b>30 fps</b><span>1080 × 1920 vertical</span></li>
-        <li><b>−14 LUFS</b><span>Broadcast loudness</span></li>
-        <li><b>6 / wk</b><span>Mon · Wed · Fri</span></li>
-      </ul>
+  <!-- 3 One frame: drawn, built, acted, cut for the phone -->
+  <section id="made" class="made" aria-labelledby="made-h">
+    <div class="pin"><h2 id="made-h" class="sr">How a frame is made</h2>
+      <div class="shot" aria-hidden="true"><img src="assets/made/sketch.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><img class="s-set" src="assets/made/set.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><img class="s-full" src="assets/made/full.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><i class="edge"></i></div><div class="frame" aria-hidden="true"><b>London</b></div>
+      <ol class="steps"><li class="lock"><p class="l1">First</p><h3 class="l2">a checked story</h3><p class="l3">and a drawing</p></li><li class="lock"><p class="l1">Then</p><h3 class="l2">a 3D world</h3><p class="l3">built and inked</p></li><li class="lock"><p class="l1">Then</p><h3 class="l2">trouble</h3><p class="l3">walks in</p></li><li class="lock"><p class="l1">And it all</p><h3 class="l2">fits your pocket</h3><p class="l3">in about a minute</p></li></ol>
     </div>
   </section>
 
-  <!-- SECTION 4: EARLIER EPISODES (SEASON 1 ARCHIVE) -->
-  <section id="episodes" class="band dark">
-    <div class="wrap">
-      <div class="tag-row rv">
-        <span class="eyebrow">Season 1 archive</span>
-        <h2 class="tag green">Earlier episodes</h2>
-      </div>
-      <p class="sub rv">Browse our illustrated first-season shorts by series—from ancient legions and forgotten sea voyages to the Apollo 11 moon landing.</p>
-
-      <div class="filters rv" id="ep-filters" aria-label="Filter episodes by series"></div>
-      <div class="grid rv" id="grid"></div>
-
-      <p class="more rv">
-        <a class="btn gold" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener">▶ See all Shorts on YouTube</a>
-      </p>
-    </div>
+  <!-- 4 The next premiere, in its own world -->
+  <section id="week" class="week" aria-labelledby="week-h">
+    <a class="prem" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener"><span class="prem-bg"><img src="assets/world/bank_portugal.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></span><span class="prem-who"><img src="assets/cast/bank_portugal.webp" alt="" loading="lazy" decoding="async"></span><span class="prem-tx"><span class="lock"><span class="l1">Next story</span> <span class="l2">coming soon</span> <span class="l3">Mon, Wed and Fri</span></span><span class="count" role="timer"><span><b data-u="d">0</b>days</span><span><b data-u="h">0</b>hours</span><span><b data-u="m">0</b>min</span></span><span class="wk-when"></span></span></a>
+    <div class="wk-head"><h2 id="week-h">The schedule</h2><div class="wk-tabs" role="group" aria-label="Choose a week"></div></div>
+    <ol class="wk-list"></ol>
+    <p class="wk-foot">Times are in your time zone. <a href="chronicles.ics">Add the schedule to your calendar</a></p>
   </section>
 
-  <!-- SECTION 5: THE SETS (inked 3D worlds) -->
-  <section id="sets" class="band parchment">
-    <div class="wrap">
-      <div class="tag-row rv">
-        <span class="eyebrow">Inked 3D worlds</span>
-        <h2 class="tag blue">The sets</h2>
-      </div>
-      <p class="sub rv">Thirteen ready-made worlds the camera flies through: streets, ships, courts, palaces, stations and, at Christmas, outer space. Every story mixes several of them.</p>
-      <div class="covers sets-grid rv">
-        <article class="cover set-card" style="--set-c:#2f9be0">
-          <div class="img"><img src="assets/sets/street.jpg" alt="The street set" loading="lazy" width="405" height="720"></div>
-          <h3>The street</h3><p>Cobbles, shopfronts and gas lamps, by day or by snowy night.</p><span class="seen">Seen in: Dickens, NORAD, Rudolph</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#1fa6a0">
-          <div class="img"><img src="assets/sets/ship.jpg" alt="The ship set" loading="lazy" width="405" height="720"></div>
-          <h3>The ship</h3><p>A two-masted deck on open water, with a helm, cannons and rigging that moves in the wind.</p><span class="seen">Seen in: England bans Christmas, Dreadnought hoax</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#9c6a1f">
-          <div class="img"><img src="assets/sets/court.jpg" alt="The court set" loading="lazy" width="405" height="720"></div>
-          <h3>The court</h3><p>Judge, dock and public benches. It doubles as a parliament or mission control.</p><span class="seen">Seen in: England bans Christmas, NORAD</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#d8343a">
-          <div class="img"><img src="assets/sets/throne.jpg" alt="The throne room set" loading="lazy" width="405" height="720"></div>
-          <h3>The throne room</h3><p>Carpet, banners and a raised throne for kings who pardon thieves.</p><span class="seen">Seen in: Crown jewels, England bans Christmas, Köpenick</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#3fbf6a">
-          <div class="img"><img src="assets/sets/camp.jpg" alt="The camp set" loading="lazy" width="405" height="720"></div>
-          <h3>The camp</h3><p>A palisade, tents and a fire, or a farm with hay bales.</p><span class="seen">Seen in: Köpenick, Cardiff giant</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#d4a017">
-          <div class="img"><img src="assets/sets/desert.jpg" alt="The desert set" loading="lazy" width="405" height="720"></div>
-          <h3>The desert</h3><p>Dunes, a pyramid and prospectors' tents. Here it holds a rocket pad.</p><span class="seen">Seen in: Gemini 6, Cardiff giant</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#8a4ae0">
-          <div class="img"><img src="assets/sets/castle.jpg" alt="The castle set" loading="lazy" width="405" height="720"></div>
-          <h3>The castle</h3><p>Stone walls, a gate with a portcullis and a moat.</p><span class="seen">Seen in: Crown jewels, England bans Christmas</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#2f7fd8">
-          <div class="img"><img src="assets/sets/station.jpg" alt="The station set" loading="lazy" width="405" height="720"></div>
-          <h3>The station</h3><p>A platform, a steam engine and a town beyond the tracks.</p><span class="seen">Seen in: Köpenick, Bank of Portugal, diamond hoax</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#ef7d22">
-          <div class="img"><img src="assets/sets/market.jpg" alt="The market set" loading="lazy" width="405" height="720"></div>
-          <h3>The market</h3><p>Stalls, awnings and a fountain in the square.</p><span class="seen">Seen in: First Christmas card, England bans Christmas, Cardiff giant</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#5e3b1e">
-          <div class="img"><img src="assets/sets/prison.jpg" alt="The prison set" loading="lazy" width="405" height="720"></div>
-          <h3>The prison</h3><p>Bars, a guard's post and a single iron lantern.</p><span class="seen">Seen in: Crown jewels, Köpenick, Bank of Portugal</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#e0508e">
-          <div class="img"><img src="assets/sets/mountain.jpg" alt="The mountain set" loading="lazy" width="405" height="720"></div>
-          <h3>The mountain</h3><p>Snow, a summit flag and room for reindeer.</p><span class="seen">Seen in: Rudolph, diamond hoax</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#9a1f3a">
-          <div class="img"><img src="assets/sets/press.jpg" alt="The press room set" loading="lazy" width="405" height="720"></div>
-          <h3>The press room</h3><p>A printing press, newspaper stacks and an editor's desk.</p><span class="seen">Seen in: Dickens, NORAD, Rudolph</span>
-        </article>
-        <article class="cover set-card" style="--set-c:#2c3f8f">
-          <div class="img"><img src="assets/sets/space.jpg" alt="Space set" loading="lazy" width="405" height="720"></div>
-          <h3>Space</h3><p>Stars, the Earth below and two capsules in orbit.</p><span class="seen">Seen in: Gemini 6</span>
-        </article>
-      </div>
-    </div>
+  <!-- 5 First season: a wall of covers. Filled from data/videos.json -->
+  <section id="episodes" class="season" aria-labelledby="eps-h"><h2 id="eps-h"><span>The</span> <mark>first season</mark></h2><div class="wall"></div></section>
+
+  <!-- 6 The whole planet takes a bow -->
+  <section class="bow">
+    <div class="sky" aria-hidden="true"><div class="stars"><i class="shoot"></i><i class="shoot"></i><i class="shoot"></i></div><div class="burst"></div></div>
+    <div class="bow-copy"><h2>Got a <mark>minute?</mark></h2><div class="btns"><a class="btn red" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn ink" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener">Follow on TikTok</a></div></div>
+    <div class="bow-ball" aria-hidden="true"><div class="globe"><img class="ball" src="assets/planet.webp" alt="" width="2200" height="2200" loading="lazy" decoding="async"><span class="who" style="--a:43deg"><img src="assets/cast/berners_street.webp" alt="" width="270" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:73deg"><img src="assets/cast/christmas_ban.webp" alt="" width="231" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:104deg"><img src="assets/cast/diamond_hoax.webp" alt="" width="297" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:136deg"><img src="assets/cast/dreadnought_hoax.webp" alt="" width="213" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:167deg"><img src="assets/cast/fake_warship.webp" alt="" width="366" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:195deg"><img src="assets/cast/norad_santa.webp" alt="" width="317" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:224deg"><img src="assets/cast/moon_alarm.webp" alt="" width="258" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:255deg"><img src="assets/cast/rudolph.webp" alt="" width="560" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:285deg"><img src="assets/cast/poyais.webp" alt="" width="251" height="520" decoding="async" loading="lazy"></span><span class="who" style="--a:315deg"><img src="assets/cast/koepenick.webp" alt="" width="261" height="640" decoding="async" loading="lazy"></span><span class="who" style="--a:345deg"><img src="assets/cast/clever_hans.webp" alt="" width="425" height="520" decoding="async" loading="lazy"></span><span class="who" style="--a:374deg"><img src="assets/cast/crown_jewels.webp" alt="" width="222" height="640" decoding="async" loading="lazy"></span></div><span class="bow-chron"><img src="assets/chron_wave.webp" alt="" width="260" height="520" loading="lazy" decoding="async"></span></div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="" width="38" height="38">
-        <span>The Chronicles <b>of History</b></span>
-      </a>
-      <ul>
-        <li><a href="#week">This week</a></li>
-        <li><a href="#cast">The Cast</a></li>
-        <li><a href="#made">How it's made</a></li>
-        <li><a href="#sets">The sets</a></li>
-        <li><a href="presskit.html">Press kit</a></li>
-        <li><a href="terms.html">Terms of Service</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="chronicles.ics">Calendar</a></li>
-        <li><a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-    <div class="foot-bottom">
-      <span>&copy; 2026 The Chronicles of History. True stories, drawn alive.</span>
-      <span>Engine built on the open-source Ricks Clips Style Kit by @caesarscales (MIT). No cookies, no trackers—100% self-hosted.</span>
-    </div>
-  </div>
-</footer>
-
-<button class="backtop" type="button" aria-label="Back to top">↑</button>
-<script src="v2.js?v=5"></script>
+<footer class="foot"><div class="wrap">
+  <ul><li><a href="presskit.html">Press kit</a></li><li><a href="chronicles.ics">Calendar</a></li><li><a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">GitHub</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+  <p>&copy; 2026 The Chronicles of History. Engine built on the open-source Ricks Clips Style Kit by @caesarscales (MIT). No cookies, no trackers.</p>
+</div></footer>
+<script src="home.js?v=8" defer onerror="document.documentElement.className='bare'"></script>
 </body>
 </html>

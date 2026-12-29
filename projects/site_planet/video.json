@@ -1,0 +1,17 @@
+{
+ "name": "site_planet",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "tighten": {
+  "thr": -52,
+  "keep": 0.28
+ },
+ "caption_fix": "",
+ "music": [
+  {
+   "track": "music_NEW/NEW.mp3",
+   "from": 0
+  }
+ ],
+ "beds": [],
+ "cues": []
+}

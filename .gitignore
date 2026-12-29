@@ -20,6 +20,8 @@ Rendered/
 *.wav
 *.mp3
 *.mp4
+# the living backgrounds of the home page are part of the site
+!docs/assets/world/*.mp4
 blender/scene.py
 # Study material from other channels: never published
 reference/
