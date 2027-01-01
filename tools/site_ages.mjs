@@ -1,0 +1,5 @@
+// node tools/site_ages.mjs <outdir> id,id,..: one still of every hero of the comic strip, drawn by docs/cast.js (shown until the live drawing runs, and with reduced motion)
+import { chromium } from 'playwright'; import fs from 'fs'; import path from 'path';
+const [,, out, ids] = process.argv, br = await chromium.launch({ channel: 'msedge' }), pg = await br.newPage(); fs.mkdirSync(out, { recursive: true });
+const r = await pg.evaluate(async ([src, ids]) => { const m = await import(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))), C = 640; return ids.map((id) => { const c = document.createElement('canvas'); c.width = c.height = C; const g = c.getContext('2d'), k = C / 1010; g.setTransform(k, 0, 0, k, C / 2, C - 14 * k); m.draw(g, id, 0.2, 0); return [id, c.toDataURL('image/webp', 0.82)]; }); }, [fs.readFileSync('docs/cast.js', 'utf8'), ids.split(',')]);
+for (const [id, d] of r) fs.writeFileSync(path.join(out, id + '.webp'), Buffer.from(d.split(',')[1], 'base64')); await br.close(); console.log(r.length, 'heroes');

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Press kit | The Chronicles of History</title>
-<meta name="description" content="Logo, YouTube banner, V2 cover palette, facts and ready-to-use descriptions of The Chronicles of History.">
+<meta name="description" content="Logo, YouTube banner, colours, facts and ready-to-use descriptions of The Chronicles of History.">
 <meta name="theme-color" content="#140B04">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,166 +19,72 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://adrlopech.github.io/Chronicles-of-History/og-image.png">
 <link rel="preload" href="assets/fonts/LilitaOne.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="v2.css?v=4">
-<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<link rel="stylesheet" href="bar.css?v=1">
+<link rel="stylesheet" href="home.css?v=11">
+<link rel="stylesheet" href="press.css?v=1">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div id="progress" aria-hidden="true"></div>
-
-<header class="top">
-  <nav aria-label="Main">
-    <a href="index.html" class="brand">
-      <img src="logo.png" alt="" width="42" height="42">
-      <span>The Chronicles <b>of History</b></span>
-    </a>
-    <ul id="menu">
-      <li><a href="index.html#week">Schedule</a></li>
-      <li><a href="index.html#time">Stories</a></li>
-      <li><a href="index.html#made">How it's made</a></li>
-      <li><a href="index.html#episodes">First season</a></li>
-      <li><a href="presskit.html" class="on">Press kit</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a class="btn sm red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">▶ Watch</a>
-      <button class="burger" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
-    </div>
-  </nav>
+<header class="bar">
+  <a href="index.html" class="bar-home"><img src="logo.png" alt="" width="76" height="76"><span>The Chronicles <b>of History</b></span></a>
+  <nav id="nav" class="bar-nav" aria-label="Main"><a href="index.html" style="--n:0">Home</a><a href="presskit.html" style="--n:1" aria-current=page>Press kit</a><a href="terms.html" style="--n:2">Terms</a><a href="privacy.html" style="--n:3">Privacy</a><a class="only" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener" style="--n:4">TikTok</a><a class="only" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener" style="--n:5">YouTube</a></nav>
+  <a class="bar-tt" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 21 24" aria-hidden="true"><path d="M11 0h4.3c.3 2.9 2 4.9 5 5.2v4.3c-1.9 0-3.6-.6-5-1.6v8.2c0 4.6-3.3 7.9-7.6 7.9S.3 20.700.3 16.600 3.700 9.200 8.200 9.300v4.500c-2-.3-3.600 1-3.600 2.800s1.300 2.900 3 2.900S11 18.300 11 16.200Z"/></svg></a>
+  <a class="bar-yt" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener"><svg viewBox="0 0 17 20" aria-hidden="true"><path d="M0 2.200C0 .5 1.800-.5 3.200.4l12.600 8c1.300.8 1.300 2.500 0 3.300l-12.600 8C1.800 20.500 0 19.500 0 17.900Z"/></svg>Watch</a>
+  <button class="bar-burger" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button><i class="bar-line" aria-hidden="true"></i>
 </header>
 
+<!-- The scroll drives everything (press.js). Without JavaScript or with reduced motion every part is a plain page. Newsroom: projects/site_worlds/src/world_press.js -->
 <main id="main">
-  <section class="sub-hero">
-    <div class="rays" aria-hidden="true"></div>
-    <div class="gilt-frame" aria-hidden="true"></div>
-    <span class="gilt-corner tl" aria-hidden="true"></span>
-    <span class="gilt-corner tr" aria-hidden="true"></span>
-    <span class="gilt-corner bl" aria-hidden="true"></span>
-    <span class="gilt-corner br" aria-hidden="true"></span>
-    <div class="wrap narrow">
-      <span class="eyebrow">For journalists, partners and fans</span>
-      <h1>Press kit</h1>
-      <p class="sub">Official Chronicler logo, YouTube channel banner, V2 cover colours, and ready-to-use descriptions.</p>
-    </div>
-  </section>
+  <!-- 1 The newsroom: the front page comes spinning out of the press, and it is the description of the channel -->
+  <section class="pk-hero" aria-labelledby="pk-h"><div class="pin">
+    <div class="pk-room" aria-hidden="true"><img src="assets/world/press_room.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
+    <div class="lock pk-title"><p class="l1">Hot off the press</p><h1 class="l2" id="pk-h">Press kit</h1><p class="l3">Words, logos and colours to take away</p></div>
+    <div class="st-who pk-host" aria-hidden="true"><img src="assets/chron_wave.webp" alt="" width="260" height="520"></div>
+    <div class="paper-box"><article class="paper">
+      <p class="mast"><span>The Chronicles of History</span></p><p class="dateline"><span>Six true stories a week</span><span>YouTube and TikTok</span><span>Price: one minute</span></p>
+      <h2>True stories, drawn alive</h2>
+      <div class="cols"><figure><img src="assets/made/full.webp" alt="A frame of a video: a crowded street of old London with bean-headed characters" width="1600" height="900" loading="lazy" decoding="async"><figcaption>London, 1810: one prank stops the street.</figcaption></figure>
+      <div><h3>In short</h3><p id="b1">The Chronicles of History is an independent studio that tells true stories from history, six a week, in one-minute vertical videos with 2D bean-headed characters inside inked 3D sets, on YouTube and TikTok.</p><button class="btn red sm" type="button" data-copy="#b1">Copy this text</button></div>
+      <div><h3>In full</h3><p id="b2">The Chronicles of History brings real people, real tricks and real twists from history to life in 62 to 80 second vertical shorts. Every episode combines 2D cartoon characters drawn by code with inked three.js and Blender 3D sets, in one continuous camera flight, narrated in a single take with word-timed captions and checked facts.</p><button class="btn sm" type="button" data-copy="#b2">Copy this text</button></div></div>
+    </article></div>
+  </div></section>
 
-  <section class="band parchment">
-    <div class="wrap">
-      <div class="pk-grid">
-        <article class="pk-card rv">
-          <h2>About the channel</h2>
-          <p>Copy and use freely, with credit.</p>
-          <blockquote id="b1">The Chronicles of History is an independent studio telling true stories from history—six a week—in one-minute vertical videos featuring 2D bean-headed characters inside inked 3D sets, on YouTube and TikTok.</blockquote>
-          <div class="pk-actions">
-            <button class="btn sm gold" type="button" data-copy="#b1" data-done="Copied!">Copy short bio</button>
-          </div>
-          <blockquote id="b2">The Chronicles of History (V2) brings real people, real tricks, and real twists from history to life in 62–80 second vertical shorts. Every episode combines hand-coded 2D cartoon characters acting inside inked three.js and Blender EEVEE 3D sets in one continuous camera flight, narrated in a single take with word-timed captions and verified historical facts.</blockquote>
-          <div class="pk-actions">
-            <button class="btn sm ink" type="button" data-copy="#b2" data-done="Copied!">Copy full bio</button>
-          </div>
-        </article>
+  <!-- 2 The facts: panels that cut over each other -->
+  <section class="pk-facts" aria-labelledby="facts-h"><div class="pin"><h2 id="facts-h" class="sr">The channel in numbers</h2><ol><li class="fact" style="--c:#2f86c8"><span class="rays"></span><span class="st-who" data-who="clever_hans"><img src="assets/cast/clever_hans.webp" alt="" loading="lazy" decoding="async"></span><p class="big">62–80</p><div class="lock"><p class="l2">seconds</p><p class="l3">One true story, start to finish</p></div></li><li class="fact solo" style="--c:#d8343a"><span class="rays"></span><span class="st-who" data-who="berners_street"><img src="assets/cast/berners_street.webp" alt="" loading="lazy" decoding="async"></span><p class="big one">6</p><div class="lock"><p class="l2">a week</p><p class="l3">Monday, Wednesday and Friday</p></div></li><li class="fact" style="--c:#2f9a6a"><span class="rays"></span><span class="st-who" data-who="moon_landing"><img src="assets/ages/moon_landing.webp" alt="" loading="lazy" decoding="async"></span><p class="big long">1080×1920</p><div class="lock"><p class="l2">upright</p><p class="l3">Made for the phone, 30 frames a second</p></div></li><li class="fact solo" style="--c:#e8a317"><span class="rays"></span><span class="st-who" data-who="dinosaurs"><img src="assets/ages/dinosaurs.webp" alt="" loading="lazy" decoding="async"></span><p class="big one">2</p><div class="lock"><p class="l2">cuts at most</p><p class="l3">The camera flies, it does not jump</p></div></li><li class="fact" style="--c:#7a4ab8"><span class="rays"></span><span class="st-who" data-who="great_pyramid"><img src="assets/ages/great_pyramid.webp" alt="" loading="lazy" decoding="async"></span><p class="big">100%</p><div class="lock"><p class="l2">drawn by code</p><p class="l3">On the open-source Ricks Clips Style Kit by @caesarscales (MIT)</p></div></li></ol></div></section>
 
-        <article class="pk-card rv">
-          <h2>Channel facts (V2)</h2>
-          <div class="facts-grid">
-            <div><b>62–80 s</b><span>Episode length</span></div>
-            <div><b>6 / wk</b><span>Mon · Wed · Fri</span></div>
-            <div><b>≤ 2</b><span>Hard cuts max</span></div>
-            <div><b>1080×1920</b><span>30 fps vertical</span></div>
-            <div><b>−14 LUFS</b><span>Broadcast audio</span></div>
-            <div><b>MIT</b><span>Open-source kit</span></div>
-          </div>
-          <p>
-            YouTube: <a href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">@chroniclesofhistorytv</a> ·
-            TikTok: <a href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener">@chroniclesofhistorytv</a> ·
-            Code: <a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">GitHub</a>
-          </p>
-        </article>
+  <!-- 3 The seal rolls in and stops on the line between dark and light -->
+  <section class="pk-seal" aria-labelledby="seal-h"><div class="pin"><div class="half" aria-hidden="true"></div>
+    <img class="coin" src="assets/brand/avatar_view.webp" alt="The logo: the Chronicler, a bearded man with a golden laurel, in a round golden frame" width="800" height="800" loading="lazy" decoding="async">
+    <div class="lock"><h2 class="l2" id="seal-h">The Chronicler</h2><p class="l3">Happy on dark, happy on light, always round</p></div>
+    <div class="btns"><a class="btn red" href="assets/brand/avatar.png" download>Logo, 800 × 800</a><a class="btn" href="assets/brand/watermark.png" download>Watermark</a></div>
+  </div></section>
 
-        <article class="pk-card rv">
-          <h2>Logo: The Chronicler</h2>
-          <p>Keep the medallion round on dark espresso or warm parchment backgrounds with generous clear space.</p>
-          <div class="logo-tiles">
-            <div class="logo-tile dark"><img src="assets/brand/avatar.png" alt="The Chronicler on dark espresso" width="136" height="136"></div>
-            <div class="logo-tile light"><img src="assets/brand/avatar.png" alt="The Chronicler on antique parchment" width="136" height="136"></div>
-          </div>
-          <div class="pk-actions">
-            <a class="btn sm gold" href="assets/brand/avatar.png" download>↓ Avatar PNG (800×800)</a>
-            <a class="btn sm ink" href="assets/brand/watermark.png" download>↓ Watermark PNG</a>
-          </div>
-        </article>
+  <!-- 4 The colours rise -->
+  <section class="pk-inks" aria-labelledby="inks-h"><div class="pin"><div class="lock"><h2 class="l2" id="inks-h">Ten inks</h2><p class="l3">Press one to copy its code</p></div><ol><li style="--c:#140B04;--t:#fff6df;--h:52%"><button type="button" data-copy="#140B04"><b>Espresso Ink</b><span>#140B04</span></button></li><li style="--c:#2D1B0D;--t:#fff6df;--h:64%"><button type="button" data-copy="#2D1B0D"><b>Roasted Umber</b><span>#2D1B0D</span></button></li><li style="--c:#D9A441;--t:#140b04;--h:58%"><button type="button" data-copy="#D9A441"><b>Chronicler Gold</b><span>#D9A441</span></button></li><li style="--c:#F3E6C8;--t:#140b04;--h:74%"><button type="button" data-copy="#F3E6C8"><b>Parchment</b><span>#F3E6C8</span></button></li><li style="--c:#FFE440;--t:#140b04;--h:66%"><button type="button" data-copy="#FFE440"><b>Comic Yellow</b><span>#FFE440</span></button></li><li style="--c:#E8443A;--t:#fff6df;--h:80%"><button type="button" data-copy="#E8443A"><b>Headline Red</b><span>#E8443A</span></button></li><li style="--c:#2F9BE0;--t:#140b04;--h:70%"><button type="button" data-copy="#2F9BE0"><b>Berlin Blue</b><span>#2F9BE0</span></button></li><li style="--c:#3FBF6A;--t:#140b04;--h:76%"><button type="button" data-copy="#3FBF6A"><b>Cottingley Green</b><span>#3FBF6A</span></button></li><li style="--c:#8A4AE0;--t:#fff6df;--h:62%"><button type="button" data-copy="#8A4AE0"><b>Moon Purple</b><span>#8A4AE0</span></button></li><li style="--c:#D4A017;--t:#140b04;--h:54%"><button type="button" data-copy="#D4A017"><b>Automaton Amber</b><span>#D4A017</span></button></li></ol></div></section>
 
-        <article class="pk-card rv">
-          <h2>Brand &amp; cover colours</h2>
-          <p>Channel frame uses espresso, burnished gold &amp; parchment; V2 episode covers pair them with vivid comic accents. Click any swatch to copy its hex code.</p>
-          <h3>Channel frame (Logo &amp; Banner)</h3>
-          <div class="swatches">
-            <button class="swatch-btn" type="button" data-copy="#140B04"><i style="background:#140B04"></i><div><b>Espresso Ink</b><span>#140B04</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#2D1B0D"><i style="background:#2D1B0D"></i><div><b>Roasted Umber</b><span>#2D1B0D</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#D9A441"><i style="background:#D9A441"></i><div><b>Chronicler Gold</b><span>#D9A441</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#F3E6C8"><i style="background:#F3E6C8"></i><div><b>Parchment</b><span>#F3E6C8</span></div></button>
-          </div>
-          <h3>V2 Cover pop accents</h3>
-          <div class="swatches">
-            <button class="swatch-btn" type="button" data-copy="#FFE440"><i style="background:#FFE440"></i><div><b>Comic Yellow</b><span>#FFE440</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#E8443A"><i style="background:#E8443A"></i><div><b>Headline Red</b><span>#E8443A</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#2F9BE0"><i style="background:#2F9BE0"></i><div><b>Berlin Blue</b><span>#2F9BE0</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#3FBF6A"><i style="background:#3FBF6A"></i><div><b>Cottingley Green</b><span>#3FBF6A</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#8A4AE0"><i style="background:#8A4AE0"></i><div><b>Moon Purple</b><span>#8A4AE0</span></div></button>
-            <button class="swatch-btn" type="button" data-copy="#D4A017"><i style="background:#D4A017"></i><div><b>Automaton Amber</b><span>#D4A017</span></div></button>
-          </div>
-        </article>
+  <!-- 5 The banner fills the window, then hangs on the wall with the social card -->
+  <section class="pk-banner" aria-labelledby="ban-h"><div class="pin"><div class="sky" aria-hidden="true"><div class="burst"></div></div>
+    <img class="ban" src="assets/brand/banner_view.webp" alt="The YouTube banner: the Chronicler and a parchment with the name of the channel, before monuments of every age" width="1920" height="1080" loading="lazy" decoding="async"><img class="card" src="assets/brand/card_view.webp" alt="The social card of the channel" width="1200" height="630" loading="lazy" decoding="async">
+    <div class="lock"><h2 class="l2" id="ban-h">Banner and card</h2></div><div class="btns"><a class="btn red" href="assets/brand/youtube_banner.png" download>Banner, 2560 × 1440</a><a class="btn" href="og-image.png" download>Card, 1200 × 630</a></div>
+  </div></section>
 
-        <article class="pk-card wide rv">
-          <h2>YouTube banner &amp; social card</h2>
-          <div class="banner-preview">
-            <img src="assets/brand/youtube_banner.png" alt="YouTube banner of The Chronicles of History" width="2560" height="1440" loading="lazy">
-          </div>
-          <div class="pk-actions">
-            <a class="btn sm red" href="assets/brand/youtube_banner.png" download>↓ YouTube Banner PNG (2560×1440)</a>
-            <a class="btn sm gold" href="og-image.png" download>↓ V2 Social Card (1200×630)</a>
-            <a class="btn sm ink" href="assets/brand/chronicles-press-kit.zip" download>↓ Full Press Kit (ZIP)</a>
-          </div>
-        </article>
+  <!-- 6 House rules -->
+  <section class="pk-rules" aria-labelledby="rules-h"><h2 id="rules-h"><span>House</span> <mark>rules</mark></h2><ol><li class="yes" style="--c:#2f9a6a"><i aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M8 32L24 48 52 12"/></svg></i><div><h3>Say where it comes from</h3><p>Credit The Chronicles of History, @chroniclesofhistorytv, and link back.</p></div></li><li class="yes" style="--c:#2f86c8"><i aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M8 32L24 48 52 12"/></svg></i><div><h3>Keep the seal round</h3><p>Leave air around its golden rim.</p></div></li><li class="yes" style="--c:#7a4ab8"><i aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M8 32L24 48 52 12"/></svg></i><div><h3>Lilita One, in ink</h3><p>Headlines in Lilita One with a dark #140B04 border.</p></div></li><li class="no" style="--c:#d8343a"><i aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M12 12L48 48M48 12L12 48"/></svg></i><div><h3>Do not re-upload</h3><p>Full episodes stay on our channels.</p></div></li></ol></section>
 
-        <article class="pk-card wide rv">
-          <h2>Using the brand</h2>
-          <ul>
-            <li>Keep The Chronicler logo round with clear space around its golden rim.</li>
-            <li>Use <strong>Lilita One</strong> for comic cover headlines and tilted banners, paired with dark <code>#140B04</code> ink borders.</li>
-            <li>Credit <strong>The Chronicles of History</strong> (<code>@chroniclesofhistorytv</code>) and link back when quoting or featuring a story.</li>
-            <li>Do not re-upload full episodes as your own.</li>
-          </ul>
-          <p>Questions or interview requests: <a href="https://github.com/adrlopech/Chronicles-of-History/issues" target="_blank" rel="noopener">open an issue on GitHub</a> or leave a comment on YouTube.</p>
-        </article>
-      </div>
-    </div>
+  <!-- 7 Take it all -->
+  <section class="bow pk-end"><div class="sky" aria-hidden="true"><div class="stars"></div><div class="burst"></div></div>
+    <div class="bow-copy"><h2>Take it <mark>all</mark></h2><div class="btns"><a class="btn red" href="assets/brand/chronicles-press-kit.zip" download>The whole kit, ZIP, 4 MB</a><a class="btn ink" href="https://github.com/adrlopech/Chronicles-of-History/issues" target="_blank" rel="noopener">Ask us something</a></div></div>
+    <div class="bow-ball" aria-hidden="true"><div class="globe"><img class="ball" src="assets/planet.webp" alt="" width="2200" height="2200" loading="lazy" decoding="async"></div><span class="bow-chron"><img src="assets/chron_wave.webp" alt="" width="260" height="520" loading="lazy" decoding="async"></span></div>
   </section>
 </main>
+<p class="said" role="status"></p>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a href="index.html" class="brand">
-        <img src="logo.png" alt="" width="38" height="38">
-        <span>The Chronicles <b>of History</b></span>
-      </a>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="presskit.html">Press kit</a></li>
-        <li><a href="terms.html">Terms of Service</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="chronicles.ics">Calendar</a></li>
-        <li><a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-    <div class="foot-bottom">
-      <span>&copy; 2026 The Chronicles of History. True stories, drawn alive.</span>
-      <span>No cookies, no trackers—100% self-hosted.</span>
-    </div>
-  </div>
-</footer>
-
-<button class="backtop" type="button" aria-label="Back to top">↑</button>
-<script src="v2.js?v=4"></script>
+<footer class="foot"><div class="wrap">
+  <ul><li><a href="index.html">Home</a></li><li><a href="chronicles.ics">Calendar</a></li><li><a href="https://github.com/adrlopech/Chronicles-of-History" target="_blank" rel="noopener">GitHub</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+  <p>&copy; 2026 The Chronicles of History. Engine built on the open-source Ricks Clips Style Kit by @caesarscales (MIT). No cookies, no trackers.</p>
+</div></footer>
+<script src="press.js?v=1" defer></script>
+<script src="bar.js?v=1" defer></script>
 </body>
 </html>

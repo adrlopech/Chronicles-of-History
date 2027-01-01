@@ -100,7 +100,7 @@ def step_build(P, cfg, a):
     shutil.copy(os.path.join(ROOT, 'engine', 'web', 'storykit.js'), os.path.join(P, 'web', 'storykit.js'))
     shutil.copy(os.path.join(ROOT, 'engine', 'web', 'acting.js'), os.path.join(P, 'web', 'acting.js'))
     pieces = [os.path.join(PARTS, '00_head.js'), os.path.join(PARTS, '08_look.js'), os.path.join(PARTS, '10_mats.js'), os.path.join(PARTS, '20_core.js'), os.path.join(PARTS, '30_lib.js'), os.path.join(PARTS, '35_sets.js'), os.path.join(PARTS, '35_life.js'), os.path.join(PARTS, '36_map.js'), os.path.join(PARTS, '37_scenes.js'), os.path.join(PARTS, '38_scenes2.js'),
-              os.path.join(P, 'src', 'world.js'), os.path.join(PARTS, '40_post.js'), os.path.join(P, 'src', 'state.js'), os.path.join(PARTS, '50_tail.js'), os.path.join(PARTS, '55_check.js')]
+              os.path.join(P, 'src', 'world.js'), *sorted(glob.glob(os.path.join(P, 'src', 'world_*.js'))), os.path.join(PARTS, '40_post.js'), os.path.join(P, 'src', 'state.js'), os.path.join(PARTS, '50_tail.js'), os.path.join(PARTS, '55_check.js')]
     js = ''.join(open(f, encoding='utf-8').read().rstrip('\n') + '\n' for f in pieces)
     js = js.replace('__TEMPO__', repr(float(cfg.get('tempo', 1))))   # video.json "tempo": 0.75 = 25% slower
     open(os.path.join(P, 'web', 'main.js'), 'w', encoding='utf-8').write(js)

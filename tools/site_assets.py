@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Builds every image of the home page from the projects: python tools/site_assets.py [film|worlds|planet|made|cast ...]   (no argument = all, about a minute)
-  film    assets/film/w<beat>.bin, p<beat>.bin   PER stills of a Short per beat, landscape and portrait (sizes as uint32, then the webp files), and .webp, the still used without motion
+"""Builds every image of the home page from the projects: python tools/site_assets.py [worlds|planet|made|people|ages|cast ...]   (no argument = all, about a minute)
   worlds  assets/world/<slug>.mp4 and .webp      projects/site_worlds: a living 5 s loop per story and its first frame (tools/site_loops.mjs)
   planet  assets/planet.webp, chron*.webp        projects/site_planet, and the Chronicler who walks on it (tools/site_cast.mjs)
   people  cast.js                                the character code, their acting and the cast of the page (projects/site_worlds/people.js), drawn live
   made    assets/made/{sketch,set,full}.webp     one frame drawn, built and acted
   cast    assets/week/<slug>.jpg, assets/cast/<slug>.webp for videos of data/schedule.json that miss them"""
-import json, os, struct, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 from io import BytesIO
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-R = Path(__file__).resolve().parent.parent; A = R / 'docs/assets'; what = set(sys.argv[1:]) or {'film', 'worlds', 'planet', 'made', 'people', 'cast'}
-SHORT, PER = 'crown_jewels', 18
-BEATS = [(0.3, 7.4), (15.8, 24.2), (30.6, 39.6), (41.2, 46.6), (51.2, 56.6), (57.0, 66.6)]   # seconds of the Short; keep in step with the beats of index.html
+R = Path(__file__).resolve().parent.parent; A = R / 'docs/assets'; what = set(sys.argv[1:]) or {'worlds', 'planet', 'made', 'people', 'ages', 'cast'}
 def webp(im, q): b = BytesIO(); im.save(b, 'WEBP', quality=q, method=5); return b.getvalue()
 def put(p, im, q=74): p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(webp(im, q))
 def wide(d, jobs, w=1920, h=1080, **env):   # renders into d
@@ -22,11 +19,6 @@ def wide(d, jobs, w=1920, h=1080, **env):   # renders into d
 
 with tempfile.TemporaryDirectory() as d:
     d = d.replace('\\', '/'); D = Path(d)
-    if 'film' in what:
-        fr = [[round((a + (b - a) * (i + .5) / PER) * 30) for i in range(PER)] for a, b in BEATS]; wide(d, {SHORT: sum(fr, [])}, 1280, 720); (A / 'film').mkdir(exist_ok=True)
-        for b, l in enumerate(fr):
-            for k, ims, q in (('w', [Image.open(D / f'{SHORT}_{f:04d}.jpg') for f in l], 54), ('p', [Image.open(R / f'projects/{SHORT}/frames/f{f:04d}.jpg').convert('RGB').resize((540, 960), Image.LANCZOS) for f in l], 54)):
-                data = [webp(i, q) for i in ims]; (A / f'film/{k}{b}.bin').write_bytes(struct.pack(f'<{PER}I', *map(len, data)) + b''.join(data)); (A / f'film/{k}{b}.webp').write_bytes(data[PER // 2])
     if 'worlds' in what:
         subprocess.run(['node', 'tools/site_loops.mjs', d], cwd=R, check=True, env={'WORKERS': '4', 'CRF': '32', **os.environ}); (A / 'world').mkdir(exist_ok=True)
         for f in D.glob('*.mp4'): (A / f'world/{f.name}').write_bytes(f.read_bytes()); put(A / f'world/{f.stem}.webp', Image.open(D / f'{f.stem}.jpg'), 72)
@@ -45,14 +37,20 @@ with tempfile.TemporaryDirectory() as d:
         put(A / 'chron.webp', sheet, 86); put(A / 'chron_wave.webp', Image.open(D / 'chron_wave.png').crop(box).resize((260, 520), Image.LANCZOS), 88)
 if 'people' in what:
     rd = lambda p: (R / p).read_text('utf-8'); cut = lambda s: s[:s.index('export const CAST')] if 'export const CAST' in s else s
-    body = '\n'.join([*(rd(f'characters/{n}.js') for n in ('rick', 'rick_ext', 'wardrobe')), cut(rd('projects/moon_hoax/moon_hoax_cast.js')), cut(rd('projects/clever_hans/clever_hans_cast.js')),
+    body = '\n'.join([*(rd(f'characters/{n}.js') for n in ('rick', 'rick_ext', 'wardrobe')), cut(rd('projects/moon_hoax/moon_hoax_cast.js')), cut(rd('projects/clever_hans/clever_hans_cast.js')), rd('projects/site_worlds/ages_cast.js').replace('export ', ''),
                       'const { play, ACT, walker, blend } = (() => {' + rd('engine/web/acting.js').replace('export ', '') + 'return { play, ACT, walker, blend }; })();'])
     out = '// Built by tools/site_assets.py people: do not edit. Character style from the open-source Ricks Clips Style Kit by @caesarscales (MIT)\n' + body.replace('export const', 'const') + '\n' + rd('projects/site_worlds/people.js')
     out = '\n'.join(l.strip() for l in out.split('\n') if l.strip() and not l.strip().startswith('//') or l.startswith('// Built')); (R / 'docs/cast.js').write_text(out, 'utf-8', newline='\n'); print('cast.js', len(out) // 1024, 'KB')
+if 'ages' in what:   # the comic strip of the planet: stills of its heroes, and the ball of lava of its first panel (for the burst)
+    ids = [m for m in re.findall(r'data-who="(\w+)"', (R / 'docs/index.html').read_text('utf-8'))]; subprocess.run(['node', 'tools/site_ages.mjs', 'docs/assets/ages', ','.join(ids)], cwd=R, check=True)
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(['node', 'tools/site_loops.mjs', d.replace('\\', '/'), 'birth&ball', 'still'], cwd=R, check=True, env={**os.environ, 'W': '3200', 'H': '1800'}); im = Image.open(Path(d) / 'birth&ball.jpg').convert('RGB')
+    cx, cy, r = 1600, 887, 415; k = 1.05 * r; im = im.crop([round(v) for v in (cx - k, cy - k, cx + k, cy + k)]).resize((860, 860), Image.LANCZOS); Y, X = np.mgrid[0:860, 0:860]; a = np.clip(410 - np.hypot(X - 430, Y - 430), 0, 1) * 255
+    put(A / 'lava.webp', Image.fromarray(np.dstack([np.asarray(im), a]).astype('uint8'), 'RGBA'), 84)
 if 'cast' in what:
     for v in json.loads((R / 'docs/data/schedule.json').read_text('utf-8')):
         s = v['slug']; cover, cast = A / f'week/{s}.jpg', A / f'cast/{s}.webp'
         if not cover.exists(): Image.open(R / f'projects/{s}/Rendered/{s}.png').convert('RGB').resize((540, 960), Image.LANCZOS).save(cover, quality=84, optimize=True)
         if not cast.exists():
             im = Image.open(R / f'projects/{s}/work/cover_char.png').convert('RGBA'); im = im.crop(im.getbbox()); im.thumbnail((640, 640), Image.LANCZOS); im.save(cast, 'WEBP', quality=88, method=6)
-for n in ('film', 'world', 'made'): print(n, sum(f.stat().st_size for f in (A / n).iterdir()) // 1024, 'KB')
+for n in ('world', 'made'): print(n, sum(f.stat().st_size for f in (A / n).iterdir()) // 1024, 'KB')

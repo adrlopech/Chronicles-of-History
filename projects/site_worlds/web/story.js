@@ -1,6 +1,7 @@
 // The worlds of the website (?w=<slug>): camera, light and folk of each set of src/world.js. Frames 0..LOOP repeat: every one plays a performance of engine/web/acting.js that closes on itself in one loop.
 import { cardMaker, LIGHT } from './storykit.js';
 import { play, walker, blend } from './acting.js';
+import { AGE_CAST, ages } from './story_ages.js';
 const LOOP = 150, WK = new URLSearchParams(location.search).get('w') || 'berners_street', TAU = Math.PI * 2;
 const X = (outfit, top, o = {}) => ({ outfit, top, hair: '#3a2418', ...o });
 const CAST = {
@@ -14,6 +15,7 @@ const CAST = {
   critic: X('suit', '#3a2a4a', { tie: '#f2c14e', hat: 'beret', hatCol: '#c8242c', glasses: 'round', goatee: '#26201c' }), critic2: X('waistcoat', '#2f7f5a', { hairStyle: 'bald', beard: '#d8d0c4', glasses: 'round' }), clerk: X('waistcoat', '#8a6a3a', { glasses: 'round', hair: '#26201c' }), student: X('school', '#f3ead6', { tie: '#f2c14e', hat: 'mortar' }), student2: X('hoodie', '#f2c14e', { hair: '#c8602a' }), prof: X('suit', '#5a4a3a', { tie: '#c8242c', hairStyle: 'spiky', glasses: 'round' }),
   op: X('airforce', '#5a7a9a', { hat: 'headset', hair: '#d8a040' }), op2: X('airforce', '#5a7a9a', { hat: 'headset', glasses: 'round' }), op3: X('school', '#e8f0f4', { tie: '#b5243a', hat: 'headset', hair: '#c8602a' }), chief: X('airforce', '#3f5f8a', { hat: 'navycap', moustache: '#8a8078', build: 'stout' }), dealer: X('waistcoat', '#c8242c', { hair: '#1f1a1c', moustache: '#1f1a1c' }), gambler: X('suit', '#e8e4dc', { tie: '#1f1a1c', hat: 'fedora', hatCol: '#e8e4dc' }), diva: X('dress', '#e8408a', { hairStyle: 'long', hair: '#f2c14e' }), diva2: X('dress', '#2fa8a0', { hairStyle: 'curly', hair: '#3a2418' }), fairy: X('dress', '#f4a6c8', { hairStyle: 'bun', hair: '#8a5a32' }),
 };
+Object.assign(CAST, AGE_CAST);
 let out, P, F, T_;   // of the frame being built
 const U = 0.0029, dseed = (x) => Math.abs(Math.sin(x * 12.9898) * 43758.5453) % 1, sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const put = (who, r, x, z, o = {}, e = {}) => { const s = e.s || 1, { y = 0, off, w, k, ...ex } = e; P(who, { ...r.opts, breath: false, ...o }, [x + r.x * U * s * (e.flip ? -1 : 1), y + r.hop * U * s, z], ex); if (/^bat\d?$/.test(who)) { const c = out[out.length - 1], d = c.draw, w = Math.round(10 * (0.5 + 0.9 * Math.sin(TAU * (F / LOOP * 11 + x * 0.3)))) / 10; c.key += w; c.draw = (p) => { const g = p.g; g.save(); g.translate(300 + r.opts.rig.s, 975); g.scale(1, 1.15); T_.batwings(g, w); g.restore(); d(p); }; } };
@@ -54,6 +56,7 @@ const S = {
   moon_alarm: { cam: [[-0.4, 2.0, 5.4], [0, 2.75, -6], 54], light: L_('control', { sat: 1.3, sky: '#ffd8d0', hemi: 1.5, sun: '#ffc8b8', fog: '#8a4a52' }), world: () => ({ level: 5, alarm: true, tracks: 1 }), folk() { does('op', 'phonePanic', -3.3, -0.2); does('op2', 'phoneJoy', 3.3, -0.2, { expr: 'nervous' }); does('chief', 'fist', -1.8, -3.0); does('op3', 'panic', 2.6, -3.0); dash('op3', 1.0, 0.3, 1, 'hurry', { propR: 'telegram', expr: 'shock' }, { w: 6 }); walks('chief', -0.7, 1.4, -2.3, 'hurry', 'scold'); } },
   roulette_computer: { cam: [[0, 2.0, 6.0], [0, 2.6, -5], 54], light: L_('casino', { sat: 1.32, bloom: 1.0, hemi: 1.45, fog: '#4a2a60', atmo: 'motes', atmoAmt: 0.6 }), folk() { does('dealer', 'deal', 0.4, -2.7, {}, { s: 1.1 }); does('diva', 'joy', -3.3, -1.3); does('gambler', 'count', 3.9, -1.5); does('diva2', 'gasp', 5.0, -0.9); does('suit2', 'roulette_computer', -4.6, -0.9); walks('suit', -7.6, -5.8, -3.6, 'stroll', 'doze'); does('gent2', 'fist', 2.4, -3.0); does('lady2', 'clap', -1.6, -2.9); } },
   gemini_jingle: { cam: [[0, 2.0, 8.0], [0, 2.6, -6], 52], light: { ...LIGHT.night, ...day, skyTop: '#000000', skyHor: '#0a0a1c', hemi: 1.2, sky: '#cfe4ff', sun: '#ffffff', sunI: 2.2, fog: '#000010', fogNear: 200, fogFar: 900, atmo: null, bloom: 0.8, sunGlow: 0, clouds: 0, sat: 1.3 }, folk() {} },
+  ...ages({ L_, LIGHT, day, put, does, walks, dash, column, fly, frame: () => F }),
 }[WK];
 export const LIGHTS = { w: S.light }, TOTAL = LOOP, SHOTS = [{ id: 'w', a: 0, b: 9999, light: 'w' }], MOTION_BLUR = false, SHOW_ALL_SETS = true;
 export const shotAt = () => SHOTS[0], camAt = () => ({ pos: S.cam[0], look: S.cam[1], fov: S.cam[2], roll: 0 }), dofAt = () => ({ focus: 9, cinf: 0 }), lightFor = () => S.light, worldAt = () => ({ obj: {}, ...(S.world ? S.world() : {}) }), fxAt = () => [];

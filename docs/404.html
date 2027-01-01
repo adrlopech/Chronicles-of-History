@@ -20,29 +20,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://adrlopech.github.io/Chronicles-of-History/og-image.png">
 <link rel="preload" href="assets/fonts/LilitaOne.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="bar.css?v=1">
 <link rel="stylesheet" href="v2.css?v=4">
 </head>
-<body>
+<body class="under">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <nav aria-label="Main">
-    <a href="index.html" class="brand">
-      <img src="logo.png" alt="" width="42" height="42">
-      <span>The Chronicles <b>of History</b></span>
-    </a>
-    <ul id="menu">
-      <li><a href="index.html#week">Schedule</a></li>
-      <li><a href="index.html#time">Stories</a></li>
-      <li><a href="index.html#made">How it's made</a></li>
-      <li><a href="index.html#episodes">First season</a></li>
-      <li><a href="presskit.html">Press kit</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a class="btn sm red" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener">▶ Watch</a>
-      <button class="burger" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
-    </div>
-  </nav>
+<header class="bar">
+  <a href="index.html" class="bar-home"><img src="logo.png" alt="" width="76" height="76"><span>The Chronicles <b>of History</b></span></a>
+  <nav id="nav" class="bar-nav" aria-label="Main"><a href="index.html" style="--n:0">Home</a><a href="presskit.html" style="--n:1">Press kit</a><a href="terms.html" style="--n:2">Terms</a><a href="privacy.html" style="--n:3">Privacy</a><a class="only" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener" style="--n:4">TikTok</a><a class="only" href="https://www.youtube.com/@chroniclesofhistorytv" target="_blank" rel="noopener" style="--n:5">YouTube</a></nav>
+  <a class="bar-tt" href="https://www.tiktok.com/@chroniclesofhistorytv" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 21 24" aria-hidden="true"><path d="M11 0h4.3c.3 2.9 2 4.9 5 5.2v4.3c-1.9 0-3.6-.6-5-1.6v8.2c0 4.6-3.3 7.9-7.6 7.9S.3 20.700.3 16.600 3.700 9.200 8.200 9.300v4.500c-2-.3-3.600 1-3.600 2.800s1.300 2.900 3 2.900S11 18.300 11 16.200Z"/></svg></a>
+  <a class="bar-yt" href="https://www.youtube.com/@chroniclesofhistorytv/shorts" target="_blank" rel="noopener"><svg viewBox="0 0 17 20" aria-hidden="true"><path d="M0 2.200C0 .5 1.800-.5 3.200.4l12.600 8c1.300.8 1.300 2.500 0 3.300l-12.600 8C1.800 20.500 0 19.500 0 17.900Z"/></svg>Watch</a>
+  <button class="bar-burger" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button><i class="bar-line" aria-hidden="true"></i>
 </header>
 
 <main id="main" class="e404">
@@ -89,5 +78,6 @@
 </footer>
 
 <script src="v2.js?v=4"></script>
+<script src="bar.js?v=1" defer></script>
 </body>
 </html>
